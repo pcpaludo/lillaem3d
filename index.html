@@ -26,7 +26,7 @@ html{scroll-behavior:smooth}
 a{color:#7B5C9C}a:hover{color:#4E1A33}
 a:focus-visible{outline:2px solid #4E1A33;outline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head image" "body image";column-gap:64px;row-gap:24px}
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}@media (min-width:861px){.gal>.ideia{grid-column:1/-1;flex-direction:row !important;align-items:center;gap:40px !important;padding:36px 44px !important}.gal>.ideia>div:first-child{flex:1.3 1 0}.gal>.ideia>div:nth-child(2){flex:1 1 0;padding-top:0 !important;border-top:0 !important;padding-left:36px;border-left:1px solid #7A4A63}.gal>.ideia>a{align-self:center !important;flex:none}}
 .swipe{display:none}
 .feat2{display:block}
 .hcta{display:inline-flex}
@@ -140,7 +140,7 @@ textarea.fld{resize:vertical;min-height:96px}
         <img src="img/vila1.jpg" alt="Montanha branca impressa em 3D, com igreja, castelo, casinhas, pinheiros e um trem sobre um viaduto" width="900" height="1125" style="position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; border: 2px solid #4E1A33; box-sizing: border-box">
         <figcaption style="position: absolute; z-index: 2; left: 16px; bottom: 16px; max-width: calc(100% - 32px); box-sizing: border-box; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 16px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px">
           <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; color: #4E1A33">Vila na montanha com trem</span>
-          <span style="font-size: 13px; color: #6B4A5A">Foto real de uma peça nossa</span>
+          <span style="font-size: 13px; color: #6B4A5A">Peça feita por nós</span>
         </figcaption>
       </figure>
     <div style="grid-area: body; align-self: start; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
@@ -213,6 +213,14 @@ textarea.fld{resize:vertical;min-height:96px}
           </div>
         </article>
         <article class="card" style="display: flex; flex-direction: column; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; overflow: hidden">
+          <img src="img/batata.jpg" alt="Caixinha vermelha com batatas fritas amarelas articuladas, impressa em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
+          <div style="padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Presente</span>
+            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15">Batata frita articulada</h3>
+            <div class="cardlinks"><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Batata%20frita%20articulada%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="alt" href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Batata%20frita%20articulada%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as.">Quero parecida, do meu jeito</a></div>
+          </div>
+        </article>
+        <article class="card" style="display: flex; flex-direction: column; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; overflow: hidden">
           <img src="img/cotonete.jpg" alt="Porta-cotonete e algodão branco canelado, impresso em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
           <div style="padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
             <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Banheiro</span>
@@ -237,14 +245,14 @@ textarea.fld{resize:vertical;min-height:96px}
           </div>
         </article>
         <article class="card" style="display: flex; flex-direction: column; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; overflow: hidden">
-          <img src="img/caveira.jpg" alt="Caveira decorativa branca de faces retas, impressa em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
+          <img src="img/caveira.jpg" alt="Caveira-vaso branca de faces retas, vista de lado, impressa em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
           <div style="padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
             <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Decoração</span>
-            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15">Caveira decorativa</h3>
-            <div class="cardlinks"><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Caveira%20decorativa%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="alt" href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Caveira%20decorativa%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as.">Quero parecida, do meu jeito</a></div>
+            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15">Caveira-vaso</h3>
+            <div class="cardlinks"><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Caveira-vaso%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="alt" href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Caveira-vaso%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as.">Quero parecida, do meu jeito</a></div>
           </div>
         </article>
-        <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 28px; background: #4E1A33; color: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; padding: 32px">
+        <article class="card ideia" style="display: flex; flex-direction: column; justify-content: space-between; gap: 28px; background: #4E1A33; color: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; padding: 32px">
           <div style="display: flex; flex-direction: column; gap: 14px">
             <svg aria-hidden="true" width="56" height="56" viewBox="78 78 244 244"><path d="M200 200C174 174 130 98 200 82L200 200ZM200 200C226 174 302 130 318 200L200 200ZM200 200C226 226 270 302 200 318L200 200ZM200 200C174 226 98 270 82 200L200 200Z" fill="#BEABC9"></path><path d="M200 200C226 174 270 98 200 82L200 200ZM200 200C226 226 302 270 318 200L200 200ZM200 200C174 226 130 302 200 318L200 200ZM200 200C174 174 98 130 82 200L200 200Z" fill="#9479B0"></path><circle cx="200" cy="200" r="13" fill="#F7F0EB"></circle></svg>
             <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance">A sua ideia entra aqui.</h3>
