@@ -47,15 +47,35 @@ a:focus-visible{outline:2px solid #4E1A33;outline-offset:3px}
 .fld:focus-visible{outline:2px solid #7B5C9C;outline-offset:2px}
 .fld::placeholder{color:#7E6472}
 textarea.fld{resize:vertical;min-height:96px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.steps{grid-template-columns:minmax(0,1fr)}}
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;box-sizing:border-box;border:2px solid #4E1A33;border-radius:14px;cursor:pointer;color:#4E1A33;background:#F7F0EB}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary:focus-visible{outline:2px solid #7B5C9C;outline-offset:2px}
+.mnav .mx{display:none}
+.mnav[open] .mx{display:block}
+.mnav[open] .mo{display:none}
+.mnav .mpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:220px;display:flex;flex-direction:column;background:#F7F0EB;border:2px solid #4E1A33;border-radius:18px;padding:8px;box-shadow:0 14px 30px rgba(78,26,51,.18)}
+.mnav .mpanel a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px;color:#4E1A33}
+.mnav .mpanel a:hover{background:#EDE5F2}
+.mnav .mpanel a.mcta{margin-top:6px;justify-content:center;background:#4E1A33;color:#F7F0EB}
+@media (max-width:860px){.dnav{display:none !important}.mnav{display:block}}
+.slides{position:relative;display:grid}
+.slides>.sl{grid-area:1/1;margin:0;position:relative;animation:slfade 12s infinite}
+.slides>.sl:nth-child(2){animation-delay:6s;opacity:0}
+@keyframes slfade{0%{opacity:1;visibility:visible}42%{opacity:1;visibility:visible}50%{opacity:0;visibility:hidden}92%{opacity:0;visibility:hidden}100%{opacity:1;visibility:visible}}
+@media (prefers-reduced-motion:reduce){.slides>.sl{animation:none}.slides>.sl:nth-child(2){display:none}}
 </style>
-<style>footer{padding-bottom:72px}</style>
+<style>footer{padding-bottom:72px}.fab{transition:opacity .25s ease,transform .25s ease}.fab.dim{opacity:.5}.fab.off{opacity:0;transform:translateY(16px);pointer-events:none}@media (max-width:860px){.fab{min-height:44px !important;padding:8px 14px !important;font-size:14px !important;gap:6px !important;right:12px !important;bottom:12px !important}.fab svg{width:16px;height:16px}}@media (prefers-reduced-motion:reduce){.fab{transition:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Lilla em 3D", "url": "https://lillaem3d.com.br/", "image": "https://lillaem3d.com.br/img/capa.jpg", "description": "Lilla em 3D: impressão 3D sob medida em Sinop, MT. Você diz o que precisa e a gente imprime: utilidades, peças de reposição, presentes e decoração. Orçamento pelo WhatsApp.", "telephone": "+55 82 98119-9900", "areaServed": {"@type": "City", "name": "Sinop"}, "address": {"@type": "PostalAddress", "addressLocality": "Sinop", "addressRegion": "MT", "addressCountry": "BR"}, "sameAs": ["https://instagram.com/lillaem3d"]}</script>
 </head>
 <body>
 <div style="font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif; color: #4E1A33; background: #F7F0EB; font-size: 17px; line-height: 1.55">
 
   <!-- Cabeçalho -->
-  <header style="max-width: 1160px; margin: 0 auto; padding: 16px 24px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+  <header style="position: relative; max-width: 1160px; margin: 0 auto; padding: 16px 24px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
     <a href="#topo" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #4E1A33; min-height: 44px">
       <svg aria-hidden="true" width="44" height="44" viewBox="78 78 244 244">
         <path d="M200 200C174 174 130 98 200 82L200 200ZM200 200C226 174 302 130 318 200L200 200ZM200 200C226 226 270 302 200 318L200 200ZM200 200C174 226 98 270 82 200L200 200Z" fill="#BEABC9"></path>
@@ -67,12 +87,25 @@ textarea.fld{resize:vertical;min-height:96px}
         <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #6B4A5A">Sob demanda</span>
       </span>
     </a>
-    <nav aria-label="Seções" style="flex: 1 1 300px; max-width: 440px; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; overflow-x: auto">
+    <nav class="dnav" aria-label="Seções" style="flex: 1 1 300px; max-width: 440px; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; overflow-x: auto">
       <a href="#o-que-fazemos" style="text-decoration: none; font-weight: 700; font-size: 15px; color: #4E1A33; padding: 12px 0; white-space: nowrap">Exemplos</a>
       <a href="#ideias" style="text-decoration: none; font-weight: 700; font-size: 15px; color: #4E1A33; padding: 12px 0; white-space: nowrap">Ideias</a>
       <a href="#como-funciona" style="text-decoration: none; font-weight: 700; font-size: 15px; color: #4E1A33; padding: 12px 0; white-space: nowrap">Como funciona</a>
       <a href="#contato" style="text-decoration: none; font-weight: 700; font-size: 15px; color: #4E1A33; padding: 12px 0; white-space: nowrap">Contato</a>
     </nav>
+    <details class="mnav">
+      <summary aria-label="Abrir menu">
+        <svg class="mo" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="mx" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </summary>
+      <nav class="mpanel" aria-label="Seções">
+        <a href="#o-que-fazemos">Exemplos</a>
+        <a href="#ideias">Ideias</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contato">Contato</a>
+        <a class="mcta" href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento.">Pedir orçamento</a>
+      </nav>
+    </details>
     <a class="hcta" href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." style="align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 20px; border: 2px solid #4E1A33; border-radius: 999px; color: #4E1A33; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap">Pedir orçamento</a>
   </header>
 
@@ -85,13 +118,22 @@ textarea.fld{resize:vertical;min-height:96px}
       </div>
       <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1; letter-spacing: -0.025em; text-wrap: balance">Se dá para imaginar, a gente imprime.</h1>
     </div>
-    <figure style="grid-area: image; align-self: center; margin: 0; position: relative">
-      <img src="img/escultura.jpg" alt="Escultura de mulher com um pássaro pousado no joelho, impressa em 3D na cor preta" width="900" height="1125" style="position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; border: 2px solid #4E1A33; box-sizing: border-box">
-      <figcaption style="position: absolute; z-index: 2; left: 16px; bottom: 16px; max-width: calc(100% - 32px); box-sizing: border-box; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 16px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px">
-        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; color: #4E1A33">Escultura Sussurradora de Pássaros</span>
-        <span style="font-size: 13px; color: #6B4A5A">Foto real de uma peça nossa</span>
-      </figcaption>
-    </figure>
+    <div class="slides" style="grid-area: image; align-self: center">
+      <figure class="sl" style="margin: 0">
+        <img src="img/escultura.jpg" alt="Escultura de mulher com um pássaro pousado no joelho, impressa em 3D na cor preta" width="900" height="1125" style="position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; border: 2px solid #4E1A33; box-sizing: border-box">
+        <figcaption style="position: absolute; z-index: 2; left: 16px; bottom: 16px; max-width: calc(100% - 32px); box-sizing: border-box; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 16px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; color: #4E1A33">Escultura Sussurradora de Pássaros</span>
+          <span style="font-size: 13px; color: #6B4A5A">Foto real de uma peça nossa</span>
+        </figcaption>
+      </figure>
+      <figure class="sl" style="margin: 0">
+        <img src="img/vila1.jpg" alt="Montanha branca impressa em 3D, com igreja, castelo, casinhas, pinheiros e um trem sobre um viaduto" width="900" height="1125" decoding="async" style="position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; border: 2px solid #4E1A33; box-sizing: border-box">
+        <figcaption style="position: absolute; z-index: 2; left: 16px; bottom: 16px; max-width: calc(100% - 32px); box-sizing: border-box; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 16px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; color: #4E1A33">Vila na montanha com trem</span>
+          <span style="font-size: 13px; color: #6B4A5A">Foto real de uma peça nossa</span>
+        </figcaption>
+      </figure>
+    </div>
     <div style="grid-area: body; align-self: start; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
       <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #6B4A5A; max-width: 30em">Utilidades para o dia a dia, peças de reposição, presentes e decoração. Você diz o que precisa e a gente imprime em 3D, sob medida, em Sinop.</p>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
@@ -226,7 +268,7 @@ textarea.fld{resize:vertical;min-height:96px}
       <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Da sua ideia à peça na sua mão</h2>
       <p style="margin: 0; color: #6B4A5A; font-size: 18px">Tudo combinado pelo WhatsApp, do primeiro contato até a entrega.</p>
     </div>
-    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 24px">
+    <ol class="steps" style="list-style: none; margin: 0; padding: 0">
       <li style="background: #FFFFFF; border: 2px solid #4E1A33; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
         <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1; color: #7B5C9C">1</span>
         <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2">Mande sua ideia</h3>
@@ -446,11 +488,13 @@ textarea.fld{resize:vertical;min-height:96px}
   </footer>
 
 </div>
-<a href="https://wa.me/5582981199900?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." aria-label="Pedir orçamento no WhatsApp" style="position: fixed; right: 16px; bottom: 16px; z-index: 10; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 12px 20px; background: #4E1A33; color: #F7F0EB; font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 999px; border: 2px solid #F7F0EB; box-shadow: 0 6px 18px rgba(78, 26, 51, 0.35)">
+<a class="fab" id="fab" href="https://wa.me/5582981199900?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." aria-label="Pedir orçamento no WhatsApp" style="position: fixed; right: 16px; bottom: 16px; z-index: 10; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 12px 20px; background: #4E1A33; color: #F7F0EB; font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 999px; border: 2px solid #F7F0EB; box-shadow: 0 6px 18px rgba(78, 26, 51, 0.35)">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"></path></svg>
 Orçamento
 </a>
-<script>(function(){var f=document.getElementById('pedido'),a=document.getElementById('pedido-enviar');if(!f||!a)return;
+<script>document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open')})});
+(function(){var b=document.getElementById('fab');if(b){var t,hide=false;window.addEventListener('scroll',function(){if(hide)return;b.classList.add('dim');clearTimeout(t);t=setTimeout(function(){b.classList.remove('dim')},500)},{passive:true});var c=document.getElementById('contato');if(c&&'IntersectionObserver' in window){new IntersectionObserver(function(e){hide=e[0].isIntersecting;b.classList.toggle('off',hide);if(hide)b.classList.remove('dim')},{threshold:0.15}).observe(c)}}})();
+(function(){var f=document.getElementById('pedido'),a=document.getElementById('pedido-enviar');if(!f||!a)return;
 function v(n){var e=f.elements[n];return e?String(e.value||'').trim():''}
 function up(){var l=['Olá! Vim pelo site da Lilla em 3D e quero um orçamento.'];
 if(v('ideia'))l.push('O que preciso: '+v('ideia'));
