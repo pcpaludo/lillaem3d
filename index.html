@@ -80,7 +80,7 @@ textarea.fld{resize:vertical;min-height:96px}
 @media (prefers-reduced-motion:reduce){.sit a{transition:none}}
 .idl a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;border:1px solid #A98398;border-radius:999px;padding:7px 14px;font-size:15px;line-height:1.3;color:#F7F0EB;text-decoration:none}
 .idl a:hover{background:#F7F0EB;color:#4E1A33;border-color:#F7F0EB}
-.idl a:focus-visible{outline:2px solid #F7F0EB;outline-offset:2px}
+.idl a:focus-visible{outline:2px solid #F7F0EB;outline-offset:2px}@media (max-width:640px){#ideias .idl{flex-wrap:nowrap !important;overflow-x:auto;margin:0 -24px !important;padding:2px 24px 8px !important;scroll-padding-left:24px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}#ideias .idl::-webkit-scrollbar{display:none}#ideias .idl li{flex:none}#ideias .idl a{white-space:nowrap}#ideias h3{font-size:21px !important}.steps{gap:18px !important}.steps li{display:grid !important;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:4px !important;padding:16px 0 0 !important}.steps li>span{grid-row:1 / span 2;font-size:36px !important}.steps li>h3,.steps li>p{grid-column:2}.steps li>p{font-size:15px !important}#brindes .occ{flex-wrap:nowrap !important;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-bottom:4px}#brindes .occ::-webkit-scrollbar{display:none}#brindes .occ li{flex:none;white-space:nowrap}#brindes a{font-size:16px !important;padding:12px 22px !important}.idgrupos{row-gap:26px !important}#ideias .idgrupos>div{gap:10px !important}}@media (min-width:381px) and (max-width:640px){.cores6{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:8px 4px !important}.cores6>li{gap:6px !important}.cores6>li>span:first-child{width:46px !important;height:46px !important}.cores6>li>span:first-child>span{width:14px !important;height:14px !important}.cores6>li>span:last-child{font-size:12px !important}}@media (max-width:640px){.medidas{padding-top:22px !important;gap:14px !important}.medidas dt{font-size:22px !important}.medidas dd{font-size:15px !important}}
 .occ{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .occ li{border:1px solid #A98398;border-radius:999px;padding:7px 14px;font-size:15px;line-height:1.3;color:#F7F0EB}
 .cardlinks{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start}
@@ -293,6 +293,19 @@ textarea.fld{resize:vertical;min-height:96px}
       </div>
     </div>
   </section>
+  <section id="brindes" style="max-width: 1160px; margin: 0 auto; padding: 0 24px 80px">
+    <div style="background: #4E1A33; color: #F7F0EB; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); align-items: center; gap: 28px 56px">
+      <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #D9C4D0">Para empresas e eventos</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Brindes com a cara da sua marca ou da sua festa</h2>
+        <p style="margin: 0; color: #EADDE6; font-size: 18px; max-width: 34em">Chaveiro com logo, display de Pix, plaquinha de mesa, porta-cartão, troféu, lembrancinha. A partir de 10 peças o pedido tem desconto, e você aprova a prévia antes de a gente produzir o lote.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start; min-width: 0">
+        <ul class="occ" aria-label="Ocasiões"><li>Fim de ano</li><li>Feiras e agro shows</li><li>Inauguração</li><li>Aniversário da empresa</li><li>Lembrancinha de festa</li><li>Formatura</li></ul>
+        <a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento%20de%20brindes." style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 12px 26px; background: #F7F0EB; color: #4E1A33; font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 999px">Pedir orçamento de brindes</a>
+      </div>
+    </div>
+  </section>
 
   <!-- Ideias -->
   <section id="ideias" style="background-color: #4E1A33; background-image: repeating-linear-gradient(0deg, rgba(247, 240, 235, 0.05) 0px, rgba(247, 240, 235, 0.05) 1px, transparent 1px, transparent 8px); color: #F7F0EB">
@@ -301,7 +314,7 @@ textarea.fld{resize:vertical;min-height:96px}
         <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance">Pode pedir o que quiser.</h2>
         <p style="margin: 0; color: #EADDE6; font-size: 19px">Os exemplos acima são só uma amostra. Se dá para fazer em plástico e cabe na impressora, a gente provavelmente faz. Algumas ideias para começar. Toque numa delas para pedir pelo WhatsApp:</p>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px 56px">
+      <div class="idgrupos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px 56px">
         <div style="display: flex; flex-direction: column; gap: 14px">
           <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.15; color: #F7F0EB">Para usar todo dia</h3>
           <ul class="idl" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px"><li><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Suporte%20de%20celular.">Suporte de celular</a></li><li><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Organizador%20de%20gaveta.">Organizador de gaveta</a></li><li><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Porta-chaves.">Porta-chaves</a></li><li><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Gancho%20de%20parede.">Gancho de parede</a></li><li><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Organizador%20de%20cabos.">Organizador de cabos</a></li><li><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Porta-controles.">Porta-controles</a></li><li><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Saboneteira.">Saboneteira</a></li><li><a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Suporte%20de%20fone.">Suporte de fone</a></li></ul>
@@ -363,7 +376,7 @@ textarea.fld{resize:vertical;min-height:96px}
         <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Da cor que você quiser</h2>
         <p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 34em">Seis cores saem direto da impressora. Precisa de outro tom? Sob pedido, a peça pode ser pintada à mão.</p>
       </div>
-      <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(96px, (640px - 100%) * 999, (100% - 24px) / 3), 1fr)); gap: 24px 12px">
+      <ul class="cores6" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(96px, (640px - 100%) * 999, (100% - 24px) / 3), 1fr)); gap: 24px 12px">
         <li style="display: flex; flex-direction: column; align-items: center; gap: 10px">
           <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #1E1E1E; border: 2px solid #4E1A33; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="width: 22px; height: 22px; border-radius: 50%; background: #EDE5F2; border: 2px solid #4E1A33; box-sizing: border-box"></span></span>
           <span style="font-weight: 700; font-size: 15px">Preto</span>
@@ -396,7 +409,7 @@ textarea.fld{resize:vertical;min-height:96px}
           <span style="color: #6B4A5A; font-size: 16px">Sob pedido, em qualquer outro tom.</span>
         </div>
       </div>
-      <dl style="margin: 0; padding-top: 32px; border-top: 2px solid #D9CBE2; display: flex; flex-wrap: wrap; gap: 20px 40px">
+      <dl class="medidas" style="margin: 0; padding-top: 32px; border-top: 2px solid #D9CBE2; display: flex; flex-wrap: wrap; gap: 20px 40px">
         <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
           <dt style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.1">Até 25 cm</dt>
           <dd style="margin: 0; color: #6B4A5A; font-size: 16px">por peça, em cada direção</dd>
@@ -467,19 +480,7 @@ textarea.fld{resize:vertical;min-height:96px}
   </section>
 
   <!-- Brindes -->
-  <section id="brindes" style="max-width: 1160px; margin: 0 auto; padding: 80px 24px">
-    <div style="background: #4E1A33; color: #F7F0EB; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); align-items: center; gap: 28px 56px">
-      <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
-        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #D9C4D0">Para empresas e eventos</span>
-        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Brindes com a cara da sua marca ou da sua festa</h2>
-        <p style="margin: 0; color: #EADDE6; font-size: 18px; max-width: 34em">Chaveiro com logo, display de Pix, plaquinha de mesa, porta-cartão, troféu, lembrancinha. A partir de 10 peças o pedido tem desconto, e você aprova a prévia antes de a gente produzir o lote.</p>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start; min-width: 0">
-        <ul class="occ" aria-label="Ocasiões"><li>Fim de ano</li><li>Feiras e agro shows</li><li>Inauguração</li><li>Aniversário da empresa</li><li>Lembrancinha de festa</li><li>Formatura</li></ul>
-        <a href="https://wa.me/5582981199900?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento%20de%20brindes." style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 12px 26px; background: #F7F0EB; color: #4E1A33; font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 999px">Pedir orçamento de brindes</a>
-      </div>
-    </div>
-  </section>
+  
 
   <!-- Contato -->
   <section id="contato" style="background: #FFFFFF; border-top: 2px solid #4E1A33">
@@ -578,7 +579,7 @@ textarea.fld{resize:vertical;min-height:96px}
 Orçamento
 </a>
 <script>document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open')})});
-(function(){var b=document.getElementById('fab');if(b){var t,hide=false;window.addEventListener('scroll',function(){if(hide)return;b.classList.add('dim');clearTimeout(t);t=setTimeout(function(){b.classList.remove('dim')},500)},{passive:true});var c=document.getElementById('contato');if(c&&'IntersectionObserver' in window){new IntersectionObserver(function(e){hide=e[0].isIntersecting;b.classList.toggle('off',hide);if(hide)b.classList.remove('dim')},{threshold:0.15}).observe(c)}}})();
+(function(){var b=document.getElementById('fab');if(!b)return;var t,st={h:true,c:false};function up(){var off=st.h||st.c;b.classList.toggle('off',off);if(off)b.classList.remove('dim')}up();window.addEventListener('scroll',function(){if(st.h||st.c)return;b.classList.add('dim');clearTimeout(t);t=setTimeout(function(){b.classList.remove('dim')},500)},{passive:true});if('IntersectionObserver' in window){var c=document.getElementById('contato');if(c)new IntersectionObserver(function(e){st.c=e[0].isIntersecting;up()},{threshold:0.15}).observe(c);var h=document.getElementById('topo');if(h){new IntersectionObserver(function(e){st.h=e[0].isIntersecting;up()},{rootMargin:'0px 0px -55% 0px'}).observe(h)}else{st.h=false;up()}}else{st.h=false;up()}})();
 (function(){var f=document.getElementById('pedido'),a=document.getElementById('pedido-enviar');if(!f||!a)return;
 function v(n){var e=f.elements[n];return e?String(e.value||'').trim():''}
 function up(){var l=['Olá! Vim pelo site da Lilla em 3D e quero um orçamento.'];
