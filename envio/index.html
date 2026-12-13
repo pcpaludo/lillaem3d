@@ -1,0 +1,7 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Envio</title></head><body style="font:16px system-ui;padding:20px">carregando…
+<script>
+(async()=>{const names=['lilla-como-pedir-1.jpg','lilla-como-pedir-2.jpg','lilla-como-pedir-3.jpg'];const files=[];
+for(const n of names){const r=await fetch(n,{cache:'no-store'});files.push({name:n,type:'image/jpeg',buf:await r.arrayBuffer()})}
+let k=0;function send(){k++;if(window.opener){try{window.opener.postMessage({lillaFiles:files},'https://www.instagram.com');document.body.textContent='enviado '+k}catch(e){document.body.textContent='erro '+e}}else{document.body.textContent='sem opener'}}
+send();setInterval(send,1500);})();
+</script></body></html>
