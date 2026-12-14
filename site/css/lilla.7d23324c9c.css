@@ -384,6 +384,9 @@ select.campo__entrada { -webkit-appearance: none; appearance: none; padding-righ
 .cabeca-pagina__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .cabeca-pagina__lado { padding: 24px; border-radius: var(--raio-g); background: var(--lilas-bruma); }
 .cabeca-pagina__lado h2 { font-size: 1.25rem; }
+.cabeca-pagina__foto { margin: -12px -12px 20px; }
+.cabeca-pagina__foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(var(--raio-g) - 10px); }
+.cabeca-pagina__foto figcaption { margin-top: 8px; padding-inline: 4px; color: var(--texto-suave); font-size: .875rem; }
 .cabeca-pagina__lado .lista-check { margin-top: 14px; }
 .lista-check li { display: flex; align-items: flex-start; gap: 12px; }
 .lista-check li + li { margin-top: 12px; }
