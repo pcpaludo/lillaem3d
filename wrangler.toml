@@ -1,0 +1,4 @@
+# Configuração do Cloudflare Pages: a pasta publicada é site/ (gerada por fonte/build.py).
+name = "lillaem3d"
+pages_build_output_dir = "./site"
+compatibility_date = "2026-12-01"

@@ -1,0 +1,61 @@
+<form class="pedido" data-pedido action="#" novalidate>
+  <div class="campo campo--largo">
+    <label class="campo__rotulo" for="p-ideia">O que você precisa?</label>
+    <textarea class="campo__entrada" id="p-ideia" name="ideia" rows="3" placeholder="Ex.: um suporte de celular para a mesa do escritório"></textarea>
+  </div>
+  <fieldset class="campo campo--largo">
+    <legend class="campo__rotulo">Tamanho aproximado</legend>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="tamanho" value="Pequena (até 5 cm)"><span>Pequena, até 5 cm</span></label>
+      <label class="chip"><input type="radio" name="tamanho" value="Média (até 12 cm)"><span>Média, até 12 cm</span></label>
+      <label class="chip"><input type="radio" name="tamanho" value="Grande (até 25 cm)"><span>Grande, até 25 cm</span></label>
+      <label class="chip"><input type="radio" name="tamanho" value="" checked><span>Não sei</span></label>
+    </div>
+  </fieldset>
+  <div class="campo">
+    <label class="campo__rotulo" for="p-material">Material</label>
+    <select class="campo__entrada" id="p-material" name="material">
+      <option value="">Vocês indicam</option>
+      <option>PLA</option>
+      <option>PLA Silk</option>
+      <option>PETG</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label class="campo__rotulo" for="p-cores">Cores</label>
+    <input class="campo__entrada" id="p-cores" name="cores" type="text" placeholder="Ex.: preto e branco">
+  </div>
+  <div class="campo">
+    <label class="campo__rotulo" for="p-qtd">Quantidade</label>
+    <input class="campo__entrada" id="p-qtd" name="qtd" type="number" inputmode="numeric" min="1" value="1">
+  </div>
+  <div class="campo">
+    <label class="campo__rotulo" for="p-nome">Seu nome</label>
+    <input class="campo__entrada" id="p-nome" name="nome" type="text" autocomplete="given-name">
+  </div>
+  <fieldset class="campo campo--largo">
+    <legend class="campo__rotulo">Pra quando?</legend>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="prazo" value="O quanto antes"><span>O quanto antes</span></label>
+      <label class="chip"><input type="radio" name="prazo" value="Esta semana"><span>Esta semana</span></label>
+      <label class="chip"><input type="radio" name="prazo" value="Este mês"><span>Este mês</span></label>
+      <label class="chip"><input type="radio" name="prazo" value="" checked><span>Sem pressa</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="campo campo--largo">
+    <legend class="campo__rotulo">Entrega ou retirada?</legend>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="entrega" value="Entrega em Sinop"><span>Entrega em Sinop</span></label>
+      <label class="chip"><input type="radio" name="entrega" value="Retiro com vocês"><span>Retiro com vocês</span></label>
+      <label class="chip"><input type="radio" name="entrega" value="" checked><span>Ainda não sei</span></label>
+    </div>
+  </fieldset>
+  <div class="campo campo--largo">
+    <label class="campo__rotulo" for="p-ref">Link de referência <span class="campo__opcional">(opcional)</span></label>
+    <input class="campo__entrada" id="p-ref" name="ref" type="url" inputmode="url" placeholder="Cole aqui um link, se tiver">
+  </div>
+  <div class="pedido__enviar campo--largo">
+    <a class="botao botao--primario" data-pedido-enviar href="{{wa_padrao}}">{% icone mensagem %}Enviar pelo WhatsApp</a>
+    <p class="pedido__dica">Não precisa ter tudo: só a ideia já serve. Fotos e desenhos você manda lá na conversa.</p>
+  </div>
+</form>

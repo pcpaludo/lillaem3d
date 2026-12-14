@@ -1,0 +1,17 @@
+{
+  "_leia": "Dados gerais do site. Depois de mudar, rode: python3 fonte/build.py",
+  "nome": "Lilla em 3D",
+  "url": "https://lillaem3d.com.br",
+  "whatsapp": "5566992096109",
+  "whatsapp_exibir": "(66) 99209-6109",
+  "instagram": "lillaem3d",
+  "cidade": "Sinop",
+  "uf": "MT",
+  "estado": "Mato Grosso",
+  "msg_padrao": "Olá! Vim pelo site da Lilla em 3D e quero um orçamento.",
+  "atalhos": [
+    {"caminho": "/whatsapp", "mensagem": "Olá! Vim pelo Instagram e quero fazer um orçamento."},
+    {"caminho": "/zap", "mensagem": "Olá! Vim pelo site da Lilla em 3D e quero fazer um orçamento."},
+    {"caminho": "/cartao", "mensagem": "Olá! Peguei o cartão da Lilla em 3D e quero fazer um orçamento."}
+  ]
+}

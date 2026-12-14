@@ -1,0 +1,44 @@
+{
+  "_leia": "Premissas do simulador de faixa de preço. A conta é a mesma da calculadora (doc claude/precificacao.md). Mude os números e rode python3 fonte/build.py: o site recalcula as faixas sozinho. Só os preços finais vão para o site, os custos e o lucro não aparecem.",
+
+  "custos": {
+    "kg": {"pla": 110, "silk": 140, "petg": 115},
+    "impressora_reais": 4000,
+    "vida_util_horas": 5000,
+    "consumo_watts": 100,
+    "tarifa_kwh": 1.10,
+    "manutencao_por_hora": 0.30,
+    "falhas_pct": 10,
+    "hora_trabalho": 25,
+    "trabalho_pedido_min": 15,
+    "trabalho_por_peca_extra_min": 1,
+    "trabalho_varias_cores_min": 15,
+    "lucro_pct": 100,
+    "lucro_quantidade_pct": 60,
+    "quantidade_com_desconto": 10,
+    "fator_tempo_lote": 0.85,
+    "minimo_pedido": 40,
+    "arredondar_para": 5
+  },
+
+  "_nota_tamanhos": "Gramas e horas de UMA peça em PLA, 1 cor, como o fatiador costuma mostrar. O primeiro número é a peça mais simples do tamanho, o segundo é a mais cheia.",
+  "tamanhos": {
+    "pequena": {"rotulo": "Pequena", "ate_cm": 5,  "exemplo": "chaveiro, presilha, botão", "gramas": [5, 25],    "horas": [0.5, 1.5]},
+    "media":   {"rotulo": "Média",   "ate_cm": 12, "exemplo": "cabe na mão",               "gramas": [30, 100],  "horas": [2, 6]},
+    "grande":  {"rotulo": "Grande",  "ate_cm": 25, "exemplo": "até um palmo",              "gramas": [150, 380], "horas": [8, 16]}
+  },
+
+  "_nota_materiais": "fator_tempo: PLA Silk e PETG imprimem um pouco mais devagar que o PLA comum.",
+  "materiais": {
+    "pla":  {"rotulo": "PLA",      "fator_tempo": 1.0},
+    "silk": {"rotulo": "PLA Silk", "fator_tempo": 1.15},
+    "petg": {"rotulo": "PETG",     "fator_tempo": 1.15}
+  },
+
+  "_nota_varias_cores": "O que se soma a cada peça quando ela tem de 2 a 4 cores (filamento gasto na troca de cor e tempo a mais).",
+  "varias_cores": {
+    "pequena": {"gramas": [5, 15],   "horas": [0.3, 1]},
+    "media":   {"gramas": [15, 45],  "horas": [1, 3]},
+    "grande":  {"gramas": [40, 100], "horas": [3, 6]}
+  }
+}

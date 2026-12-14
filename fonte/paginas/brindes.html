@@ -1,0 +1,77 @@
+<!--
+titulo: Brindes personalizados em impressão 3D em Sinop | Lilla em 3D
+descricao: Chaveiro com logo, display de Pix, plaquinha de mesa, troféu e lembrancinhas em impressão 3D, com desconto a partir de 10 peças iguais. Lilla em 3D, Sinop, MT.
+caminho: /brindes/
+simulador: sim
+-->
+<section class="cabeca-pagina">
+  <div class="container cabeca-pagina__grade">
+    <div>
+      <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Brindes</li></ol></nav>
+      <p class="rotulo">Para empresas e eventos</p>
+      <h1>Brindes com a cara da sua marca ou da sua festa</h1>
+      <p class="cabeca-pagina__intro">Chaveiro com logo, display de Pix, plaquinha de mesa, porta-cartão, troféu, lembrancinha. A partir de 10 peças iguais o pedido tem desconto, e você aprova a prévia antes de a gente produzir o lote.</p>
+      <div class="cabeca-pagina__acoes">
+        <a class="botao botao--primario" href="{% wa Olá! Vim pelo site da Lilla em 3D e quero um orçamento de brindes. %}">{% icone mensagem %}Pedir orçamento de brindes</a>
+        <a class="botao botao--contorno" href="#simulador">Simular o preço</a>
+      </div>
+    </div>
+    <aside class="cabeca-pagina__lado" aria-label="Ocasiões">
+      <h2>Para que ocasião?</h2>
+      <ul class="tags" style="margin-top:14px">
+        <li>Fim de ano</li>
+        <li>Feiras e agro shows</li>
+        <li>Inauguração</li>
+        <li>Aniversário da empresa</li>
+        <li>Lembrancinha de festa</li>
+        <li>Formatura</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="secao secao--papel" id="ideias">
+  <div class="container">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao">Ideias de brinde</h2>
+      <p class="intro">Todos com a sua logo, o nome da festa ou a data, nas cores que você escolher.</p>
+    </div>
+    <ul class="cartoes cartoes--4">
+      <li class="cartao">{% icone etiqueta %}<h3>Chaveiro com logo</h3><p>Leve, útil e vai junto para todo lado.</p></li>
+      <li class="cartao">{% icone imagem %}<h3>Display de Pix</h3><p>Plaquinha para o balcão, com o QR Code do Pix da loja.</p></li>
+      <li class="cartao">{% icone maleta %}<h3>Plaquinha de mesa</h3><p>Para recepção, evento, restaurante e mesa de escritório.</p></li>
+      <li class="cartao">{% icone cubo %}<h3>Porta-cartão</h3><p>Fica no balcão com os cartões da empresa à mão.</p></li>
+      <li class="cartao">{% icone presente %}<h3>Troféu e medalha</h3><p>Para premiar a equipe, um campeonato ou uma turma.</p></li>
+      <li class="cartao">{% icone presente %}<h3>Lembrancinha de festa</h3><p>Miniaturas e enfeites no tema da festa.</p></li>
+      <li class="cartao">{% icone casa %}<h3>Suporte de celular</h3><p>Brinde útil, que fica na mesa de quem ganha.</p></li>
+      <li class="cartao">{% icone mais %}<h3>Outra ideia</h3><p>Conte o que imaginou que a gente vê como fazer.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao" id="como-funciona">
+  <div class="container">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao">Como funciona um pedido em quantidade</h2>
+      <p class="intro">Você aprova uma peça antes de a gente produzir o lote inteiro.</p>
+    </div>
+    <ol class="etapas etapas--4">
+      <li class="etapa"><h3>Conte o que precisa</h3><p>A ideia, a quantidade e a data do evento ou da entrega.</p></li>
+      <li class="etapa"><h3>Orçamento e prévia</h3><p>A gente manda o preço, o prazo e uma imagem de como a peça vai ficar.</p></li>
+      <li class="etapa"><h3>Produção do lote</h3><p>Com o seu ok, a gente imprime e confere o acabamento das peças.</p></li>
+      <li class="etapa"><h3>Entrega ou retirada</h3><p>Em Sinop, a gente entrega ou você retira com a gente.</p></li>
+    </ol>
+    <div class="nota">{% icone calendario %}<p><strong>Tem data marcada?</strong> O prazo é combinado no orçamento. Para evento com data certa, quanto antes você chamar, melhor.</p></div>
+  </div>
+</section>
+
+<section class="secao secao--lilas" id="simulador">
+  <div class="container">
+    <div class="cabeca-secao">
+      <p class="rotulo">Simulador de preço</p>
+      <h2 class="titulo-secao">Simule o preço do lote</h2>
+      <p class="intro">A partir de 10 peças iguais o preço de cada uma cai. Mude a quantidade para ver.</p>
+    </div>
+    {% parte simulador sim_tamanho=pequena sim_material=pla sim_cores=1 sim_qtd=20 %}
+  </div>
+</section>

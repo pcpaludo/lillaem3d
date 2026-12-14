@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lilla em 3D, impressão 3D em Sinop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/_blob/b97b083ebe3da249baccf74ede1ff152) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/_blob/b081de3fead07494001a31c86dadbb1a) format('woff')}
+body{margin:0;background:#F7F0EB}
+html{scroll-behavior:smooth}
+a{color:#7B5C9C}a:hover{color:#4E1A33}
+a:focus-visible{outline:2px solid #4E1A33;outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head image" "body image";column-gap:64px;row-gap:24px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}@media (min-width:861px){.gal>.ideia{grid-column:1/-1;flex-direction:row !important;align-items:center;gap:40px !important;padding:36px 44px !important}.gal>.ideia>div:first-child{flex:1.3 1 0}.gal>.ideia>div:nth-child(2){flex:1 1 0;padding-top:0 !important;border-top:0 !important;padding-left:36px;border-left:1px solid #7A4A63}.gal>.ideia>a{align-self:center !important;flex:none}}@media (min-width:861px){.destaque>img{aspect-ratio:1/1 !important;height:auto !important}.gal>.card>div{min-height:0}.gal .cardlinks{margin-top:auto}}@media (min-width:1100px){.gal{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:20px !important}.gal>.card:not(.ideia) h3{font-size:21px !important}.gal>.ideia{grid-column:span 2 !important;flex-direction:column !important;align-items:stretch !important;justify-content:space-between !important;gap:22px !important;padding:32px 36px !important}.gal>.ideia>div:first-child,.gal>.ideia>div:nth-child(2){flex:none !important}.gal>.ideia>div:nth-child(2){padding-left:0 !important;border-left:0 !important;padding-top:16px !important;border-top:1px solid #7A4A63 !important}.gal>.ideia>a{align-self:flex-start !important}}
+.swipe{display:none}
+.feat2{display:block}
+.hcta{display:inline-flex}
+.faq summary{list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq .faqi{flex:none;transition:transform .2s ease}
+.faq[open] .faqi{transform:rotate(45deg)}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+@media (hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(78,26,51,.16)}}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "image" "body";row-gap:28px}.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 12px;scroll-padding-left:24px}.gal>*{flex:0 0 80%;scroll-snap-align:start;min-width:0}.swipe{display:block}.feat2{display:none}.hcta{display:none}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 16px;border:2px solid #4E1A33;border-radius:999px;background:#fff;font-weight:600;font-size:15px}
+.chip input:checked+span{background:#4E1A33;color:#F7F0EB}
+.chip input:focus-visible+span{outline:2px solid #7B5C9C;outline-offset:2px}
+.fld{width:100%;box-sizing:border-box;border:2px solid #4E1A33;border-radius:14px;background:#fff;padding:12px 14px;font:inherit;font-size:16px;color:#4E1A33}
+.fld:focus-visible{outline:2px solid #7B5C9C;outline-offset:2px}
+.fld::placeholder{color:#7E6472}
+textarea.fld{resize:vertical;min-height:96px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.steps{grid-template-columns:minmax(0,1fr)}}
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;box-sizing:border-box;border:2px solid #4E1A33;border-radius:14px;cursor:pointer;color:#4E1A33;background:#F7F0EB}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary:focus-visible{outline:2px solid #7B5C9C;outline-offset:2px}
+.mnav .mx{display:none}
+.mnav[open] .mx{display:block}
+.mnav[open] .mo{display:none}
+.mnav .mpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:220px;display:flex;flex-direction:column;background:#F7F0EB;border:2px solid #4E1A33;border-radius:18px;padding:8px;box-shadow:0 14px 30px rgba(78,26,51,.18)}
+.mnav .mpanel a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px;color:#4E1A33}
+.mnav .mpanel a:hover{background:#EDE5F2}
+.mnav .mpanel a.mcta{margin-top:6px;justify-content:center;background:#4E1A33;color:#F7F0EB}
+@media (max-width:860px){.dnav{display:none !important}.mnav{display:block}}
+.slides{position:relative;display:grid}
+.slides>.sl{grid-area:1/1;margin:0;position:relative;animation:slfade 12s infinite}
+.slides>.sl:nth-child(2){animation-delay:6s;opacity:0}
+@keyframes slfade{0%{opacity:1;visibility:visible}42%{opacity:1;visibility:visible}50%{opacity:0;visibility:hidden}92%{opacity:0;visibility:hidden}100%{opacity:1;visibility:visible}}
+@media (prefers-reduced-motion:reduce){.slides>.sl{animation:none}.slides>.sl:nth-child(2){display:none}}
+.sit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.sit a{display:flex;flex-direction:column;gap:12px;background:#fff;border:2px solid #E3D6DC;border-radius:20px;padding:20px;color:#4E1A33;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.sit a:hover{color:#4E1A33;border-color:#4E1A33}
+@media (hover:hover){.sit a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(78,26,51,.14)}}
+.sit .si{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:#EDE5F2;flex:none}
+.sit .st{display:flex;flex-direction:column;gap:4px}
+.sit strong{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px;line-height:1.15}
+.sit .sd{font-size:15px;line-height:1.4;color:#6B4A5A}
+@media (max-width:1080px){.sit{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.sit{grid-template-columns:minmax(0,1fr);gap:10px}.sit a{flex-direction:row;align-items:center;padding:14px 16px;gap:14px}.sit strong{font-size:18px}.sit .sd{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.sit a{transition:none}}
+.idl a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;border:1px solid #A98398;border-radius:999px;padding:7px 14px;font-size:15px;line-height:1.3;color:#F7F0EB;text-decoration:none}
+.idl a:hover{background:#F7F0EB;color:#4E1A33;border-color:#F7F0EB}
+.idl a:focus-visible{outline:2px solid #F7F0EB;outline-offset:2px}@media (max-width:640px){#ideias .idl{flex-wrap:nowrap !important;overflow-x:auto;margin:0 -24px !important;padding:2px 24px 8px !important;scroll-padding-left:24px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}#ideias .idl::-webkit-scrollbar{display:none}#ideias .idl li{flex:none}#ideias .idl a{white-space:nowrap}#ideias h3{font-size:21px !important}.steps{gap:18px !important}.steps li{display:grid !important;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:4px !important;padding:16px 0 0 !important}.steps li>span{grid-row:1 / span 2;font-size:36px !important}.steps li>h3,.steps li>p{grid-column:2}.steps li>p{font-size:15px !important}#brindes .occ{flex-wrap:nowrap !important;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-bottom:4px}#brindes .occ::-webkit-scrollbar{display:none}#brindes .occ li{flex:none;white-space:nowrap}#brindes a{font-size:16px !important;padding:12px 22px !important}.idgrupos{row-gap:26px !important}#ideias .idgrupos>div{gap:10px !important}}@media (min-width:381px) and (max-width:640px){.cores6{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:8px 4px !important}.cores6>li{gap:6px !important}.cores6>li>span:first-child{width:46px !important;height:46px !important}.cores6>li>span:first-child>span{width:14px !important;height:14px !important}.cores6>li>span:last-child{font-size:12px !important}}@media (max-width:640px){.medidas{padding-top:22px !important;gap:14px !important}.medidas dt{font-size:22px !important}.medidas dd{font-size:15px !important}}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.occ li{border:1px solid #A98398;border-radius:999px;padding:7px 14px;font-size:15px;line-height:1.3;color:#F7F0EB}
+.cardlinks{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start}
+.cardlinks .alt{font-size:15px;font-weight:600;color:#6B4A5A;min-height:36px;display:inline-flex;align-items:center}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif; color: #4E1A33; background: #F7F0EB; font-size: 17px; line-height: 1.55">
+
+  <!-- Cabeçalho -->
+  <header style="position: relative; max-width: 1160px; margin: 0 auto; padding: 16px 24px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+    <a href="#topo" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #4E1A33; min-height: 44px">
+      <svg aria-hidden="true" width="44" height="44" viewBox="78 78 244 244">
+        <path d="M200 200C174 174 130 98 200 82L200 200ZM200 200C226 174 302 130 318 200L200 200ZM200 200C226 226 270 302 200 318L200 200ZM200 200C174 226 98 270 82 200L200 200Z" fill="#BEABC9"></path>
+        <path d="M200 200C226 174 270 98 200 82L200 200ZM200 200C226 226 302 270 318 200L200 200ZM200 200C174 226 130 302 200 318L200 200ZM200 200C174 174 98 130 82 200L200 200Z" fill="#9479B0"></path>
+        <circle cx="200" cy="200" r="13" fill="#4E1A33"></circle>
+      </svg>
+      <span style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 26px; line-height: 1; letter-spacing: -0.01em; color: #4E1A33">Lilla em 3D</span>
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #6B4A5A">Sob demanda</span>
+      </span>
+    </a>
+    <nav class="dnav" aria-label="Seções" style="flex: 1 1 300px; max-width: 440px; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; overflow-x: auto">
+      <a href="#o-que-fazemos" style="text-decoration: none; font-weight: 700; font-size: 15px; color: #4E1A33; padding: 12px 0; white-space: nowrap">Exemplos</a>
+      <a href="#ideias" style="text-decoration: none; font-weight: 700; font-size: 15px; color: #4E1A33; padding: 12px 0; white-space: nowrap">Ideias</a>
+      <a href="#como-funciona" style="text-decoration: none; font-weight: 700; font-size: 15px; color: #4E1A33; padding: 12px 0; white-space: nowrap">Como funciona</a>
+      <a href="#contato" style="text-decoration: none; font-weight: 700; font-size: 15px; color: #4E1A33; padding: 12px 0; white-space: nowrap">Contato</a>
+    </nav>
+    <details class="mnav">
+      <summary aria-label="Abrir menu">
+        <svg class="mo" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="mx" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </summary>
+      <nav class="mpanel" aria-label="Seções">
+        <a href="#o-que-fazemos">Exemplos</a>
+        <a href="#ideias">Ideias</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contato">Contato</a>
+        <a class="mcta" href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento.">Pedir orçamento</a>
+      </nav>
+    </details>
+    <a class="hcta" href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." style="align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 20px; border: 2px solid #4E1A33; border-radius: 999px; color: #4E1A33; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap">Pedir orçamento</a>
+  </header>
+
+  <!-- Hero -->
+  <section id="topo" class="hero" style="max-width: 1160px; margin: 0 auto; padding: 32px 24px 64px">
+    <div style="grid-area: head; align-self: end; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+      <div style="display: inline-flex; align-items: center; gap: 8px; background: #EDE5F2; color: #4E1A33; font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+        Feito em Sinop, MT
+      </div>
+      <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1; letter-spacing: -0.025em; text-wrap: balance">Se dá para imaginar, a gente imprime.</h1>
+    </div>
+    <figure style="grid-area: image; align-self: center; margin: 0; position: relative">
+        <img src="/_blob/5d80a70fd4cb2fc72bbfb53b4e069a18" alt="Montanha branca impressa em 3D, com igreja, castelo, casinhas, pinheiros e um trem sobre um viaduto" width="900" height="1125" style="position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; border: 2px solid #4E1A33; box-sizing: border-box">
+        <figcaption style="position: absolute; z-index: 2; left: 16px; bottom: 16px; max-width: calc(100% - 32px); box-sizing: border-box; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 16px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; color: #4E1A33">Vila na montanha com trem</span>
+          <span style="font-size: 13px; color: #6B4A5A">Peça feita por nós</span>
+        </figcaption>
+      </figure>
+    <div style="grid-area: body; align-self: start; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+      <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #6B4A5A; max-width: 30em">Utilidades para o dia a dia, peças de reposição, presentes e decoração. Você diz o que precisa e a gente imprime em 3D, sob medida, em Sinop.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+        <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; box-sizing: border-box; padding: 14px 26px; background: #4E1A33; color: #F7F0EB; font-weight: 600; font-size: 18px; white-space: nowrap; text-decoration: none; border-radius: 999px">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+          Pedir orçamento
+        </a>
+        <a href="#o-que-fazemos" style="font-weight: 600; padding: 12px 0">Ver exemplos</a>
+      </div>
+      <dl style="margin: 8px 0 0; padding: 20px 0 0; border-top: 2px solid #E3D6DC; display: flex; flex-wrap: wrap; gap: 16px 28px; align-self: stretch">
+          <div style="flex: 1 1 110px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <dt style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.1; color: #4E1A33">Até 15 min</dt>
+            <dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #6B4A5A">para responder no WhatsApp, em geral</dd>
+          </div>
+          <div style="flex: 1 1 110px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <dt style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.1; color: #4E1A33">Em Sinop</dt>
+            <dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #6B4A5A">entrega ou retirada com a gente</dd>
+          </div>
+          <div style="flex: 1 1 110px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <dt style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.1; color: #4E1A33">10 ou mais</dt>
+            <dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #6B4A5A">peças iguais têm desconto</dd>
+          </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Situações -->
+  <section id="situacoes" aria-labelledby="situacoes-t" style="border-top: 2px solid #4E1A33">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
+        <h2 id="situacoes-t" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Do que você precisa?</h2>
+        <p style="margin: 0; color: #6B4A5A; font-size: 18px">Escolha a sua situação. A conversa no WhatsApp já começa com o assunto, e a gente responde em geral em até 15 minutos.</p>
+      </div>
+      <nav class="sit" aria-label="Escolha a sua situação">
+        <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20presente%20impresso%20em%203D."><span class="si"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E1A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg></span><span class="st"><strong>Um presente</strong><span class="sd">Chaveiro com nome, miniatura, uma lembrança para alguém especial.</span></span></a>
+        <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20uma%20pe%C3%A7a%20%C3%BAtil%20para%20casa."><span class="si"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E1A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M10 21v-6h4v6"></path></svg></span><span class="st"><strong>Algo útil pra casa</strong><span class="sd">Organizador, suporte, gancho: aquilo que falta no seu cantinho.</span></span></a>
+        <a href="#reposicao"><span class="si"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E1A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span><span class="st"><strong>Quebrou uma peça</strong><span class="sd">Puxador, tampa, presilha. A gente faz uma nova.</span></span></a>
+        <a href="#brindes"><span class="si"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E1A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5"></path><path d="M12 13v8"></path></svg></span><span class="st"><strong>Brindes em quantidade</strong><span class="sd">Para empresa, evento ou turma, com desconto a partir de 10.</span></span></a>
+        <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D.%20Tenho%20uma%20ideia%20e%20vou%20mandar%20uma%20foto%20ou%20desenho."><span class="si"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E1A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V18h6v-1.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path></svg></span><span class="st"><strong>Tenho uma ideia ou foto</strong><span class="sd">Não sabe explicar direito? Mande a foto que a gente entende.</span></span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- O que fazemos -->
+  <section id="o-que-fazemos" style="background: #FFFFFF; border-top: 2px solid #4E1A33">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Alguns exemplos do que já fizemos</h2>
+        <p style="margin: 0; color: #6B4A5A; font-size: 18px">Isto não é um catálogo fechado. São só algumas peças que já saíram da nossa impressora, para você ter uma ideia. A sua pode ser igual, parecida ou totalmente diferente.</p>
+      </div>
+      <article class="destaque" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 28px; overflow: hidden">
+        <img src="/_blob/1aec1fffe4c003c49287f6027dd415bb" alt="Escultura de mulher com um pássaro pousado no joelho, impressa em 3D na cor preta" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover">
+        <div style="padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 14px">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Decoração</span>
+          <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance">Escultura Sussurradora de Pássaros</h3>
+          <p style="margin: 0; color: #6B4A5A; font-size: 17px">Uma mulher sentada, com um pássaro pousado no joelho. As dobras do vestido, o cabelo preso e as penas saem direto da impressora.</p>
+          <div style="display: flex; flex-direction: column; align-items: flex-start"><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Escultura%20Sussurradora%20de%20P%C3%A1ssaros%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Escultura%20Sussurradora%20de%20P%C3%A1ssaros%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as." style="font-size: 15px; font-weight: 600; color: #6B4A5A; min-height: 36px; display: inline-flex; align-items: center">Quero parecida, do meu jeito</a></div>
+        </div>
+      </article>
+      <p class="swipe" style="margin: -16px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: #6B4A5A">Arraste para o lado para ver todas</p>
+      <div class="gal" tabindex="0" aria-label="Exemplos de peças">
+        <article class="card" style="display: flex; flex-direction: column; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; overflow: hidden">
+          <img src="/_blob/8775836f4fd3d80ebf1280b376219e58" alt="Organizador de pia preto com cesto vazado e bandeja, impresso em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
+          <div style="padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Cozinha</span>
+            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15">Organizador de pia</h3>
+            <div class="cardlinks"><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Organizador%20de%20pia%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="alt" href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Organizador%20de%20pia%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as.">Quero parecida, do meu jeito</a></div>
+          </div>
+        </article>
+        <article class="card" style="display: flex; flex-direction: column; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; overflow: hidden">
+          <img src="/_blob/batata00000000000000000000000000" alt="Caixinha vermelha com batatas fritas amarelas articuladas, impressa em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
+          <div style="padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Presente</span>
+            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15">Batata frita articulada</h3>
+            <div class="cardlinks"><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Batata%20frita%20articulada%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="alt" href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Batata%20frita%20articulada%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as.">Quero parecida, do meu jeito</a></div>
+          </div>
+        </article>
+        <article class="card" style="display: flex; flex-direction: column; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; overflow: hidden">
+          <img src="/_blob/9f748512d98d7449a034dbe17667ef6f" alt="Porta-cotonete e algodão branco canelado, impresso em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
+          <div style="padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Banheiro</span>
+            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15">Porta-cotonete e algodão</h3>
+            <div class="cardlinks"><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Porta-cotonete%20e%20algod%C3%A3o%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="alt" href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Porta-cotonete%20e%20algod%C3%A3o%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as.">Quero parecida, do meu jeito</a></div>
+          </div>
+        </article>
+        <article class="card" style="display: flex; flex-direction: column; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; overflow: hidden">
+          <img src="/_blob/593b0645ed09a4a6a4b05da51ad92795" alt="Porta-controles cinza com dois controles remotos, impresso em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
+          <div style="padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Sala</span>
+            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15">Porta-controles</h3>
+            <div class="cardlinks"><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Porta-controles%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="alt" href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Porta-controles%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as.">Quero parecida, do meu jeito</a></div>
+          </div>
+        </article>
+        <article class="card" style="display: flex; flex-direction: column; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; overflow: hidden">
+          <img src="/_blob/0dd914100280bfcd92e01a87cb8f49e5" alt="Suporte para controle de videogame preto e bege, impresso em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
+          <div style="padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Games</span>
+            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15">Suporte para controle</h3>
+            <div class="cardlinks"><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Suporte%20para%20controle%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="alt" href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Suporte%20para%20controle%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as.">Quero parecida, do meu jeito</a></div>
+          </div>
+        </article>
+        <article class="card" style="display: flex; flex-direction: column; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; overflow: hidden">
+          <img src="/_blob/117e2d8d42a730a68768b2c038f82fac" alt="Caveira porta-joias branca de faces retas, vista de lado, impressa em 3D" loading="lazy" decoding="async" width="900" height="1125" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 2px solid #4E1A33">
+          <div style="padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Decoração</span>
+            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15">Caveira porta-joias</h3>
+            <div class="cardlinks"><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Caveira%20porta-joias%22%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Quero uma assim <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a class="alt" href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Lilla%20em%203D%20a%20pe%C3%A7a%20%22Caveira%20porta-joias%22%20e%20quero%20uma%20parecida%2C%20com%20algumas%20mudan%C3%A7as.">Quero parecida, do meu jeito</a></div>
+          </div>
+        </article>
+        <article class="card ideia" style="display: flex; flex-direction: column; justify-content: space-between; gap: 28px; background: #4E1A33; color: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; padding: 32px">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <svg aria-hidden="true" width="56" height="56" viewBox="78 78 244 244"><path d="M200 200C174 174 130 98 200 82L200 200ZM200 200C226 174 302 130 318 200L200 200ZM200 200C226 226 270 302 200 318L200 200ZM200 200C174 226 98 270 82 200L200 200Z" fill="#BEABC9"></path><path d="M200 200C226 174 270 98 200 82L200 200ZM200 200C226 226 302 270 318 200L200 200ZM200 200C174 226 130 302 200 318L200 200ZM200 200C174 174 98 130 82 200L200 200Z" fill="#9479B0"></path><circle cx="200" cy="200" r="13" fill="#F7F0EB"></circle></svg>
+            <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance">A sua ideia entra aqui.</h3>
+            <p style="margin: 0; color: #EADDE6; font-size: 18px">Ela não precisa estar nesta página. Mande uma foto, um desenho ou só explique o que você precisa.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #7A4A63"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #D9C4D0">Mande o que tiver</span><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.4; color: #F7F0EB"><li style="display: flex; gap: 10px; align-items: flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BEABC9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Uma foto, um print ou um desenho</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BEABC9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>O tamanho, mesmo que aproximado</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BEABC9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>A cor e a quantidade</span></li></ul></div>
+          <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; box-sizing: border-box; padding: 10px 24px; background: #F7F0EB; color: #4E1A33; font-weight: 600; text-decoration: none; border-radius: 999px">Mandar minha ideia <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reposição -->
+  <section id="reposicao" style="border-top: 2px solid #4E1A33">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px 64px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4A5A">Peças de reposição</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Quebrou uma peça? A gente faz outra.</h2>
+        <p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 32em">Puxador de gaveta, tampa, presilha, botão, suporte. Se a peça é de plástico e cabe na impressora, na maioria das vezes dá para fazer uma nova, sem precisar trocar o aparelho ou o móvel inteiro.</p>
+        <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D.%20Quebrou%20uma%20pe%C3%A7a%20e%20quero%20fazer%20uma%20nova.%20Vou%20mandar%20as%20fotos." style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; box-sizing: border-box; padding: 14px 26px; background: #4E1A33; color: #F7F0EB; font-weight: 600; font-size: 18px; text-decoration: none; border-radius: 999px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"></path></svg> Mandar foto da peça</a>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: clamp(22px, 4vw, 36px); display: flex; flex-direction: column; gap: 20px; box-shadow: 0 18px 40px rgba(78, 26, 51, 0.10)">
+        <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2">O que mandar no WhatsApp</h3>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px">
+          <li style="display: flex; gap: 16px; align-items: flex-start">
+            <span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: #4E1A33; color: #F7F0EB; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px">1</span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px">Uma foto da peça com uma moeda do lado</strong><span style="color: #6B4A5A; font-size: 16px">A moeda ajuda a gente a ver o tamanho certo.</span></span>
+          </li>
+          <li style="display: flex; gap: 16px; align-items: flex-start">
+            <span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: #4E1A33; color: #F7F0EB; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px">2</span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px">Uma foto de onde ela encaixa</strong><span style="color: #6B4A5A; font-size: 16px">Assim a gente vê como ela precisa ficar.</span></span>
+          </li>
+          <li style="display: flex; gap: 16px; align-items: flex-start">
+            <span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: #4E1A33; color: #F7F0EB; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px">3</span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px">Se der, traga a peça</strong><span style="color: #6B4A5A; font-size: 16px">Mesmo quebrada, ela ajuda a acertar as medidas.</span></span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section id="brindes" style="max-width: 1160px; margin: 0 auto; padding: 0 24px 80px">
+    <div style="background: #4E1A33; color: #F7F0EB; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); align-items: center; gap: 28px 56px">
+      <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #D9C4D0">Para empresas e eventos</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Brindes com a cara da sua marca ou da sua festa</h2>
+        <p style="margin: 0; color: #EADDE6; font-size: 18px; max-width: 34em">Chaveiro com logo, display de Pix, plaquinha de mesa, porta-cartão, troféu, lembrancinha. A partir de 10 peças o pedido tem desconto, e você aprova a prévia antes de a gente produzir o lote.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start; min-width: 0">
+        <ul class="occ" aria-label="Ocasiões"><li>Fim de ano</li><li>Feiras e agro shows</li><li>Inauguração</li><li>Aniversário da empresa</li><li>Lembrancinha de festa</li><li>Formatura</li></ul>
+        <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento%20de%20brindes." style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 12px 26px; background: #F7F0EB; color: #4E1A33; font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 999px">Pedir orçamento de brindes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ideias -->
+  <section id="ideias" style="background-color: #4E1A33; background-image: repeating-linear-gradient(0deg, rgba(247, 240, 235, 0.05) 0px, rgba(247, 240, 235, 0.05) 1px, transparent 1px, transparent 8px); color: #F7F0EB">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 44px">
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance">Pode pedir o que quiser.</h2>
+        <p style="margin: 0; color: #EADDE6; font-size: 19px">Os exemplos acima são só uma amostra. Se dá para fazer em plástico e cabe na impressora, a gente provavelmente faz. Algumas ideias para começar. Toque numa delas para pedir pelo WhatsApp:</p>
+      </div>
+      <div class="idgrupos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px 56px">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.15; color: #F7F0EB">Para usar todo dia</h3>
+          <ul class="idl" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px"><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Suporte%20de%20celular.">Suporte de celular</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Organizador%20de%20gaveta.">Organizador de gaveta</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Porta-chaves.">Porta-chaves</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Gancho%20de%20parede.">Gancho de parede</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Organizador%20de%20cabos.">Organizador de cabos</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Porta-controles.">Porta-controles</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Saboneteira.">Saboneteira</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Suporte%20de%20fone.">Suporte de fone</a></li></ul>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.15; color: #F7F0EB">Para repor e adaptar</h3>
+          <ul class="idl" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px"><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Pe%C3%A7a%20de%20reposi%C3%A7%C3%A3o.">Peça de reposição</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Tampa%20que%20quebrou.">Tampa que quebrou</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Puxador.">Puxador</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Encaixe%20sob%20medida.">Encaixe sob medida</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Adaptador.">Adaptador</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Cal%C3%A7o.">Calço</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Suporte%20de%20ferramenta.">Suporte de ferramenta</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Coletor%20de%20p%C3%B3.">Coletor de pó</a></li></ul>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.15; color: #F7F0EB">Para decorar e presentear</h3>
+          <ul class="idl" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px"><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Escultura.">Escultura</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Vaso.">Vaso</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Lumin%C3%A1ria.">Luminária</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Enfeite%20de%20Natal.">Enfeite de Natal</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Chaveiro%20com%20nome.">Chaveiro com nome</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Miniatura.">Miniatura</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Action%20figure.">Action figure</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Porta-retrato.">Porta-retrato</a></li></ul>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.15; color: #F7F0EB">Para empresa, turma e evento</h3>
+          <ul class="idl" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px"><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Brinde%20com%20logo.">Brinde com logo</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Plaquinha%20de%20mesa.">Plaquinha de mesa</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Display%20de%20Pix.">Display de Pix</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Trof%C3%A9u.">Troféu</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Lembrancinha.">Lembrancinha</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Prot%C3%B3tipo.">Protótipo</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Letreiro.">Letreiro</a></li><li><a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%3A%20Porta-cart%C3%A3o.">Porta-cartão</a></li></ul>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 32px; border-top: 1px solid #7A4A63">
+        <p style="margin: 0; flex: 1 1 320px; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.2">E o que mais você inventar.</p>
+        <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; box-sizing: border-box; padding: 14px 26px; background: #F7F0EB; color: #4E1A33; font-weight: 600; font-size: 18px; white-space: nowrap; text-decoration: none; border-radius: 999px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"></path></svg> Mandar minha ideia</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section id="como-funciona" style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+      <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Da sua ideia à peça na sua mão</h2>
+      <p style="margin: 0; color: #6B4A5A; font-size: 18px">Tudo combinado pelo WhatsApp, do primeiro contato até a entrega.</p>
+    </div>
+    <ol class="steps" style="list-style: none; margin: 0; padding: 0">
+      <li style="border-top: 3px solid #BEABC9; padding: 20px 4px 0; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1; color: {{accent}}">1</span>
+        <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2">Mande sua ideia</h3>
+        <p style="margin: 0; color: #6B4A5A; font-size: 16px">Chame no WhatsApp com uma foto, desenho ou link de referência. Em geral, a gente responde em até 15 minutos.</p>
+      </li>
+      <li style="border-top: 3px solid #BEABC9; padding: 20px 4px 0; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1; color: {{accent}}">2</span>
+        <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2">Orçamento e prévia</h3>
+        <p style="margin: 0; color: #6B4A5A; font-size: 16px">A gente manda o preço, o prazo e uma imagem de como a peça vai ficar. Só imprime depois do seu ok.</p>
+      </li>
+      <li style="border-top: 3px solid #BEABC9; padding: 20px 4px 0; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1; color: {{accent}}">3</span>
+        <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2">A gente imprime</h3>
+        <p style="margin: 0; color: #6B4A5A; font-size: 16px">Sua peça sai da impressora já colorida, com até quatro cores, do jeito que você aprovou na prévia.</p>
+      </li>
+      <li style="border-top: 3px solid #BEABC9; padding: 20px 4px 0; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1; color: {{accent}}">4</span>
+        <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2">Conferência e entrega</h3>
+        <p style="margin: 0; color: #6B4A5A; font-size: 16px">A gente confere o acabamento e entrega em Sinop, ou você retira com a gente.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Cores -->
+  <section id="cores" style="background: #EDE5F2; border-top: 2px solid #4E1A33; border-bottom: 2px solid #4E1A33">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 36px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Da cor que você quiser</h2>
+        <p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 34em">Seis cores saem direto da impressora. Precisa de outro tom? Sob pedido, a peça pode ser pintada à mão.</p>
+      </div>
+      <ul class="cores6" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(96px, (640px - 100%) * 999, (100% - 24px) / 3), 1fr)); gap: 24px 12px">
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #1E1E1E; border: 2px solid #4E1A33; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="width: 22px; height: 22px; border-radius: 50%; background: #EDE5F2; border: 2px solid #4E1A33; box-sizing: border-box"></span></span>
+          <span style="font-weight: 700; font-size: 15px">Preto</span>
+        </li>
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #FFFFFF; border: 2px solid #4E1A33; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="width: 22px; height: 22px; border-radius: 50%; background: #EDE5F2; border: 2px solid #4E1A33; box-sizing: border-box"></span></span>
+          <span style="font-weight: 700; font-size: 15px">Branco</span>
+        </li>
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #F4C542; border: 2px solid #4E1A33; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="width: 22px; height: 22px; border-radius: 50%; background: #EDE5F2; border: 2px solid #4E1A33; box-sizing: border-box"></span></span>
+          <span style="font-weight: 700; font-size: 15px">Amarelo</span>
+        </li>
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #D63A2F; border: 2px solid #4E1A33; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="width: 22px; height: 22px; border-radius: 50%; background: #EDE5F2; border: 2px solid #4E1A33; box-sizing: border-box"></span></span>
+          <span style="font-weight: 700; font-size: 15px">Vermelho</span>
+        </li>
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #DCC7A1; border: 2px solid #4E1A33; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="width: 22px; height: 22px; border-radius: 50%; background: #EDE5F2; border: 2px solid #4E1A33; box-sizing: border-box"></span></span>
+          <span style="font-weight: 700; font-size: 15px">Bege</span>
+        </li>
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #8C8C8C; border: 2px solid #4E1A33; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="width: 22px; height: 22px; border-radius: 50%; background: #EDE5F2; border: 2px solid #4E1A33; box-sizing: border-box"></span></span>
+          <span style="font-weight: 700; font-size: 15px">Cinza</span>
+        </li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 18px; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 20px; padding: 16px 20px">
+        <span aria-hidden="true" style="flex: none; width: 56px; height: 56px; border-radius: 50%; background: conic-gradient(#D63A2F, #F4C542, #4FA36B, #3F7FD1, #8A4FB0, #D9569A, #D63A2F); border: 2px solid #4E1A33; box-sizing: border-box"></span>
+        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+          <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2">Pintada à mão</span>
+          <span style="color: #6B4A5A; font-size: 16px">Sob pedido, em qualquer outro tom.</span>
+        </div>
+      </div>
+      <dl class="medidas" style="margin: 0; padding-top: 32px; border-top: 2px solid #D9CBE2; display: flex; flex-wrap: wrap; gap: 20px 40px">
+        <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <dt style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.1">Até 25 cm</dt>
+          <dd style="margin: 0; color: #6B4A5A; font-size: 16px">por peça, em cada direção</dd>
+        </div>
+        <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <dt style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.1">Até 4 cores</dt>
+          <dd style="margin: 0; color: #6B4A5A; font-size: 16px">na mesma impressão</dd>
+        </div>
+        <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <dt style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.1">Bico de 0,2 mm</dt>
+          <dd style="margin: 0; color: #6B4A5A; font-size: 16px">para os detalhes mais finos</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Dúvidas -->
+  <section id="duvidas">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px 64px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Dúvidas comuns</h2>
+        <p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 24em">Não achou a sua aqui? Pergunte no WhatsApp. Em geral, a gente responde em até 15 minutos.</p>
+        <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600">Perguntar no WhatsApp <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div style="display: flex; flex-direction: column; border-top: 1px solid #D9C9D0">
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Posso pedir algo que não está no site? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">Pode, e é o mais comum. As fotos daqui são só exemplos. Mande uma foto, um desenho ou as medidas e a gente responde se dá para imprimir.</p>
+          </details>
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Preciso ter um arquivo 3D? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">Não. Uma foto, um desenho, um link de referência ou só a explicação já servem. A gente cuida do resto.</p>
+          </details>
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Mandar mensagem já confirma o pedido? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">Não. Primeiro a gente manda o orçamento e uma imagem de como a peça vai ficar. Só começa a imprimir depois do seu ok.</p>
+          </details>
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Quanto tempo demora? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">Depende do tamanho, dos detalhes e da quantidade. O prazo certo do seu pedido vai junto com o orçamento.</p>
+          </details>
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Como eu recebo? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">A gente entrega em Sinop ou você retira com a gente, como preferir.</p>
+          </details>
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Como eu pago? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">Pix, cartão ou o meio que for melhor para você. A gente combina na conversa.</p>
+          </details>
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Qual é o tamanho máximo? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">Até 25 cm em cada direção, numa peça só. Se a sua ideia for maior do que isso, chame no WhatsApp para a gente ver junto.</p>
+          </details>
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Em que cores dá para fazer? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">Preto, branco, amarelo, vermelho, bege e cinza saem direto da impressora, com até quatro cores na mesma peça. Outros tons, sob pedido, com pintura à mão.</p>
+          </details>
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Tem desconto para quantidade? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">Tem. A partir de 10 peças iguais, o pedido sai com desconto.</p>
+          </details>
+          <details class="faq" style="border-bottom: 1px solid #D9C9D0">
+            <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; cursor: pointer; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #4E1A33">Quanto custa? <svg class="faqi" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></summary>
+            <p style="margin: 0 0 20px; color: #6B4A5A; max-width: 38em">Depende do tamanho da peça e do tempo de impressão. O orçamento é rápido, sem compromisso e feito pelo WhatsApp.</p>
+          </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brindes -->
+  
+
+  <!-- Contato -->
+  <section id="contato" style="background: #FFFFFF; border-top: 2px solid #4E1A33">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px 64px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Conte o que você precisa</h2>
+        <p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 28em">Preencha o que souber e toque em enviar. A conversa no WhatsApp já abre com a mensagem pronta, e lá você pode mandar foto, desenho ou medidas.</p>
+        <p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 28em">Quem responde é a Lídice, em geral em até 15 minutos, e ela acompanha o seu pedido do orçamento à entrega.</p>
+        <dl style="margin: 8px 0 0; align-self: stretch; display: flex; flex-direction: column; gap: 0; border-top: 2px solid #EDE5F2">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0; border-bottom: 2px solid #EDE5F2">
+          <dt style="font-weight: 700">WhatsApp</dt>
+          <dd style="margin: 0"><a href="https://wa.me/5566992096109" style="font-weight: 600">(66) 99209-6109</a></dd>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0; border-bottom: 2px solid #EDE5F2">
+          <dt style="font-weight: 700">Instagram</dt>
+          <dd style="margin: 0"><a href="https://instagram.com/lillaem3d" style="font-weight: 600">@lillaem3d</a></dd>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0">
+          <dt style="font-weight: 700">Onde estamos</dt>
+          <dd style="margin: 0; color: #6B4A5A">Sinop, Mato Grosso</dd>
+        </div>
+      </dl>
+      </div>
+      <form id="pedido" style="margin: 0; display: flex; flex-direction: column; gap: 22px; background: #F7F0EB; border: 2px solid #4E1A33; border-radius: 24px; padding: clamp(20px, 4vw, 32px)">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="pedido-ideia" style="font-weight: 600; font-size: 15px; color: #4E1A33">O que você precisa?</label>
+          <textarea class="fld" id="pedido-ideia" name="ideia" rows="3" placeholder="Ex.: um suporte para dois controles, um organizador para a gaveta da cozinha"></textarea>
+        </div>
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend style="padding: 0 0 8px; font-weight: 600; font-size: 15px; color: #4E1A33">Tamanho aproximado</legend>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><label class="chip"><input type="radio" name="tamanho" value="Do tamanho de uma moeda"><span>Uma moeda</span></label><label class="chip"><input type="radio" name="tamanho" value="Cabe na mão"><span>Cabe na mão</span></label><label class="chip"><input type="radio" name="tamanho" value="Do tamanho de um celular"><span>Um celular</span></label><label class="chip"><input type="radio" name="tamanho" value="Um palmo, até 25 cm"><span>Um palmo (até 25 cm)</span></label><label class="chip"><input type="radio" name="tamanho" value="Não sei" checked><span>Não sei</span></label></div>
+        </fieldset>
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend style="padding: 0 0 8px; font-weight: 600; font-size: 15px; color: #4E1A33">Pra quando?</legend>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><label class="chip"><input type="radio" name="prazo" value="Hoje"><span>Hoje</span></label><label class="chip"><input type="radio" name="prazo" value="Esta semana"><span>Esta semana</span></label><label class="chip"><input type="radio" name="prazo" value="Sem pressa"><span>Sem pressa</span></label></div>
+        </fieldset>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="pedido-ref" style="font-weight: 600; font-size: 15px; color: #4E1A33">Tem alguma referência? (opcional)</label>
+          <input class="fld" id="pedido-ref" name="ref" type="text" placeholder="Cole um link (Pinterest, MakerWorld, Instagram) ou diga que vai mandar foto">
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+          <div style="flex: 2 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+            <label for="pedido-cor" style="font-weight: 600; font-size: 15px; color: #4E1A33">Cor</label>
+            <select class="fld" id="pedido-cor" name="cor"><option>Ainda não sei</option><option>Preto</option><option>Branco</option><option>Amarelo</option><option>Vermelho</option><option>Bege</option><option>Cinza</option><option>Outra cor (pintada à mão)</option></select>
+          </div>
+          <div style="flex: 1 1 100px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+            <label for="pedido-qtd" style="font-weight: 600; font-size: 15px; color: #4E1A33">Quantidade</label>
+            <input class="fld" id="pedido-qtd" name="qtd" type="number" min="1" value="1" inputmode="numeric">
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="pedido-nome" style="font-weight: 600; font-size: 15px; color: #4E1A33">Seu nome</label>
+          <input class="fld" id="pedido-nome" name="nome" type="text" autocomplete="given-name">
+        </div>
+        <p style="margin: -6px 0 0; font-size: 15px; color: #6B4A5A">Não precisa ter tudo: só a ideia já serve.</p>
+        <a id="pedido-enviar" href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; box-sizing: border-box; padding: 14px 22px; background: #4E1A33; color: #F7F0EB; font-weight: 600; font-size: 18px; text-decoration: none; border-radius: 999px">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+          Enviar pelo WhatsApp
+        </a>
+      </form>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer style="background-color: #4E1A33; background-image: repeating-linear-gradient(0deg, rgba(247, 240, 235, 0.05) 0px, rgba(247, 240, 235, 0.05) 1px, transparent 1px, transparent 8px); color: #EADDE6">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 28px; display: flex; flex-direction: column; gap: 36px">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between">
+        <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <svg aria-hidden="true" width="40" height="40" viewBox="78 78 244 244"><path d="M200 200C174 174 130 98 200 82L200 200ZM200 200C226 174 302 130 318 200L200 200ZM200 200C226 226 270 302 200 318L200 200ZM200 200C174 226 98 270 82 200L200 200Z" fill="#BEABC9"></path><path d="M200 200C226 174 270 98 200 82L200 200ZM200 200C226 226 302 270 318 200L200 200ZM200 200C174 226 130 302 200 318L200 200ZM200 200C174 174 98 130 82 200L200 200Z" fill="#9479B0"></path><circle cx="200" cy="200" r="13" fill="#F7F0EB"></circle></svg>
+            <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 26px; line-height: 1; color: #F7F0EB">Lilla em 3D</span>
+          </div>
+          <p style="margin: 0; max-width: 22em; font-size: 16px">Impressão 3D sob medida em Sinop, MT. Você imagina, a gente imprime.</p>
+        </div>
+        <nav aria-label="Rodapé" style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C9B2C0; padding-bottom: 4px">No site</span>
+          <a href="#o-que-fazemos" style="color: #F7F0EB; text-decoration: none; padding: 4px 0">Exemplos</a>
+          <a href="#ideias" style="color: #F7F0EB; text-decoration: none; padding: 4px 0">Ideias</a>
+          <a href="#como-funciona" style="color: #F7F0EB; text-decoration: none; padding: 4px 0">Como funciona</a>
+          <a href="#duvidas" style="color: #F7F0EB; text-decoration: none; padding: 4px 0">Dúvidas</a>
+        </nav>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C9B2C0; padding-bottom: 4px">Fale com a gente</span>
+          <a href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20um%20or%C3%A7amento." style="color: #F7F0EB; text-decoration: none; padding: 4px 0">WhatsApp (66) 99209-6109</a>
+          <a href="https://instagram.com/lillaem3d" style="color: #F7F0EB; text-decoration: none; padding: 4px 0">Instagram @lillaem3d</a>
+          <span style="padding: 4px 0">Sinop, Mato Grosso</span>
+        </div>
+      </div>
+      <div style="padding-top: 20px; border-top: 1px solid #7A4A63; font-size: 14px; color: #C9B2C0">© 2026 Lilla em 3D. Feito sob demanda em Sinop.</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7B5C9C","options":["#7B5C9C","#9479B0","#4E1A33","#5E4580"]},"$preview":{"width":1280,"height":8600}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#7B5C9C' };
+}
+}
+</script>
+</body>
+</html>

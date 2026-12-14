@@ -1,0 +1,115 @@
+<!--
+titulo: Como pedir sua peça impressa em 3D | Lilla em 3D
+descricao: Passo a passo para pedir uma peça impressa em 3D na Lilla em 3D, em Sinop: o que mandar, prévia, pagamento, entrega ou retirada e dúvidas comuns.
+caminho: /como-pedir/
+faq: sim
+-->
+<section class="cabeca-pagina">
+  <div class="container cabeca-pagina__grade">
+    <div>
+      <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Como pedir</li></ol></nav>
+      <p class="rotulo">Como pedir</p>
+      <h1>Do seu pedido à peça na sua mão</h1>
+      <p class="cabeca-pagina__intro">Tudo combinado pelo WhatsApp, do primeiro contato até a entrega. Mandar mensagem não confirma nada: a impressão só começa depois do seu ok.</p>
+      <div class="cabeca-pagina__acoes">
+        <a class="botao botao--primario" href="{{wa_padrao}}">{% icone mensagem %}Chamar no WhatsApp</a>
+        <a class="botao botao--contorno" href="#contato">Montar meu pedido</a>
+      </div>
+    </div>
+    <aside class="cabeca-pagina__lado" aria-label="O que mandar">
+      <h2>Mande o que tiver</h2>
+      <ul class="lista-check">
+        <li>{% icone check %}<span>Uma foto, um print ou um desenho</span></li>
+        <li>{% icone check %}<span>O tamanho, mesmo que aproximado</span></li>
+        <li>{% icone check %}<span>A cor e a quantidade</span></li>
+      </ul>
+      <p style="margin-top:14px;color:var(--texto-suave)">Não precisa ter tudo: só a ideia já serve.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="secao secao--papel" id="passo-a-passo">
+  <div class="container">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao">Passo a passo</h2>
+    </div>
+    <ol class="passos">
+      <li class="passo">
+        <span class="passo__icone">{% icone mensagem %}</span>
+        <h3 class="passo__titulo">Mande sua ideia</h3>
+        <p>Chame no WhatsApp com uma foto, um desenho, um link ou só a explicação. Em geral, a gente responde em até 15 minutos.</p>
+      </li>
+      <li class="passo">
+        <span class="passo__icone">{% icone imagem %}</span>
+        <h3 class="passo__titulo">Orçamento e prévia</h3>
+        <p>A gente manda o preço, o prazo e uma imagem de como a peça vai ficar, com as cores e o tamanho.</p>
+      </li>
+      <li class="passo">
+        <span class="passo__icone">{% icone camadas %}</span>
+        <h3 class="passo__titulo">A gente imprime</h3>
+        <p>Com o seu ok, a peça vai para a impressora já colorida, com até quatro cores, do jeito que você aprovou.</p>
+      </li>
+      <li class="passo">
+        <span class="passo__icone">{% icone caixa %}</span>
+        <h3 class="passo__titulo">Conferência e entrega</h3>
+        <p>A gente confere o acabamento e combina com você a entrega em Sinop ou a retirada.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao" id="detalhes">
+  <div class="container">
+    <ul class="cartoes">
+      <li class="cartao" id="previa">
+        {% icone olho %}
+        <h3>A prévia</h3>
+        <p>Antes de imprimir, você recebe uma imagem de como a peça vai ficar. É a hora de pedir para mudar a cor, o tamanho ou um detalhe. A impressão só começa depois do seu ok.</p>
+      </li>
+      <li class="cartao" id="pagamento">
+        {% icone etiqueta %}
+        <h3>Pagamento</h3>
+        <p>Pix, cartão ou o meio que for melhor para você. A gente combina na conversa.</p>
+      </li>
+      <li class="cartao" id="entrega">
+        {% icone local %}
+        <h3>Entrega ou retirada</h3>
+        <p>Em Sinop, a gente entrega ou você retira com a gente, como preferir. O dia e o horário a gente combina pelo WhatsApp. Fora de Sinop, chame no WhatsApp para a gente ver junto.</p>
+      </li>
+      <li class="cartao" id="prazo">
+        {% icone calendario %}
+        <h3>Prazo</h3>
+        <p>Depende do tamanho, dos detalhes e da quantidade. O prazo certo vai junto com o orçamento. Tem uma data marcada? Avise logo no começo.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao secao--lilas" id="contato">
+  <div class="container pedido-grade">
+    <div class="pedido-grade__lado">
+      <h2 class="titulo-secao">Monte seu pedido</h2>
+      <p class="intro">Preencha o que souber e toque em enviar. O WhatsApp abre com a mensagem pronta, e lá você manda foto, desenho ou medidas.</p>
+      <p class="pedido-grade__quem">Quem responde é a Lídice, em geral em até 15 minutos, e ela acompanha o seu pedido do orçamento à entrega.</p>
+      <dl class="contatos">
+        <div><dt>WhatsApp</dt><dd><a href="{{wa_padrao}}">{{whatsapp_exibir}}</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/{{instagram}}">@{{instagram}}</a></dd></div>
+        <div><dt>Onde estamos</dt><dd>{{cidade}}, {{estado}}</dd></div>
+      </dl>
+    </div>
+    {% parte pedido %}
+  </div>
+</section>
+
+<section class="secao" id="duvidas">
+  <div class="container duvidas">
+    <div class="duvidas__cabeca">
+      <h2 class="titulo-secao">Dúvidas comuns</h2>
+      <p class="intro">Não achou a sua? Pergunte no WhatsApp.</p>
+      <a class="botao botao--contorno" href="{% wa Olá! Vim pelo site da Lilla em 3D e tenho uma dúvida. %}">Perguntar no WhatsApp</a>
+    </div>
+    <div class="duvidas__lista">
+      {% duvidas todas %}
+    </div>
+  </div>
+</section>
