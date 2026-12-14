@@ -65,7 +65,7 @@
         ? (a === b ? 'Cada peça sai por ' + centavos.format(a / n) : 'Cada peça sai entre ' + centavos.format(a / n) + ' e ' + centavos.format(b / n))
         : '1 peça';
       var notas = [];
-      if (a === D.minimo) notas.push('O pedido mínimo é de ' + inteiro.format(D.minimo) + '.');
+      if (D.minimo > 0 && a === D.minimo) notas.push('O pedido mínimo é de ' + inteiro.format(D.minimo) + '.');
       if (n >= D.qd) notas.push('Com ' + D.qd + ' ou mais peças iguais, já entra o desconto de quantidade.');
       else if (n >= 5) notas.push('A partir de ' + D.qd + ' peças iguais, o preço de cada uma cai.');
       saida.nota.textContent = notas.join(' ');

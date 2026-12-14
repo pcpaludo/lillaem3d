@@ -36,7 +36,7 @@ Site da Lilla em 3D, impressão 3D sob medida em Sinop, MT. Publicado em https:/
 
 ## Simulador de preço
 
-Usa a mesma conta da calculadora de preços da Lilla (filamento, máquina, falhas, trabalho e lucro, arredondado de R$ 5 em R$ 5, com mínimo de R$ 40 por pedido; a partir de 10 peças iguais entra o lucro de brinde). As premissas ficam em `fonte/dados/faixas.json`: preço do kg de cada material, custos da impressora e, para cada tamanho, os gramas e as horas de uma peça simples e de uma peça cheia. Ao rodar o build, ele mostra a tabela de faixas para 1 peça, para conferir. Só os preços finais vão para a página.
+Usa a mesma conta da calculadora de preços da Lilla (filamento, máquina, falhas, trabalho e lucro, arredondado de R$ 5 em R$ 5; a partir de 10 peças iguais entra o lucro de brinde. O site não tem pedido mínimo (`minimo_pedido` em 0)). As premissas ficam em `fonte/dados/faixas.json`: preço do kg de cada material, custos da impressora e, para cada tamanho, os gramas e as horas de uma peça simples e de uma peça cheia. Ao rodar o build, ele mostra a tabela de faixas para 1 peça, para conferir. Só os preços finais vão para a página.
 
 ## Regras do conteúdo
 

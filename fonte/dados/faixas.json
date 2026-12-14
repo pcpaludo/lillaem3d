@@ -11,13 +11,13 @@
     "falhas_pct": 10,
     "hora_trabalho": 25,
     "trabalho_pedido_min": 15,
-    "trabalho_por_peca_extra_min": 1,
+    "trabalho_por_peca_extra_min": 2.5,
     "trabalho_varias_cores_min": 15,
     "lucro_pct": 100,
     "lucro_quantidade_pct": 60,
     "quantidade_com_desconto": 10,
     "fator_tempo_lote": 0.85,
-    "minimo_pedido": 40,
+    "minimo_pedido": 0,
     "arredondar_para": 5
   },
 

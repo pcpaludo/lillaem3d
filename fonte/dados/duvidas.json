@@ -9,7 +9,7 @@
      "resposta": "Não. Uma foto, um desenho, um link de referência ou só a explicação já servem. Se for preciso modelar a peça do zero, a gente faz e isso já vem incluído no orçamento."},
     {"id": "preco", "inicio": true,
      "pergunta": "Quanto custa?",
-     "resposta": "Depende do tamanho, do material, das cores e da quantidade. No <a href=\"/#simulador\">simulador</a> você vê uma faixa de preço na hora. O valor fechado vem no orçamento pelo WhatsApp, sem compromisso. O pedido mínimo é de R$ 40."},
+     "resposta": "Depende do tamanho, do material, das cores e da quantidade. No <a href=\"/#simulador\">simulador</a> você vê uma faixa de preço na hora. O valor fechado vem no orçamento pelo WhatsApp, sem compromisso."},
     {"id": "confirma", "inicio": false,
      "pergunta": "Mandar mensagem já confirma o pedido?",
      "resposta": "Não. Primeiro a gente manda o orçamento e uma imagem de como a peça vai ficar. Só começa a imprimir depois do seu ok."},
