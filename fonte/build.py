@@ -318,11 +318,11 @@ def principal():
         })
         for item in ("inicio", "materiais", "reposicao", "brindes", "como-pedir"):
             ctx["atual_" + item.replace("-", "_")] = ' aria-current="page"' if arquivo.stem == item else ""
-        foto = meta.get("precarregar_foto")
-        ctx["precarregar"] = (
+        fotos = [x.strip() for x in meta.get("precarregar_foto", "").split(",") if x.strip()]
+        ctx["precarregar"] = "".join(
             f'<link rel="preload" as="image" type="image/webp" fetchpriority="high" '
             f'imagesrcset="{", ".join(f"/img/{foto}-{l}.webp {l}w" for l in LARGURAS)}" '
-            f'imagesizes="{meta.get("precarregar_tam", "90vw")}">' if foto else "")
+            f'imagesizes="{meta.get("precarregar_tam", "90vw")}">' for foto in fotos)
         ctx["conteudo"] = montador.montar(corpo, ctx)
         ctx["chamada"] = "" if meta.get("chamada") == "nao" else montador.montar(ler(FONTE / "partes" / "chamada.html"), ctx)
         html = montador.montar(base, ctx)

@@ -3,8 +3,8 @@ titulo: Lilla em 3D | Impressão 3D sob medida em Sinop, MT
 descricao: Impressão 3D sob medida em Sinop, MT: utilidades, peças de reposição, presentes e brindes, com prévia antes de imprimir. Simule o preço e peça o orçamento pelo WhatsApp.
 caminho: /
 simulador: sim
-precarregar_foto: vila
-precarregar_tam: (min-width: 900px) 440px, 320px
+precarregar_foto: salsicha-previa, salsicha-foto
+precarregar_tam: (min-width: 900px) 460px, 340px
 -->
 <section class="hero">
   <div class="container hero__grade">
@@ -18,10 +18,15 @@ precarregar_tam: (min-width: 900px) 440px, 320px
       </div>
     </div>
     <div class="hero__mesa">
-      <figure class="hero__foto">
-        {% foto vila alt="Montanha branca impressa em 3D, com igreja, castelo, casinhas, pinheiros e um trem sobre um viaduto" tam="(min-width: 900px) 440px, 320px" prioridade=1 %}
-        <figcaption class="hero__legenda"><strong>Feita por nós</strong>Vila na montanha com trem</figcaption>
-      </figure>
+      <div class="comparar" data-comparar>
+        {% foto salsicha-foto alt="Foto do cachorro salsicha porta-objetos já impresso, na cor preta" tam="(min-width: 900px) 460px, 340px" prioridade=1 classe="comparar__imagem" %}
+        {% foto salsicha-previa alt="Prévia em 3D do mesmo cachorro salsicha porta-objetos, como o cliente vê antes de aprovar" tam="(min-width: 900px) 460px, 340px" prioridade=1 classe="comparar__imagem comparar__imagem--previa" %}
+        <span class="comparar__rotulo comparar__rotulo--previa" aria-hidden="true">Prévia</span>
+        <span class="comparar__rotulo comparar__rotulo--pronta" aria-hidden="true">Peça pronta</span>
+        <span class="comparar__linha" aria-hidden="true"><span class="comparar__alca">{% icone setas %}</span></span>
+        <input class="comparar__controle" type="range" min="0" max="100" value="50" step="1" aria-label="Arraste para comparar a prévia com a peça pronta">
+      </div>
+      <p class="hero__comparar-dica">Arraste para comparar a prévia que você aprova com a peça impressa.</p>
     </div>
   </div>
 </section>

@@ -73,6 +73,36 @@
   window.addEventListener('scroll', mostrarVoltar, { passive: true });
   mostrarVoltar();
 
+  /* Comparador prévia x peça pronta */
+  doc.querySelectorAll('[data-comparar]').forEach(function (caixa) {
+    var controle = caixa.querySelector('.comparar__controle');
+    var mexeu = false;
+    function aplicar(v) { caixa.style.setProperty('--pos', v + '%'); }
+    controle.addEventListener('input', function () { mexeu = true; aplicar(controle.value); });
+    aplicar(controle.value);
+    /* Um empurrãozinho, uma vez, para mostrar que dá para arrastar */
+    var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calmo || !('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function (entradas) {
+      if (!entradas[0].isIntersecting) return;
+      obs.disconnect();
+      setTimeout(function () {
+        if (mexeu) return;
+        var inicio = null;
+        function quadro(t) {
+          if (mexeu) return;
+          if (inicio === null) inicio = t;
+          var p = Math.min(1, (t - inicio) / 1400);
+          var v = 50 - 22 * Math.sin(p * Math.PI);
+          aplicar(v.toFixed(1));
+          if (p < 1) requestAnimationFrame(quadro); else aplicar(controle.value);
+        }
+        requestAnimationFrame(quadro);
+      }, 700);
+    }, { threshold: 0.6 });
+    obs.observe(caixa);
+  });
+
   /* Monte seu pedido: a mensagem do WhatsApp vai se montando enquanto a pessoa preenche */
   doc.querySelectorAll('[data-pedido]').forEach(function (form) {
     var enviar = form.querySelector('[data-pedido-enviar]');

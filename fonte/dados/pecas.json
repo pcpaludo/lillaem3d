@@ -1,32 +1,82 @@
 {
   "_leia": "Peças da galeria (fotos reais de peças que a Lilla já imprimiu). A foto fica em fonte/img/<foto>.jpg, na proporção 4:5.",
   "itens": [
-    {"foto": "vila", "titulo": "Vila na montanha com trem", "categoria": "Decoração",
-     "texto": "Igreja, castelo, casinhas, pinheiros e um trem sobre o viaduto, tudo numa peça só.",
-     "alt": "Montanha branca impressa em 3D, com igreja, castelo, casinhas, pinheiros e um trem sobre um viaduto"},
-    {"foto": "escultura", "titulo": "Escultura Sussurradora de Pássaros", "categoria": "Decoração",
-     "texto": "Uma mulher sentada, com um pássaro pousado no joelho. As dobras do vestido, o cabelo preso e as penas saem direto da impressora.",
-     "alt": "Escultura de mulher com um pássaro pousado no joelho, impressa em 3D na cor preta"},
-    {"foto": "organizador-pia", "titulo": "Organizador de pia", "categoria": "Cozinha",
-     "texto": "Cesto vazado e bandeja para deixar a pia em ordem.",
-     "alt": "Organizador de pia preto com cesto vazado e bandeja, impresso em 3D"},
-    {"foto": "batata", "titulo": "Batata frita articulada", "categoria": "Presente",
-     "texto": "Caixinha com batatas que se mexem. Presente que diverte quem ganha.",
-     "alt": "Caixinha vermelha com batatas fritas amarelas articuladas, impressa em 3D"},
-    {"foto": "porta-cotonete", "titulo": "Porta-cotonete e algodão", "categoria": "Banheiro",
-     "texto": "Dois potes canelados juntos, um para cada coisa.",
-     "alt": "Porta-cotonete e algodão branco canelado, impresso em 3D"},
-    {"foto": "porta-controles", "titulo": "Porta-controles", "categoria": "Sala",
-     "texto": "Os controles da sala sempre no mesmo lugar.",
-     "alt": "Porta-controles cinza com dois controles remotos, impresso em 3D"},
-    {"foto": "suporte-controle", "titulo": "Suporte para controle", "categoria": "Games",
-     "texto": "Apoio para o controle do videogame, em duas cores na mesma impressão.",
-     "alt": "Suporte para controle de videogame preto e bege, impresso em 3D"},
-    {"foto": "caveira", "titulo": "Caveira porta-joias", "categoria": "Decoração",
-     "texto": "Faces retas, com espaço para guardar anéis e brincos.",
-     "alt": "Caveira porta-joias branca de faces retas, vista de lado, impressa em 3D"},
-    {"foto": "dente", "titulo": "Porta-escova de dente", "categoria": "Banheiro",
-     "texto": "Um dente sorridente que segura as escovas.",
-     "alt": "Porta-escova branco em formato de dente com rostinho sorridente, impresso em 3D"}
+    {
+      "foto": "vila",
+      "titulo": "Vila na montanha com trem",
+      "categoria": "Decoração",
+      "texto": "Igreja, castelo, casinhas, pinheiros e um trem sobre o viaduto, tudo numa peça só.",
+      "alt": "Montanha branca impressa em 3D, com igreja, castelo, casinhas, pinheiros e um trem sobre um viaduto"
+    },
+    {
+      "foto": "salsicha",
+      "titulo": "Cachorro salsicha porta-objetos",
+      "categoria": "Casa",
+      "texto": "No lombo cabem chave, relógio e brinco. Fica bem na mesa de cabeceira.",
+      "alt": "Porta-objetos preto em formato de cachorro salsicha, impresso em 3D"
+    },
+    {
+      "foto": "escultura",
+      "titulo": "Escultura Sussurradora de Pássaros",
+      "categoria": "Decoração",
+      "texto": "Uma mulher sentada, com um pássaro pousado no joelho. As dobras do vestido, o cabelo preso e as penas saem direto da impressora.",
+      "alt": "Escultura de mulher com um pássaro pousado no joelho, impressa em 3D na cor preta"
+    },
+    {
+      "foto": "dragao",
+      "titulo": "Dragão articulado",
+      "categoria": "Presente",
+      "texto": "Mexe do focinho à ponta do rabo e já sai da impressora montado.",
+      "alt": "Dragão vermelho articulado, impresso em 3D, deitado em diagonal"
+    },
+    {
+      "foto": "organizador-pia",
+      "titulo": "Organizador de pia",
+      "categoria": "Cozinha",
+      "texto": "Cesto vazado e bandeja para deixar a pia em ordem.",
+      "alt": "Organizador de pia preto com cesto vazado e bandeja, impresso em 3D"
+    },
+    {
+      "foto": "batata",
+      "titulo": "Batata frita articulada",
+      "categoria": "Presente",
+      "texto": "Caixinha com batatas que se mexem. Presente que diverte quem ganha.",
+      "alt": "Caixinha vermelha com batatas fritas amarelas articuladas, impressa em 3D"
+    },
+    {
+      "foto": "porta-cotonete",
+      "titulo": "Porta-cotonete e algodão",
+      "categoria": "Banheiro",
+      "texto": "Dois potes canelados juntos, um para cada coisa.",
+      "alt": "Porta-cotonete e algodão branco canelado, impresso em 3D"
+    },
+    {
+      "foto": "porta-controles",
+      "titulo": "Porta-controles",
+      "categoria": "Sala",
+      "texto": "Os controles da sala sempre no mesmo lugar.",
+      "alt": "Porta-controles cinza com dois controles remotos, impresso em 3D"
+    },
+    {
+      "foto": "suporte-controle",
+      "titulo": "Suporte para controle",
+      "categoria": "Games",
+      "texto": "Apoio para o controle do videogame, em duas cores na mesma impressão.",
+      "alt": "Suporte para controle de videogame preto e bege, impresso em 3D"
+    },
+    {
+      "foto": "caveira",
+      "titulo": "Caveira porta-joias",
+      "categoria": "Decoração",
+      "texto": "Faces retas, com espaço para guardar anéis e brincos.",
+      "alt": "Caveira porta-joias branca de faces retas, vista de lado, impressa em 3D"
+    },
+    {
+      "foto": "dente",
+      "titulo": "Porta-escova de dente",
+      "categoria": "Banheiro",
+      "texto": "Um dente sorridente que segura as escovas.",
+      "alt": "Porta-escova branco em formato de dente com rostinho sorridente, impresso em 3D"
+    }
   ]
 }
