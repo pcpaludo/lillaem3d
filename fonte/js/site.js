@@ -60,7 +60,7 @@
   /* Botão flutuante do WhatsApp: some no topo da página e onde já existe um botão grande */
   var fab = doc.getElementById('fab');
   var voltar = doc.getElementById('voltar-topo');
-  if (voltar) voltar.classList.add('fora');
+  if (fab && !('IntersectionObserver' in window)) fab.classList.remove('fora');
   if (fab && 'IntersectionObserver' in window) {
     var visiveis = new Set();
     var observador = new IntersectionObserver(function (entradas) {
