@@ -69,7 +69,12 @@
     }, { rootMargin: '0px 0px -30% 0px' });
     doc.querySelectorAll('.hero, .cabeca-pagina, #contato, .chamada, #simulador').forEach(function (el) { observador.observe(el); });
   }
-  function mostrarVoltar() { if (voltar) voltar.classList.toggle('fora', window.scrollY < window.innerHeight * 1.5); }
+  var rodapeVisivel = false;
+  function mostrarVoltar() { if (voltar) voltar.classList.toggle('fora', rodapeVisivel || window.scrollY < window.innerHeight * 1.5); }
+  var rodape = doc.querySelector('.rodape');
+  if (rodape && voltar && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { rodapeVisivel = e[0].isIntersecting; mostrarVoltar(); }, { rootMargin: '0px 0px -40% 0px' }).observe(rodape);
+  }
   window.addEventListener('scroll', mostrarVoltar, { passive: true });
   mostrarVoltar();
 
