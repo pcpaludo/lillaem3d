@@ -9,6 +9,13 @@
       "alt": "Montanha branca impressa em 3D, com igreja, castelo, casinhas, pinheiros e um trem sobre um viaduto"
     },
     {
+      "foto": "presepio",
+      "titulo": "Presépio minimalista",
+      "categoria": "Natal",
+      "texto": "Maria, José e o Menino Jesus numa peça só, em linhas simples.",
+      "alt": "Presépio minimalista branco com Maria, José e o Menino Jesus, impresso em 3D"
+    },
+    {
       "foto": "salsicha",
       "titulo": "Cachorro salsicha porta-objetos",
       "categoria": "Casa",
@@ -21,6 +28,13 @@
       "categoria": "Sob medida",
       "texto": "Feito para um cliente: cada encaixe tem a medida de um dos controles dele, e a peça vai presa na parede.",
       "alt": "Organizador de controles preto, de parede, com quatro encaixes de tamanhos diferentes, impresso em 3D"
+    },
+    {
+      "foto": "aparecida",
+      "titulo": "Nossa Senhora Aparecida porta-terço",
+      "categoria": "Religioso",
+      "texto": "A imagem vem com uma base na frente para guardar o terço.",
+      "alt": "Imagem branca de Nossa Senhora Aparecida com base porta-terço, impressa em 3D"
     },
     {
       "foto": "escultura",
@@ -37,6 +51,13 @@
       "alt": "Dragão vermelho articulado, impresso em 3D, deitado em diagonal"
     },
     {
+      "foto": "cruz-espinhos",
+      "titulo": "Cruz com coroa de espinhos",
+      "categoria": "Religioso",
+      "texto": "Cruz de mesa com o manto e a coroa de espinhos em relevo.",
+      "alt": "Cruz de mesa branca com manto e coroa de espinhos em relevo, impressa em 3D"
+    },
+    {
       "foto": "organizador-pia",
       "titulo": "Organizador de pia",
       "categoria": "Cozinha",
@@ -51,6 +72,13 @@
       "alt": "Caixinha vermelha com batatas fritas amarelas articuladas, impressa em 3D"
     },
     {
+      "foto": "jesus-sentado",
+      "titulo": "Jesus sentado",
+      "categoria": "Religioso",
+      "texto": "Imagem de 11 cm com detalhes no rosto, no manto e nas sandálias.",
+      "alt": "Imagem branca de Jesus sentado, com barba, manto e sandálias, impressa em 3D"
+    },
+    {
       "foto": "porta-cotonete",
       "titulo": "Porta-cotonete e algodão",
       "categoria": "Banheiro",
@@ -63,6 +91,13 @@
       "categoria": "Sala",
       "texto": "Os controles da sala sempre no mesmo lugar.",
       "alt": "Porta-controles cinza com dois controles remotos, impresso em 3D"
+    },
+    {
+      "foto": "organizador",
+      "titulo": "Organizador de ferramentas",
+      "categoria": "Organização",
+      "texto": "Quatro divisórias para alicate, chave e ferramentas pequenas.",
+      "alt": "Organizador cinza com quatro compartimentos e ferramentas pequenas, impresso em 3D"
     },
     {
       "foto": "suporte-controle",
