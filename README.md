@@ -64,6 +64,7 @@ Usam a mesma conta da calculadora de preços da Lilla (filamento, máquina, falh
 - Só fotos reais de peças feitas pela Lilla. Pode trocar o fundo e a luz, não a peça. Montagem precisa ser avisada.
 - Peça de modelo que não permite venda entra como `"exemplo": true`: sem preço e com o botão "Quero algo parecido".
 - Peça que só existe na medida do cliente entra como `"sob_medida": true`. O chaveiro usa `"tabela": "chaveiro"`: a etiqueta mostra o preço do lote de 10, tirado da mesma tabela da página de brindes.
+- Imagem que não é foto de peça nossa entra com `"ilustrativa": true`, e a página avisa "Imagem ilustrativa". As duas que existem (chaveiros e engrenagem) foram feitas em `fonte/ferramentas/imagens3d/`.
 - Falar direto: "fazemos", "entregamos", "respondemos". Nada de "dá para fazer", "a gente vê se dá" ou "costuma".
 - Sinop aparece uma vez na abertura, uma na entrega e uma no rodapé. Não repetir em títulos e parágrafos.
 - Não citar o nome de quem atende nem de ninguém da equipe.

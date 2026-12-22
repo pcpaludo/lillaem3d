@@ -1,10 +1,10 @@
 {
  "/": {
-  "marca": "96bf8a6fed",
+  "marca": "c4c631c45f",
   "data": "2026-12-22"
  },
  "/brindes/": {
-  "marca": "997f38e97c",
+  "marca": "dcd92d3844",
   "data": "2026-12-22"
  },
  "/como-pedir/": {
@@ -16,7 +16,7 @@
   "data": "2026-12-22"
  },
  "/pecas/": {
-  "marca": "88d2c0ca4d",
+  "marca": "aac6a0cd63",
   "data": "2026-12-22"
  },
  "/pecas/batata-frita-articulada/": {
@@ -32,7 +32,7 @@
   "data": "2026-12-22"
  },
  "/pecas/chaveiro-com-logo/": {
-  "marca": "e1603b67d8",
+  "marca": "1c3d963b3f",
   "data": "2026-12-22"
  },
  "/pecas/cruz-coroa-de-espinhos/": {
@@ -60,11 +60,15 @@
   "data": "2026-12-22"
  },
  "/pecas/organizador-de-controles-de-parede/": {
-  "marca": "f5ab8be169",
+  "marca": "772f7308df",
   "data": "2026-12-22"
  },
  "/pecas/organizador-de-pia/": {
   "marca": "d361e07bcf",
+  "data": "2026-12-22"
+ },
+ "/pecas/peca-de-reposicao/": {
+  "marca": "12be5d0ceb",
   "data": "2026-12-22"
  },
  "/pecas/porta-cotonete-e-algodao/": {
@@ -77,10 +81,6 @@
  },
  "/pecas/presepio-minimalista/": {
   "marca": "8471158282",
-  "data": "2026-12-22"
- },
- "/pecas/puxador-de-gaveta/": {
-  "marca": "fc1fcfc03d",
   "data": "2026-12-22"
  },
  "/pecas/suporte-para-controle/": {
@@ -100,7 +100,7 @@
   "data": "2026-12-22"
  },
  "/reposicao/": {
-  "marca": "7f9ae2ee18",
+  "marca": "8bd956652c",
   "data": "2026-12-22"
  }
 }

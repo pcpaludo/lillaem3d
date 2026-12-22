@@ -114,6 +114,8 @@ Chaveiro com a sua logo, a partir de R$ 3,45 cada no lote de 100.
 Em duas cores, no Pix e já com a argola. Mande a logo e receba o preço fechado com a prévia.
 WhatsApp (66) 99209-6109 ou o link da bio.
 
+Imagem ilustrativa.
+
 #impressao3d #brindespersonalizados #chaveiropersonalizado #sinopmt
 ```
 
@@ -131,6 +133,8 @@ Mande no WhatsApp:
 
 Já passamos o preço.
 WhatsApp (66) 99209-6109 ou o link da bio.
+
+Imagem ilustrativa.
 
 #impressao3d #pecadereposicao #sinopmt
 ```

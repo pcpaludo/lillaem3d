@@ -1,5 +1,5 @@
 {
-  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. grupo: casa, presente, fe ou medida.",
+  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. ilustrativa: true quando a imagem não é foto de uma peça nossa (a página avisa). mensagem: texto próprio do WhatsApp. antigo: endereço velho, que passa a levar para o novo. grupo: casa, presente, fe ou medida.",
   "grupos": {
     "casa": {
       "nome": "Casa",
@@ -281,15 +281,16 @@
       "curto": "Chaveiro com logo",
       "fotos": [
         {
-          "arquivo": "chaveiro-logo",
-          "alt": "Chaveiro preto com a flor da Lilla e o nome Lilla em 3D em branco"
+          "arquivo": "chaveiros-logo",
+          "alt": "Três chaveiros em duas cores, um amarelo, um vinho e um vermelho, com desenho e a frase Sua logo"
         }
       ],
-      "texto": "Com a logo da empresa, um nome ou uma data. Este é com a nossa.",
+      "texto": "Com a logo da empresa, um nome ou uma data, em duas cores.",
       "detalhe": "A partir de 10 iguais, o preço de cada um cai.",
       "seo": "Chaveiro personalizado com logo, nome ou data, em impressão 3D, em Sinop, MT. Desconto a partir de 10 peças iguais. Orçamento pelo WhatsApp.",
       "tabela": "chaveiro",
-      "pedir": "Quero com a minha logo"
+      "pedir": "Quero com a minha logo",
+      "ilustrativa": true
     },
     {
       "slug": "organizador-de-controles-de-parede",
@@ -309,21 +310,25 @@
       "pedir": "Quero um na minha medida"
     },
     {
-      "slug": "puxador-de-gaveta",
+      "slug": "peca-de-reposicao",
       "grupo": "medida",
-      "nome": "Puxador de gaveta",
-      "curto": "Puxador",
+      "nome": "Peça de reposição",
+      "curto": "Reposição",
       "fotos": [
         {
-          "arquivo": "puxador",
-          "alt": "Puxador de gaveta preto impresso em 3D"
+          "arquivo": "peca-nova",
+          "alt": "Engrenagem cinza partida e, ao lado, uma nova igual, na cor roxa"
         }
       ],
-      "texto": "Quebrou o original? Medimos e imprimimos outro.",
+      "texto": "Quebrou a original? Medimos e imprimimos outra igual.",
       "detalhe": "Vale para puxador, tampa, presilha, botão e muita peça de plástico que não se acha mais para comprar.",
-      "seo": "Puxador de gaveta impresso em 3D em Sinop, MT, na medida do original. Mande a foto pelo WhatsApp e peça o orçamento.",
+      "seo": "Peça de reposição em impressão 3D em Sinop, MT, na medida da original: puxador, tampa, presilha e botão. Mande a foto pelo WhatsApp e peça o orçamento.",
       "sob_medida": true,
-      "pedir": "Quero um na minha medida"
+      "pedir": "Mandar foto da peça",
+      "mensagem": "Olá! Vim pelo site da Lilla em 3D. Quebrou uma peça e quero fazer outra. Vou mandar a foto.",
+      "antigo": "puxador-de-gaveta",
+      "ilustrativa": true,
+      "barra": "Mandar foto"
     },
     {
       "slug": "vila-na-montanha",

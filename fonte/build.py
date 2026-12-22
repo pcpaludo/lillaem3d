@@ -239,6 +239,8 @@ def tabela_chaveiro():
 # ---------------------------------------------------------------- modelos
 
 def msg_peca(p):
+    if p.get("mensagem"):
+        return p["mensagem"]
     if p.get("exemplo"):
         return f"Olá! Vi no site a peça \"{p['nome']}\" e quero algo parecido."
     if p.get("preco"):
@@ -581,7 +583,7 @@ def principal():
             "mensagem": msg_peca(p), "nome_peca": p["nome"], "grupo_nome": g["titulo"], "grupo_id": p["grupo"],
             "texto_peca": p["texto"], "detalhe_peca": p["detalhe"], "preco_peca": preco_html(p, True),
             "botao_peca": "Quero algo parecido" if p.get("exemplo") else p.get("pedir") or "Perguntar o preço",
-            "botao_barra": "Pedir o meu" if p.get("tabela") or p.get("sob_medida") else "Quero algo parecido" if p.get("exemplo") else p.get("pedir") or "Perguntar o preço",
+            "botao_barra": p.get("barra") or "Pedir o meu" if p.get("tabela") or p.get("sob_medida") else "Quero algo parecido" if p.get("exemplo") else p.get("pedir") or "Perguntar o preço",
             "fatos_peca": fatos_peca(p),
             "nota_preco": ("Esta é um exemplo. Conte o que você quer e criamos a sua." if p.get("exemplo")
                            else "Preço da peça como na foto." if p.get("preco")
@@ -589,7 +591,7 @@ def principal():
                            else "Mande a foto e as medidas. Respondemos em minutos." if p.get("sob_medida")
                            else "Diga a cor, o tamanho e a quantidade. Respondemos em minutos."),
             "outra_versao": "" if p.get("exemplo") or p.get("sob_medida") else f'<p class="ficha-peca__outra"><a class="link-forte" href="{wa(msg_outra(p))}">Quero em outra cor ou tamanho</a></p>',
-            "nota_foto": ("Fotos reais da peça, com o fundo trocado. A das quatro juntas é uma montagem, na mesma escala."
+            "nota_foto": ("Imagem ilustrativa." if p.get("ilustrativa") else "Fotos reais da peça, com o fundo trocado. A das quatro juntas é uma montagem, na mesma escala."
                           if any(f["arquivo"] == "religiosos-grupo" for f in p["fotos"]) else "Foto real da peça. Só o fundo foi trocado."),
             "barra_texto": preco_html(p) if p.get("preco") or p.get("tabela") else f'<span class="preco--orcar">{p["curto"]}</span>',
             "galeria": galeria, "qtd_fotos": str(len(p["fotos"])),
@@ -613,6 +615,7 @@ def principal():
         alvo = wa(a["mensagem"]) if "mensagem" in a else a["destino"]
         for c in [a["caminho"]] + a.get("apelidos", []):
             linhas += [f"{quote(c)} {alvo} 302", f"{quote(c)}/ {alvo} 302"]
+    linhas += [f'/pecas/{p["antigo"]}{b} /pecas/{p["slug"]}/ 301' for p in PECAS if p.get("antigo") for b in ("", "/")]
     (SAIDA / "_redirects").write_text("\n".join(linhas) + "\n", encoding="utf-8")
     cab = ler(FONTE / "partes" / "_headers").replace("{{scripts_soltos}}", " ".join(sorted(scripts_soltos)))
     (SAIDA / "_headers").write_text(cab, encoding="utf-8")
