@@ -123,6 +123,15 @@ class Fotos:
         self.info[nome] = {"avif": avif, "jpg": jpg, "larg": larg, "alt": alt}
         return self.info[nome]
 
+    def copiar(self, caminho):
+        """Arquivo que vai para o site do jeito que está, só com nome versionado."""
+        origem = FONTE / "img" / caminho
+        if not origem.exists():
+            sys.exit(f"Arquivo não encontrado: fonte/img/{caminho}")
+        nome = f"{origem.parent.name}-{origem.stem}.{hash_curto(origem.read_bytes())[:8]}{origem.suffix}"
+        shutil.copy(origem, self.destino / nome)
+        return f"/img/{nome}"
+
     def tag(self, nome, alt="", tam="(min-width: 900px) 33vw, 90vw", classe="", prioridade=False, ate=None):
         i = self.pegar(nome)
         avif = [x for x in i["avif"] if ate is None or x[0] <= ate] or i["avif"][:1]
@@ -241,11 +250,11 @@ def fatos_peca(p):
     pronta = bool(p.get("preco"))
     linhas = [
         ("regua", f'{p["medida"]}, como na foto.') if p.get("medida") else None,
-        ("cores", f'{p["material"]}. Dá para fazer <a href="/materiais/#cores">em outra cor</a>.') if pronta
-        else ("cores", f'Dá para mudar a cor e o tamanho, com até quatro <a href="/materiais/#cores">cores</a> na mesma peça.'),
-        ("calendario", "O prazo a gente passa na conversa, antes de você fechar.") if pronta
-        else ("olho", "Você vê o preço, o prazo e uma prévia antes de a gente imprimir."),
-        ("local", "Entrega em Sinop ou retirada com a gente."),
+        ("cores", f'{p["material"]}. Fazemos também <a href="/#cores">em outra cor</a>.') if pronta
+        else ("cores", f'Escolha <a href="/#cores">a cor</a> e o tamanho. Até quatro cores na mesma peça.'),
+        ("calendario", "O prazo vai junto com o pedido, antes de você fechar.") if pronta
+        else ("olho", "Você vê o preço, o prazo e a prévia antes de imprimir."),
+        ("local", "Entregamos em Sinop ou você retira."),
         ("moeda", "Pix, cartão ou o que for melhor para você."),
     ]
     return "\n".join(f"<li>{ICONES[i]}<span>{t}</span></li>" for i, t in filter(None, linhas))
@@ -302,10 +311,22 @@ class Montador:
             f'<span class="sanfona__icone" aria-hidden="true"></span></summary>'
             f'<div class="sanfona__resposta"><p>{d["resposta"]}</p></div></details>' for d in itens)
 
-    def cores(self, qual):
+    def paleta(self, marcada):
+        """As cores como botões de escolha, na seção "Escolha a cor"."""
         return "\n".join(
-            f'<li class="cor"><span class="cor__amostra" style="background:{c["hex"]}"></span>{c["nome"]}</li>'
-            for c in CORES[qual])
+            f'<label class="tinta"><input type="radio" name="cor" value="{c["hex"]}" data-na="{c.get("na", c["nome"].lower())}"{" checked" if c["nome"] == marcada else ""}>'
+            f'<span class="tinta__bola" style="--tinta:{c["hex"]}"></span><span class="tinta__nome">{c["nome"]}</span></label>'
+            for c in CORES["pla"])
+
+    def vitrine(self):
+        """As peças que mudam de cor: a luz em cinza (pintada por fonte/js/cores.js) e o vão com a sombra."""
+        saida = []
+        for i, v in enumerate(CORES["vitrine"]):
+            p = POR_SLUG[v["peca"]]
+            fundo = self.fotos.pegar(f'cor-{v["id"]}')["jpg"][0][1]
+            saida.append(f'<label class="chip"><input type="radio" name="peca" value="{v["id"]}" data-nome="{escape(v["rotulo"])}" data-pedido="{p.get("artigo", "a")} {escape(p["nome"])}"'
+                         f' data-luz="{self.fotos.copiar("tons/" + v["id"] + ".webp")}" data-fundo="{fundo}"{" checked" if i == 0 else ""}><span>{v.get("botao", v["rotulo"])}</span></label>')
+        return "\n".join(saida)
 
     def tag(self, conteudo, ctx):
         conteudo = re.sub(r"\{\{\s*(\w+)\s*\}\}", lambda m: str(ctx[m.group(1)]), conteudo)
@@ -331,8 +352,10 @@ class Montador:
             return ICONES[resto]
         if nome == "duvidas":
             return self.duvidas(resto or "inicio")
-        if nome == "cores":
-            return self.cores(resto)
+        if nome == "paleta":
+            return self.paleta(resto)
+        if nome == "vitrine":
+            return self.vitrine()
         if nome == "total_pecas":
             return str(len(PECAS))
         if nome == "bolinhas":
@@ -453,12 +476,14 @@ def principal():
     css = minificar_css(com_fontes(ler(FONTE / "css" / "lilla.css")))
     js_site = ler(FONTE / "js" / "site.js")
     js_sim = ler(FONTE / "js" / "simulador.js")
+    js_cores = ler(FONTE / "js" / "cores.js")
     nomes = {
         "css": f"/css/lilla.{hash_curto(css)}.css",
         "js_site": f"/js/site.{hash_curto(js_site)}.js",
         "js_sim": f"/js/simulador.{hash_curto(js_sim)}.js",
+        "js_cores": f"/js/cores.{hash_curto(js_cores)}.js",
     }
-    for chave, conteudo in (("css", css), ("js_site", js_site), ("js_sim", js_sim)):
+    for chave, conteudo in (("css", css), ("js_site", js_site), ("js_sim", js_sim), ("js_cores", js_cores)):
         destino = SAIDA / nomes[chave].lstrip("/")
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(conteudo, encoding="utf-8")
@@ -483,7 +508,7 @@ def principal():
             "wa_padrao": wa(meta.get("mensagem") or SITE["msg_padrao"]),
             "css": nomes["css"],
             "js_site": nomes["js_site"],
-            "js_extra": f'<script src="{nomes["js_sim"]}" defer></script>' if meta.get("simulador") == "sim" else "",
+            "js_extra": "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in (("js_sim", "simulador"), ("js_cores", "cores")) if meta.get(campo) == "sim"),
             "robos": '<meta name="robots" content="noindex">' if meta.get("indexar") == "nao" else "",
             "classe_corpo": meta.get("classe", ""),
             "tipo_og": meta.get("tipo_og", "website"),
@@ -544,9 +569,9 @@ def principal():
             "texto_peca": p["texto"], "detalhe_peca": p["detalhe"], "preco_peca": preco_html(p, True),
             "botao_peca": "Quero algo parecido" if p.get("exemplo") else p["pedir"] if p.get("preco") else "Perguntar o preço",
             "fatos_peca": fatos_peca(p),
-            "nota_preco": ("Esta está aqui de exemplo. Conte o que você quer que a gente cria uma para você." if p.get("exemplo")
+            "nota_preco": ("Esta é um exemplo. Conte o que você quer e criamos a sua." if p.get("exemplo")
                            else "Preço da peça como na foto." if p.get("preco")
-                           else "Depende do tamanho, da cor e da quantidade. A resposta costuma vir em até 15 minutos."),
+                           else "Diga a cor, o tamanho e a quantidade. Respondemos em minutos."),
             "outra_versao": "" if p.get("exemplo") else f'<p class="ficha-peca__outra"><a class="link-forte" href="{wa(msg_outra(p))}">Quero em outra cor ou tamanho</a></p>',
             "nota_foto": ("Fotos reais da peça, com o fundo trocado. A das quatro juntas é uma montagem, na mesma escala."
                           if any(f["arquivo"] == "religiosos-grupo" for f in p["fotos"]) else "Foto real da peça. Só o fundo foi trocado."),

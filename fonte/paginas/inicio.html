@@ -3,6 +3,7 @@ titulo: Impressão 3D em Sinop, MT | Lilla em 3D
 descricao: Impressão 3D sob encomenda em Sinop, MT: presentes, peças religiosas, organizadores, reposição e brindes. Veja os preços e peça pelo WhatsApp.
 caminho: /
 simulador: sim
+cores: sim
 classe: pagina-inicio
 chamada: nao
 -->
@@ -10,7 +11,7 @@ chamada: nao
   <div class="container hero__grade">
     <div class="hero__texto">
       <h1 class="hero__titulo"><span class="hero__local">Impressão 3D em Sinop, MT</span> <span class="junto junto--cel">Se dá para imaginar,</span> <span class="junto">a gente imprime.</span></h1>
-      <p class="hero__intro">Escolha uma peça ou mande a sua ideia.<span class="mais-largo"> Você vê o preço e uma prévia antes de a gente imprimir.</span></p>
+      <p class="hero__intro">Escolha uma peça ou mande a sua ideia.<span class="mais-largo"> Você vê o preço e a prévia antes de imprimir.</span></p>
     </div>
     <ul class="estante" id="estante" aria-label="A prévia, a peça pronta e outras peças que já fizemos">
       <li class="nicho nicho--grande">
@@ -43,7 +44,7 @@ chamada: nao
     <div class="cabeca-secao cabeca-secao--linha">
       <div>
         <h2 class="titulo-secao" id="pecas-titulo">Já saíram da nossa impressora</h2>
-        <p class="intro">Quer igual, em outra cor ou em outro tamanho? É só falar.</p>
+        <p class="intro">Fazemos igual, em outra cor ou em outro tamanho.</p>
       </div>
       <a class="botao botao--contorno botao--pequeno so-largo" href="/pecas/">Ver as {% total_pecas %} peças</a>
     </div>
@@ -54,13 +55,15 @@ chamada: nao
   </div>
 </section>
 
-<section class="secao secao--junta" id="na-medida" aria-labelledby="portas-titulo">
+{% parte cores %}
+
+<section class="secao" id="na-medida" aria-labelledby="portas-titulo">
   <div class="container">
     <div class="cabeca-secao">
       <h2 class="titulo-secao" id="portas-titulo">Feito na sua medida</h2>
     </div>
     <ul class="portas">
-      <li><a class="porta" href="/reposicao/">{% foto puxador alt="" classe="porta__foto" tam="(min-width: 800px) 250px, 34vw" ate=800 %}<span class="porta__corpo"><span class="porta__titulo">Quebrou uma peça?</span><span class="porta__texto">Mande a foto com uma moeda do lado. A gente diz se dá para fazer outra.</span><span class="porta__ir">Ver o que mandar</span></span></a></li>
+      <li><a class="porta" href="/reposicao/">{% foto puxador alt="" classe="porta__foto" tam="(min-width: 800px) 250px, 34vw" ate=800 %}<span class="porta__corpo"><span class="porta__titulo">Quebrou uma peça?</span><span class="porta__texto">Fazemos outra. Mande a foto com uma moeda do lado.</span><span class="porta__ir">Ver o que mandar</span></span></a></li>
       <li><a class="porta" href="/brindes/">{% foto chaveiro-logo alt="" classe="porta__foto" tam="(min-width: 800px) 250px, 34vw" ate=800 %}<span class="porta__corpo"><span class="porta__titulo">Brinde com a sua logo</span><span class="porta__texto">Chaveiro, display de Pix, plaquinha. A partir de 10 iguais, cada um sai mais barato.</span><span class="porta__ir">Ver brindes e preços</span></span></a></li>
     </ul>
   </div>
@@ -71,11 +74,11 @@ chamada: nao
 <section class="secao secao--papel" id="como-funciona" aria-labelledby="como-titulo">
   <div class="container">
     <div class="cabeca-secao">
-      <h2 class="titulo-secao" id="como-titulo">Você vê antes de a gente imprimir</h2>
+      <h2 class="titulo-secao" id="como-titulo">Você vê antes de imprimir</h2>
     </div>
     <ol class="etapas etapas--4">
       <li class="etapa"><h3>Mande a ideia</h3><p>Foto, desenho, link ou só a explicação, pelo WhatsApp.</p></li>
-      <li class="etapa"><h3>Receba o preço e a prévia</h3><p>A resposta costuma vir em até 15 minutos.</p></li>
+      <li class="etapa"><h3>Receba o preço e a prévia</h3><p>Respondemos em minutos.</p></li>
       <li class="etapa"><h3>Dê o seu ok</h3><p>Sem ele, a impressão não começa.</p></li>
       <li class="etapa"><h3>Receba ou retire</h3><p>Pix, cartão ou o que for melhor para você.</p></li>
     </ol>
@@ -86,7 +89,7 @@ chamada: nao
   <div class="container">
     <div class="cabeca-secao">
       <h2 class="titulo-secao" id="sim-titulo">Quanto fica a sua peça?</h2>
-      <p class="intro">Escolha e veja uma faixa de preço na hora.</p>
+      <p class="intro">Escolha e veja o valor na hora.</p>
     </div>
     {% parte simulador sim_tamanho=media sim_material=pla sim_cores=1 sim_qtd=1 %}
   </div>
@@ -96,15 +99,15 @@ chamada: nao
   <div class="container duvidas">
     <div class="duvidas__cabeca">
       <h2 class="titulo-secao" id="duvidas-titulo">Antes de pedir</h2>
-      <p class="intro">Ficou alguma dúvida? Chame no WhatsApp que a gente responde.</p>
+      <p class="intro">Ficou alguma dúvida? Chame no WhatsApp.</p>
       <a class="botao botao--contorno" href="{% wa Olá! Vim pelo site da Lilla em 3D e tenho uma dúvida. %}">Perguntar no WhatsApp</a>
     </div>
     <div>
       <dl class="antes">
-        <div><dt>Prazo</dt><dd>Depende do tamanho e da quantidade. Vai junto com o preço, antes de você fechar.</dd></div>
-        <div><dt>Entrega</dt><dd>Em Sinop, a gente leva ou você retira. Fora daqui, chame para a gente ver junto.</dd></div>
+        <div><dt>Prazo</dt><dd>Vai junto com o preço, antes de você fechar.</dd></div>
+        <div><dt>Entrega</dt><dd>Entregamos em Sinop ou você retira. É de outra cidade? Combinamos o envio.</dd></div>
         <div><dt>Pagamento</dt><dd>Pix, cartão ou o que for melhor para você.</dd></div>
-        <div><dt>Cores</dt><dd>Até quatro na mesma peça. Veja <a href="/materiais/#cores">a cartela</a> ou peça outro tom.</dd></div>
+        <div><dt>Cores</dt><dd>Até quatro na mesma peça. <a href="#cores">Escolha aqui</a>.</dd></div>
         <div><dt>Tamanho</dt><dd>Até 25 cm numa peça só.</dd></div>
         <div><dt>Arquivo 3D</dt><dd>Não precisa ter. Foto, desenho, link ou só a explicação já servem.</dd></div>
       </dl>

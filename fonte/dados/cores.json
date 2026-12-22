@@ -1,20 +1,27 @@
 {
-  "_leia": "Cores de PLA que a Lilla tem e que saem direto da impressora. Acabou um rolo? Tire a linha e rode python3 fonte/build.py: a cartela e os números do site se ajustam sozinhos.",
+  "_leia": "Cores de PLA que a Lilla tem e que saem direto da impressora. Acabou um rolo? Tire a linha e rode python3 fonte/build.py. na: como a cor aparece em \"na cor ...\", quando muda (branco, branca).",
   "pla": [
-    {"nome": "Branco", "hex": "#FBF9F5"},
+    {"nome": "Branco", "hex": "#FBF9F5", "na": "branca"},
     {"nome": "Cinza", "hex": "#8C8E92"},
-    {"nome": "Preto", "hex": "#1F1B1D"},
+    {"nome": "Preto", "hex": "#1F1B1D", "na": "preta"},
     {"nome": "Pele", "hex": "#EBCDB4"},
     {"nome": "Madeira", "hex": "#B98A5C"},
     {"nome": "Marrom", "hex": "#6A4632"},
-    {"nome": "Amarelo", "hex": "#F2C21B"},
+    {"nome": "Amarelo", "hex": "#F2C21B", "na": "amarela"},
     {"nome": "Laranja", "hex": "#EC7A2B"},
-    {"nome": "Vermelho", "hex": "#C62A2F"},
+    {"nome": "Vermelho", "hex": "#C62A2F", "na": "vermelha"},
     {"nome": "Rosa", "hex": "#F0C3CB"},
     {"nome": "Lilás", "hex": "#B9A2D0"},
-    {"nome": "Roxo", "hex": "#5B3A8C"},
+    {"nome": "Roxo", "hex": "#5B3A8C", "na": "roxa"},
     {"nome": "Azul", "hex": "#2C5AA0"},
     {"nome": "Azul-claro", "hex": "#8CC4E8"},
     {"nome": "Verde", "hex": "#3E7D4C"}
+  ],
+  "_vitrine": "Peças que mudam de cor na página inicial. A primeira abre a página. Peça nova: ponha em fonte/ferramentas/estudio/tons.py, rode e acrescente aqui.",
+  "vitrine": [
+    {"id": "escultura", "peca": "escultura-mulher-com-passaro", "rotulo": "Mulher com pássaro", "botao": "Escultura"},
+    {"id": "presepio", "peca": "presepio-minimalista", "rotulo": "Presépio"},
+    {"id": "caveira", "peca": "caveira-porta-joias", "rotulo": "Caveira"},
+    {"id": "dente", "peca": "porta-escova-de-dente", "rotulo": "Dentinho"}
   ]
 }
