@@ -12,7 +12,8 @@ A ideia do site é uma estante: cada peça num vão colorido, com etiqueta de pr
 | Colocar uma peça nova | Foto 4:5 em `fonte/img/`, um item em `pecas.json` e depois `python3 fonte/ferramentas/capas/gerar.py` para a imagem que aparece ao compartilhar o link |
 | Mudar a ordem das peças | A ordem dos itens em `pecas.json` |
 | Trocar as peças da página inicial | `fonte/paginas/inicio.html`: linhas `{% nicho ... %}` (estante) e `{% pecas ... %}` (grade) |
-| Incluir ou tirar uma cor | `fonte/dados/cores.json`. A contagem e a lista mudam sozinhas no site todo |
+| Incluir ou tirar uma cor | `fonte/dados/cores.json`. A seção "Escolha a cor" muda sozinha |
+| Pôr outra peça no "Escolha a cor" | Uma linha em `fonte/ferramentas/estudio/tons.py`, rodar `python3 tons.py nome` e acrescentar em `vitrine`, no `cores.json` |
 | Mudar uma resposta | `fonte/dados/duvidas.json` |
 | Ajustar o simulador ou a tabela de chaveiros | `fonte/dados/faixas.json` |
 
@@ -31,7 +32,7 @@ Depois de qualquer mudança:
   - `dados/`: peças, cores, dúvidas e simulador.
   - `img/`: fotos em 4:5. `nicho-*.jpg` são as quadradas da estante da página inicial, com o fundo vazio em `nicho-*-vazio.jpg`. `previa-foto` e `previa-modelo` são o par da comparação e precisam ter o mesmo enquadramento.
   - `capas/` e `icones/`: gerados por `ferramentas/capas/gerar.py`.
-  - `css/lilla.css`, `js/site.js`, `js/simulador.js` e `fontes/` (Fraunces e DM Sans, com as licenças).
+  - `css/lilla.css`, `js/site.js`, `js/simulador.js`, `js/cores.js` (a peça que muda de cor) e `fontes/` (Fraunces e DM Sans, com as licenças).
 - `site/`: o site pronto. Não edite aqui, porque é refeito a cada build.
 - `fonte/instagram/`: artes do Instagram, reels e o gerador, no mesmo desenho do site. Tem um `LEIA.md` próprio.
 - `fonte/ferramentas/estudio/`: o estúdio que transforma foto de celular em foto de produto, com os recortes das peças. Tem um `LEIA.md` próprio.
@@ -62,7 +63,10 @@ Usam a mesma conta da calculadora de preços da Lilla (filamento, máquina, falh
 - Não citar o programa de fatiamento.
 - Só fotos reais de peças feitas pela Lilla. Pode trocar o fundo e a luz, não a peça. Montagem precisa ser avisada.
 - Peça de modelo que não permite venda entra como `"exemplo": true`: sem preço e com o botão "Quero algo parecido".
-- Não citar o nome de quem atende nem de ninguém da equipe. No site quem fala é "a gente".
+- Falar direto: "fazemos", "entregamos", "respondemos". Nada de "dá para fazer", "a gente vê se dá" ou "costuma".
+- Sinop aparece uma vez na abertura, uma na entrega e uma no rodapé. Não repetir em títulos e parágrafos.
+- Não citar o nome de quem atende nem de ninguém da equipe.
+- As cores ficam à vista na página inicial, sem número que pareça limite. A cor simulada precisa ser avisada.
 - Nada de avaliações, prazos ou números inventados.
 - A flor da marca usa sempre #BEABC9, #9479B0 e #4E1A33. Em fundo colorido, vai dentro do círculo creme.
 - Contatos oficiais: WhatsApp (66) 99209-6109 e Instagram @lillaem3d.
