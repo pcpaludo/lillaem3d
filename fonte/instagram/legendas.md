@@ -71,7 +71,7 @@ WhatsApp (66) 99209-6109 ou o link da bio.
 
 ## 11. Reel: A mesma peça em outra cor
 
-Arquivo: `pronto/reels/outra-cor.mp4`, capa `pronto/reels/capa-outra-cor.jpg`. Quando: 23/12, 18h. Publicado: não. Pendência: ok do Paulo.
+Arquivo: `pronto/reels/outra-cor.mp4`, capa `pronto/reels/capa-outra-cor.jpg`. Quando: 23/12, 18h, aprovado pelo Paulo. Publicado: não.
 
 ```
 A mesma peça, em outra cor. Qual é a sua?
@@ -101,7 +101,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ## 5. Chaveiro com logo
 
-Arquivos: `pronto/feed/05-chaveiro-com-logo/`. Quando: 26/12, 18h. Publicado: não. Pendência: Confirme a tabela. Ela saiu da sua fórmula de preço, com os gramas e o tempo dos chaveiros da Lilla e a argola a R$ 0,27.
+Arquivos: `pronto/feed/05-chaveiro-com-logo/`. Quando: 26/12, 18h. Publicado: não. Tabela confirmada pelo Paulo em 22/12.
 
 ```
 Chaveiro com a sua logo, a partir de R$ 3,45 cada no lote de 100.
@@ -187,8 +187,6 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 #impressao3d #presepio #decoracao #sinopmt
 ```
 
-## Respostas
 
-**Quem perguntou o preço da escultura** (comentário no post dela, há duas semanas): Que bom que você gostou! Ela sai por R$ __ no tamanho da foto. Quer em preto ou em outra cor? Me chama no WhatsApp (66) 99209-6109.
 
 **Quem mandou elogio no direct** (quatro mensagens paradas em solicitações): Oi! Obrigada pelo carinho com o nosso trabalho. Se um dia quiser uma peça, em qualquer cor, é só chamar por aqui ou no WhatsApp (66) 99209-6109.
