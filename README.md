@@ -33,6 +33,8 @@ Depois de qualquer mudança:
   - `capas/` e `icones/`: gerados por `ferramentas/capas/gerar.py`.
   - `css/lilla.css`, `js/site.js`, `js/simulador.js` e `fontes/` (Fraunces e DM Sans, com as licenças).
 - `site/`: o site pronto. Não edite aqui, porque é refeito a cada build.
+- `fonte/instagram/`: artes do Instagram, reels e o gerador, no mesmo desenho do site. Tem um `LEIA.md` próprio.
+- `fonte/ferramentas/estudio/`: o estúdio que transforma foto de celular em foto de produto, com os recortes das peças. Tem um `LEIA.md` próprio.
 - `fonte/legado/`: o primeiro site, de uma página só, guardado como referência.
 - `.cache/`: fotos já convertidas (não vai para o repositório).
 - `wrangler.toml`: diz ao Cloudflare Pages que a pasta publicada é `site/`.

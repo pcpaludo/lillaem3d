@@ -207,7 +207,7 @@ def preco_simulado(dados, t, m, cores, n):
 
 
 def tabela_chaveiro():
-    """Preço do chaveiro com logo em duas cores, por quantidade, com a conta de lote do simulador."""
+    """Preço do chaveiro com logo em duas cores e argola, por quantidade, com a conta de lote do simulador."""
     c, ch = FAIXAS["custos"], FAIXAS["chaveiro"]
     maquina_h = c["consumo_watts"] / 1000 * c["tarifa_kwh"] + c["impressora_reais"] / c["vida_util_horas"] + c["manutencao_por_hora"]
     minuto = c["hora_trabalho"] / 60
@@ -217,7 +217,7 @@ def tabela_chaveiro():
     for n in ch["quantidades"]:
         faixa = []
         for g, h in zip(ch["gramas"], ch["horas"]):
-            por_peca = (g / 1000 * c["kg"]["pla"] + h * c["fator_tempo_lote"] * maquina_h) * (1 + c["falhas_pct"] / 100) + extra
+            por_peca = (g / 1000 * c["kg"]["pla"] + h * c["fator_tempo_lote"] * maquina_h) * (1 + c["falhas_pct"] / 100) + extra + ch["argola"]
             bruto = (fixo + por_peca * n) * (1 + c["lucro_quantidade_pct"] / 100)
             faixa.append(math.ceil(bruto / c["arredondar_para"] - 1e-9) * c["arredondar_para"])
         linhas.append((n, *faixa))
