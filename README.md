@@ -49,7 +49,7 @@ O build cria uma página por peça em `/pecas/<slug>/`, o `sitemap.xml`, os dado
 - `{% foto nome alt="..." tam="..." %}`: foto de `fonte/img/nome.jpg` em vários tamanhos.
 - `{% nicho slug foto=nicho-nome i=0 %}`: vão da estante que se imprime de baixo para cima. `so=largo` mostra só no computador.
 - `{% pecas todas %}`, `{% pecas fe %}` ou `{% pecas slug-1,slug-2 %}`: cartões de peça.
-- `{% duvidas todas %}`, `{% cores pla %}`, `{% icone nome %}`, `{% bolinhas 2 %}`, `{% total_pecas %}`, `{% total_cores %}`, `{% ate_cm media %}`, `{% tabela_chaveiro %}`, `{% faixa ... %}` e `{% dados_simulador %}`.
+- `{% duvidas todas %}`, `{% cores pla %}`, `{% icone nome %}`, `{% bolinhas 2 %}`, `{% total_pecas %}`, `{% ate_cm media %}`, `{% tabela_chaveiro %}`, `{% faixa ... %}` e `{% dados_simulador %}`.
 
 ## Simulador e tabela de chaveiros
 

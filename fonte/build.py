@@ -26,9 +26,7 @@ CACHE = RAIZ / ".cache" / "img"
 SITE = json.loads((FONTE / "site.json").read_text(encoding="utf-8"))
 FAIXAS = json.loads((FONTE / "dados" / "faixas.json").read_text(encoding="utf-8"))
 CORES = json.loads((FONTE / "dados" / "cores.json").read_text(encoding="utf-8"))
-_nomes = [c["nome"].lower() for c in CORES["pla"]]
-DUVIDAS = json.loads((FONTE / "dados" / "duvidas.json").read_text(encoding="utf-8")
-                     .replace("[total_cores]", str(len(_nomes))).replace("[lista_cores]", ", ".join(_nomes[:-1]) + " e " + _nomes[-1]))["itens"]
+DUVIDAS = json.loads((FONTE / "dados" / "duvidas.json").read_text(encoding="utf-8"))["itens"]
 _p = json.loads((FONTE / "dados" / "pecas.json").read_text(encoding="utf-8"))
 PECAS, GRUPOS = _p["itens"], _p["grupos"]
 POR_SLUG = {p["slug"]: p for p in PECAS}
@@ -243,8 +241,8 @@ def fatos_peca(p):
     pronta = bool(p.get("preco"))
     linhas = [
         ("regua", f'{p["medida"]}, como na foto.') if p.get("medida") else None,
-        ("cores", f'{p["material"]}. Dá para fazer em outra das <a href="/materiais/#cores">{len(CORES["pla"])} cores</a>.') if pronta
-        else ("cores", f'Dá para mudar a cor e o tamanho, com até 4 das <a href="/materiais/#cores">{len(CORES["pla"])} cores</a> na mesma peça.'),
+        ("cores", f'{p["material"]}. Dá para fazer <a href="/materiais/#cores">em outra cor</a>.') if pronta
+        else ("cores", f'Dá para mudar a cor e o tamanho, com até quatro <a href="/materiais/#cores">cores</a> na mesma peça.'),
         ("calendario", "O prazo a gente passa na conversa, antes de você fechar.") if pronta
         else ("olho", "Você vê o preço, o prazo e uma prévia antes de a gente imprimir."),
         ("local", "Entrega em Sinop ou retirada com a gente."),
@@ -337,8 +335,6 @@ class Montador:
             return self.cores(resto)
         if nome == "total_pecas":
             return str(len(PECAS))
-        if nome == "total_cores":
-            return str(len(CORES["pla"]))
         if nome == "bolinhas":
             n = int(resto)
             bolas = "".join('<i class="cheia"></i>' if i < n else "<i></i>" for i in range(3))

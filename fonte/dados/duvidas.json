@@ -33,7 +33,7 @@
      "resposta": "Até 25 cm em cada direção, numa peça só. Se a sua ideia for maior do que isso, chame no WhatsApp para a gente ver junto."},
     {"id": "cores", "inicio": false,
      "pergunta": "Em que cores dá para fazer?",
-     "resposta": "São [total_cores] em PLA: [lista_cores]. Uma peça pode ter até quatro. Em PETG temos preto; outras cores de PETG e PLA Silk são sob consulta. Outros tons, sob pedido, com pintura à mão. Veja a cartela em <a href=\"/materiais/#cores\">Materiais e cores</a>."},
+     "resposta": "Veja a cartela em <a href=\"/materiais/#cores\">Materiais e cores</a>. Uma peça pode ter até quatro. Se o tom que você quer não estiver lá, peça do mesmo jeito: a peça pode ser pintada à mão."},
     {"id": "material", "inicio": false,
      "pergunta": "Qual material eu escolho?",
      "resposta": "Para a maioria das peças, PLA. Para brilho, PLA Silk. Para peça que leva batida, fica no sol ou perto de calor, PETG. Veja a comparação em <a href=\"/materiais/\">Materiais</a>, ou conte para que vai servir a peça que a gente indica."},
