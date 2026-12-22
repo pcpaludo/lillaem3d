@@ -176,8 +176,8 @@ i = s.index(faq_tpl) + len(faq_tpl)   # depois de "Posso pedir algo que não est
 s = s[:i] + novos + s[i:]
 
 # ---------- 8. Formulário mais guiado ----------
-rep('<p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 28em">Quem responde é a Lídice, que acompanha o seu pedido do orçamento à entrega.</p>',
-    '<p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 28em">Quem responde é a Lídice, em geral em até 15 minutos, e ela acompanha o seu pedido do orçamento à entrega.</p>')
+rep('<p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 28em">A gente acompanha o seu pedido do orçamento à entrega.</p>',
+    '<p style="margin: 0; color: #6B4A5A; font-size: 18px; max-width: 28em">A gente responde, em geral em até 15 minutos, e acompanha o seu pedido do orçamento à entrega.</p>')
 def chips(name, opts, checked=None):
     out = []
     for o in opts:

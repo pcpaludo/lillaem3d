@@ -33,7 +33,7 @@ contact=f'''<!-- Contato -->
       <div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
         <h2 style="{H2}">Conte o que você precisa</h2>
         <p style="margin: 0; color: {M}; font-size: 18px; max-width: 28em">Preencha o que souber e toque em enviar. A conversa no WhatsApp já abre com a mensagem pronta, e lá você pode mandar foto, desenho ou medidas.</p>
-        <p style="margin: 0; color: {M}; font-size: 18px; max-width: 28em">Quem responde é a Lídice, que acompanha o seu pedido do orçamento à entrega.</p>
+        <p style="margin: 0; color: {M}; font-size: 18px; max-width: 28em">A gente acompanha o seu pedido do orçamento à entrega.</p>
         {dl}
       </div>
       <form id="pedido" style="margin: 0; display: flex; flex-direction: column; gap: 22px; background: {C}; border: 2px solid {W}; border-radius: 24px; padding: clamp(20px, 4vw, 32px)">

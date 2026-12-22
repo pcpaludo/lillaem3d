@@ -62,6 +62,7 @@ Usam a mesma conta da calculadora de preços da Lilla (filamento, máquina, falh
 - Não citar o programa de fatiamento.
 - Só fotos reais de peças feitas pela Lilla. Pode trocar o fundo e a luz, não a peça. Montagem precisa ser avisada.
 - Peça de modelo que não permite venda entra como `"exemplo": true`: sem preço e com o botão "Quero algo parecido".
+- Não citar o nome de quem atende nem de ninguém da equipe. No site quem fala é "a gente".
 - Nada de avaliações, prazos ou números inventados.
 - A flor da marca usa sempre #BEABC9, #9479B0 e #4E1A33. Em fundo colorido, vai dentro do círculo creme.
 - Contatos oficiais: WhatsApp (66) 99209-6109 e Instagram @lillaem3d.
