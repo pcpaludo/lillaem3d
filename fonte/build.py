@@ -63,6 +63,11 @@ def preco_html(p, longo=False):
         return '<span class="preco preco--orcar">Exemplo</span>'
     if p.get("preco"):
         return f'<span class="preco">{reais(p["preco"])}</span>'
+    if p.get("tabela"):
+        n, a, z = tabela_chaveiro()[0]
+        return f'<span class="preco">{n} por R$ {a} a {z}</span>'
+    if p.get("sob_medida"):
+        return '<span class="preco preco--orcar">Sob medida</span>'
     return f'<span class="preco preco--orcar">{"Preço no WhatsApp" if longo else "Pergunte o preço"}</span>'
 
 
@@ -238,6 +243,10 @@ def msg_peca(p):
         return f"Olá! Vi no site a peça \"{p['nome']}\" e quero algo parecido."
     if p.get("preco"):
         return f"Olá! Vi no site e quero {p['artigo']} {p['nome']}, de R$ {p['preco']}."
+    if p.get("tabela"):
+        return "Olá! Vim pelo site da Lilla em 3D e quero chaveiros com a minha logo."
+    if p.get("sob_medida"):
+        return f"Olá! Vi no site a peça \"{p['nome']}\" e quero um na minha medida."
     return f"Olá! Vi no site a peça \"{p['nome']}\". Quanto fica?"
 
 
@@ -438,6 +447,10 @@ def ld_produto(p, url, imagens):
         bloco["offers"] = {"@type": "Offer", "url": url, "price": f'{p["preco"]}.00', "priceCurrency": "BRL",
                            "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                            "seller": {"@id": SITE["url"] + "/#negocio"}}
+    elif p.get("tabela"):
+        lotes = tabela_chaveiro()
+        bloco["offers"] = {"@type": "AggregateOffer", "url": url, "lowPrice": f"{lotes[0][1]}.00", "highPrice": f"{lotes[-1][2]}.00",
+                           "offerCount": len(lotes), "priceCurrency": "BRL", "availability": "https://schema.org/InStock"}
     return bloco
 
 
@@ -567,15 +580,18 @@ def principal():
             "preco_og": f'<meta property="product:price:amount" content="{p["preco"]}.00">\n<meta property="product:price:currency" content="BRL">' if p.get("preco") else "",
             "mensagem": msg_peca(p), "nome_peca": p["nome"], "grupo_nome": g["titulo"], "grupo_id": p["grupo"],
             "texto_peca": p["texto"], "detalhe_peca": p["detalhe"], "preco_peca": preco_html(p, True),
-            "botao_peca": "Quero algo parecido" if p.get("exemplo") else p["pedir"] if p.get("preco") else "Perguntar o preço",
+            "botao_peca": "Quero algo parecido" if p.get("exemplo") else p.get("pedir") or "Perguntar o preço",
+            "botao_barra": "Pedir o meu" if p.get("tabela") or p.get("sob_medida") else "Quero algo parecido" if p.get("exemplo") else p.get("pedir") or "Perguntar o preço",
             "fatos_peca": fatos_peca(p),
             "nota_preco": ("Esta é um exemplo. Conte o que você quer e criamos a sua." if p.get("exemplo")
                            else "Preço da peça como na foto." if p.get("preco")
+                           else 'Em duas cores, no Pix e já com a argola. <a href="/brindes/#precos">Ver o preço de 25, 50 e 100</a>' if p.get("tabela")
+                           else "Mande a foto e as medidas. Respondemos em minutos." if p.get("sob_medida")
                            else "Diga a cor, o tamanho e a quantidade. Respondemos em minutos."),
-            "outra_versao": "" if p.get("exemplo") else f'<p class="ficha-peca__outra"><a class="link-forte" href="{wa(msg_outra(p))}">Quero em outra cor ou tamanho</a></p>',
+            "outra_versao": "" if p.get("exemplo") or p.get("sob_medida") else f'<p class="ficha-peca__outra"><a class="link-forte" href="{wa(msg_outra(p))}">Quero em outra cor ou tamanho</a></p>',
             "nota_foto": ("Fotos reais da peça, com o fundo trocado. A das quatro juntas é uma montagem, na mesma escala."
                           if any(f["arquivo"] == "religiosos-grupo" for f in p["fotos"]) else "Foto real da peça. Só o fundo foi trocado."),
-            "barra_texto": preco_html(p) if p.get("preco") else f'<span class="preco--orcar">{p["curto"]}</span>',
+            "barra_texto": preco_html(p) if p.get("preco") or p.get("tabela") else f'<span class="preco--orcar">{p["curto"]}</span>',
             "galeria": galeria, "qtd_fotos": str(len(p["fotos"])),
             "parecidas": "\n".join(montador.cartao(x) for x in parecidas),
             "chamada": "nao",

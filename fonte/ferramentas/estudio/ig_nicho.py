@@ -10,12 +10,16 @@ K={
 'dragao':dict(alt=.93,larg=.93,base=.965),'batata':dict(alt=.82,larg=.82,base=.92),'porta-cotonete':dict(alt=.66,larg=.90,base=.80),
 'organizador-pia':dict(alt=.80,larg=.92,base=.91),'chaveiro-logo':dict(alt=.5,larg=.86,base=.655),'puxador':dict(alt=.46,larg=.54,base=.745),
 'caveira':dict(alt=.80,larg=.86,base=.91),'dente':dict(alt=.76,larg=.82,base=.90),'suporte-controle':dict(alt=.68,larg=.88,base=.82),
+'caveira-lado':dict(alt=.74,larg=.90,base=.875),'organizador-pia-tras':dict(alt=.70,larg=.92,base=.83),
 }
 if __name__=='__main__':
+    so=sys.argv[1:]
     for n,aj in K.items():
+        if so and n not in so: continue
         pc,tipo,pk,cor,_,mk=C[n]; k=dict(mk); k.update(aj); f,m=pega(pc)
         salva(monta(f,m,cor,W,H,**dict(k)),D+n+'.jpg',94)
         cv2.imwrite(D+n+'-vazio.jpg',vazio(cor,W,H,k)[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,92])
+    if so: sys.exit()
     salva(jesus(W,H,.80,.665),D+'jesus-sentado.jpg',94)
     k=600; yb=.83
     g=estante([

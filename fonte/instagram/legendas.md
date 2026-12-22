@@ -150,7 +150,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ## 8. Organizador
 
-Arquivos: `pronto/feed/08-organizador/`. Quando: 29/12, 18h. Publicado: não.
+Arquivos: `pronto/feed/08-organizador/`. Quando: 29/12, 18h. Publicado: não. Depois de publicar, arquivar a antiga (DglqzqMkebQ).
 
 ```
 Organizador de 4 divisórias, R$ 30.
@@ -163,7 +163,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio. Entrega em Sinop ou r
 
 ## 9. Porta-cotonete
 
-Arquivos: `pronto/feed/09-porta-cotonete/`. Quando: 30/12, 18h. Publicado: não. Pendência: Se der, mande o preço dele também.
+Arquivos: `pronto/feed/09-porta-cotonete/`. Quando: 30/12, 18h. Publicado: não. Pendência: Se der, mande o preço dele também. Depois de publicar, arquivar a antiga (DglqrJhESQ-).
 
 ```
 Porta-cotonete e algodão, para a bancada do banheiro ficar em ordem.
@@ -185,6 +185,72 @@ Qual vai para a sua estante?
 Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 #impressao3d #presepio #decoracao #sinopmt
+```
+
+## 12. Batata frita articulada
+
+Arquivos: `pronto/feed/10-batata/`. Quando: 3/1, 18h. Publicado: não. Pendência: ok do Paulo.
+
+```
+Batata frita articulada, impressa em 3D. As batatas se mexem.
+
+Um presente que diverte quem ganha e quem está por perto.
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
+
+#impressao3d #presentecriativo #batatafrita
+```
+
+## 13. Caveira porta-joias
+
+Arquivos: `pronto/feed/11-caveira/`. Quando: 4/1, 18h. Publicado: não. Pendência: ok do Paulo. Depois de publicar, arquivar a antiga (DglrVb5kdNL).
+
+```
+Caveira porta-joias, para anel, brinco e moeda.
+
+As faces são retas, como se fosse esculpida em papel dobrado. Arraste e veja a abertura em cima.
+Em que cor você faria a sua?
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
+
+#impressao3d #caveira #decoracao
+```
+
+## 14. Porta-escova de dente
+
+Arquivos: `pronto/feed/12-dentinho/`. Quando: 5/1, 18h. Publicado: não. Pendência: ok do Paulo. Depois de publicar, arquivar a antiga (DglrF8EEXsS).
+
+```
+Porta-escova em forma de dente, com sorriso e tudo.
+
+Guarda a escova e a pasta, e alegra a pia de todo mundo. Fazemos na cor que você quiser.
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
+
+#impressao3d #portaescova #banheiro #sinopmt
+```
+
+## 15. Suporte de controle
+
+Arquivos: `pronto/feed/13-suporte-de-controle/`. Quando: 6/1, 18h. Publicado: não. Pendência: ok do Paulo. Depois de publicar, arquivar a antiga (DglqF1xEUPf).
+
+```
+Suporte para controle de videogame, em duas cores na mesma impressão.
+
+O controle fica apoiado, à mão e fora da mesa. Fazemos nas cores do seu quarto.
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
+
+#impressao3d #setupgamer #gamer
+```
+
+## 16. Organizador de pia
+
+Arquivos: `pronto/feed/14-organizador-de-pia/`. Quando: 7/1, 18h. Publicado: não. Pendência: ok do Paulo. Depois de publicar, arquivar a antiga (Dglp_lkEXLx).
+
+```
+Organizador de pia, para a esponja e o detergente.
+
+O cesto é vazado: a água escorre e a bancada fica seca. Arraste e veja por outro lado.
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio. Entrega em Sinop ou retirada.
+
+#impressao3d #organizacao #cozinha
 ```
 
 ## Respostas

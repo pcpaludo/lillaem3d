@@ -24,6 +24,11 @@ post('06-peca-de-reposicao', peca('puxador','Quebrou uma peça?','Fazemos outra'
 post('07-dragao', peca('dragao','Dragão articulado','Mexe do focinho ao rabo'))
 post('08-organizador', peca('organizador-controles-tv','Organizador','4 divisórias, em dois níveis',30), peca('porta-controles','Na sala','Cada controle no seu lugar'), peca('organizador','Na oficina','As ferramentas não acompanham'))
 post('09-porta-cotonete', peca('porta-cotonete','Porta-cotonete e algodão','Para a bancada do banheiro'))
+post('10-batata', peca('batata','Batata frita articulada','As batatas se mexem'))
+post('11-caveira', peca('caveira','Caveira porta-joias','Para anel, brinco e moeda',seta=True), peca('caveira-lado','Aberta em cima','É ali que ficam as joias'))
+post('12-dentinho', peca('dente','Porta-escova de dente','Guarda a escova e a pasta'))
+post('13-suporte-de-controle', peca('suporte-controle','Suporte de controle','Duas cores na mesma impressão'))
+post('14-organizador-de-pia', peca('organizador-pia','Organizador de pia','Para a esponja e o detergente',seta=True), peca('organizador-pia-tras','Cesto vazado','A água escorre e a bancada fica seca'))
 if __name__=='__main__':
     pass
     import importlib.util

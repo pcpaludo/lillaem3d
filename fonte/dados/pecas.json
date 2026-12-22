@@ -1,5 +1,5 @@
 {
-  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. grupo: casa, presente, fe ou medida.",
+  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. grupo: casa, presente, fe ou medida.",
   "grupos": {
     "casa": {
       "nome": "Casa",
@@ -287,13 +287,15 @@
       ],
       "texto": "Com a logo da empresa, um nome ou uma data. Este é com a nossa.",
       "detalhe": "A partir de 10 iguais, o preço de cada um cai.",
-      "seo": "Chaveiro personalizado com logo, nome ou data, em impressão 3D, em Sinop, MT. Desconto a partir de 10 peças iguais. Orçamento pelo WhatsApp."
+      "seo": "Chaveiro personalizado com logo, nome ou data, em impressão 3D, em Sinop, MT. Desconto a partir de 10 peças iguais. Orçamento pelo WhatsApp.",
+      "tabela": "chaveiro",
+      "pedir": "Quero com a minha logo"
     },
     {
       "slug": "organizador-de-controles-de-parede",
       "grupo": "medida",
       "nome": "Organizador de controles de parede",
-      "curto": "Sob medida",
+      "curto": "Organizador",
       "fotos": [
         {
           "arquivo": "organizador-controles",
@@ -302,7 +304,9 @@
       ],
       "texto": "Feito para um cliente: cada encaixe tem a medida de um controle dele.",
       "detalhe": "Vai preso na parede. Mande a foto e as medidas do que você quer guardar e fazemos o seu.",
-      "seo": "Organizador de controles de parede feito sob medida em impressão 3D, em Sinop, MT. Cada encaixe na medida do seu controle. Orçamento pelo WhatsApp."
+      "seo": "Organizador de controles de parede feito sob medida em impressão 3D, em Sinop, MT. Cada encaixe na medida do seu controle. Orçamento pelo WhatsApp.",
+      "sob_medida": true,
+      "pedir": "Quero um na minha medida"
     },
     {
       "slug": "puxador-de-gaveta",
@@ -317,7 +321,9 @@
       ],
       "texto": "Quebrou o original? Medimos e imprimimos outro.",
       "detalhe": "Vale para puxador, tampa, presilha, botão e muita peça de plástico que não se acha mais para comprar.",
-      "seo": "Puxador de gaveta impresso em 3D em Sinop, MT, na medida do original. Mande a foto pelo WhatsApp e peça o orçamento."
+      "seo": "Puxador de gaveta impresso em 3D em Sinop, MT, na medida do original. Mande a foto pelo WhatsApp e peça o orçamento.",
+      "sob_medida": true,
+      "pedir": "Quero um na minha medida"
     },
     {
       "slug": "vila-na-montanha",

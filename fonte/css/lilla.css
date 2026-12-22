@@ -565,6 +565,7 @@ select.campo__entrada { -webkit-appearance: none; appearance: none; padding-righ
 .barra-peca.ativa { transform: none; visibility: visible; }
 .barra-peca__preco { color: var(--vinho); font-size: 1.3rem; line-height: 1.2; }
 .barra-peca__preco .preco--orcar { color: var(--vinho); font-size: 1rem; font-weight: 600; }
+@media (max-width: 349px) { .barra-peca .botao svg { display: none; } .barra-peca .botao { padding-inline: 16px; } }
 @media (min-width: 1000px) { .barra-peca { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
