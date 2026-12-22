@@ -187,6 +187,6 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 #impressao3d #presepio #decoracao #sinopmt
 ```
 
-
+## Respostas
 
 **Quem mandou elogio no direct** (quatro mensagens paradas em solicitações): Oi! Obrigada pelo carinho com o nosso trabalho. Se um dia quiser uma peça, em qualquer cor, é só chamar por aqui ou no WhatsApp (66) 99209-6109.
