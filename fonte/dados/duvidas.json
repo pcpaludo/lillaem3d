@@ -21,7 +21,7 @@
      "resposta": "Depende do tamanho, dos detalhes e da quantidade. O prazo do seu pedido vai junto com o orçamento. Se tiver uma data, como um aniversário ou um evento, avise logo no começo."},
     {"id": "entrega", "inicio": true,
      "pergunta": "Como eu recebo?",
-     "resposta": "Em Sinop, a gente entrega ou você retira com a gente, como preferir. Fora de Sinop, chame no WhatsApp para a gente ver junto."},
+     "resposta": "Em Sinop, a gente entrega ou você retira com a gente, como preferir. Fora da cidade, chame no WhatsApp para a gente ver junto."},
     {"id": "pagamento", "inicio": true,
      "pergunta": "Como eu pago?",
      "resposta": "Pix, cartão ou o meio que for melhor para você. A gente combina na conversa."},

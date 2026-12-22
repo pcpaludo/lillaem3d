@@ -12,4 +12,4 @@ O feed é a estante: cada post é um vão, com a peça, o nome e o preço na eti
 - `pronto/quadradas/`: todas as peças em 1080x1080, para o catálogo do WhatsApp e o Google.
 - `legendas.md`: legendas, datas, nome, bio e o que já foi publicado.
 
-Regras: legenda começa com peça, preço e cidade. Sem prazo de "mesmo dia", sem personagem nem escudo de time. A tabela de chaveiros vem de `fonte/dados/faixas.json`.
+Regras: legenda começa com peça e preço. Sinop entra no máximo uma vez por post, na linha de entrega ou numa hashtag. Sem prazo de "mesmo dia", sem personagem nem escudo de time. A tabela de chaveiros vem de `fonte/dados/faixas.json`.

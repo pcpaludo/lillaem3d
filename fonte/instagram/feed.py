@@ -18,7 +18,7 @@ post('03-como-pedir',
 post('04-escultura', peca('escultura','Mulher com pássaro','Sem pintura, direto da impressora',seta=True), peca('escultura-costas','De costas','Qual cor você faria?'))
 post('05-chaveiro-com-logo', peca('chaveiro-logo','Chaveiro com a sua logo','Para a loja, o evento ou a turma',seta=True),
   papel('lilas','<h2>Quanto fica o lote</h2><p class="sub">Em duas cores, no Pix, já com a argola.</p><table class="tab"><thead><tr><th>Chaveiros</th><th>O lote</th><th>Cada um</th></tr></thead><tbody>__TAB__</tbody></table>','Estimativa','O preço fechado vem no WhatsApp',True),
-  papel('vinho','<h2>Mande a sua logo</h2><p class="sub" style="color:#E9DDEE">Você vê a prévia antes de a gente produzir.</p>'+ZAP.replace('class="n"','class="n" style="background:#fff;color:#4E1A33"'),'Feito em Sinop','A partir de 10, cada um sai mais barato'))
+  papel('vinho','<h2>Mande a sua logo</h2><p class="sub" style="color:#E9DDEE">Você vê a prévia antes de a gente produzir.</p>'+ZAP.replace('class="n"','class="n" style="background:#fff;color:#4E1A33"'),'Com a sua marca','A partir de 10, cada um sai mais barato'))
 post('06-peca-de-reposicao', peca('puxador','Quebrou uma peça?','A gente faz outra',seta=True),
   papel('lilas','<h2>O que mandar</h2><ul class="lista"><li>'+icone('moeda')+'A peça com uma moeda do lado</li><li>'+icone('camera')+'O lugar onde ela encaixa</li><li>'+icone('regua')+'As medidas, se você tiver</li></ul>'+ZAP.replace('class="zap"','class="zap" style="margin-top:44px"'),'Puxador, tampa, presilha','E o que não se acha mais para comprar'))
 post('07-dragao', peca('dragao','Dragão articulado','Mexe do focinho ao rabo'))
