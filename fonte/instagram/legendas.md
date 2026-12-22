@@ -71,7 +71,7 @@ WhatsApp (66) 99209-6109 ou o link da bio.
 
 ## 11. Reel: A mesma peça em outra cor
 
-Arquivo: `pronto/reels/outra-cor.mp4`, capa `pronto/reels/capa-outra-cor.jpg`. Quando: 23/12, 18h, aprovado pelo Paulo. Publicado: não.
+Arquivo: `pronto/reels/outra-cor.mp4`, capa `pronto/reels/capa-outra-cor.jpg`. Quando: sem data. O Paulo aprovou e depois pediu para deixar para outra hora (22/12). Publicado: não.
 
 ```
 A mesma peça, em outra cor. Qual é a sua?
@@ -150,7 +150,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ## 8. Organizador
 
-Arquivos: `pronto/feed/08-organizador/`. Quando: 29/12, 18h. Publicado: não. Depois de publicar, arquivar a antiga (DglqzqMkebQ).
+Arquivos: `pronto/feed/08-organizador/`. Quando: 29/12, 18h. Publicado: não.
 
 ```
 Organizador de 4 divisórias, R$ 30.
@@ -163,7 +163,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio. Entrega em Sinop ou r
 
 ## 9. Porta-cotonete
 
-Arquivos: `pronto/feed/09-porta-cotonete/`. Quando: 30/12, 18h. Publicado: não. Pendência: Se der, mande o preço dele também. Depois de publicar, arquivar a antiga (DglqrJhESQ-).
+Arquivos: `pronto/feed/09-porta-cotonete/`. Quando: 30/12, 18h. Publicado: não. Pendência: Se der, mande o preço dele também.
 
 ```
 Porta-cotonete e algodão, para a bancada do banheiro ficar em ordem.
@@ -176,7 +176,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ## 10. Reel: Cinco peças se imprimindo
 
-Arquivo: `pronto/reels/pecas-com-preco.mp4`, capa `pronto/reels/capa-pecas-com-preco.jpg`. Quando: 2/1, 18h. Publicado: não.
+Arquivo: `pronto/reels/pecas-com-preco.mp4`, capa `pronto/reels/capa-pecas-com-preco.jpg`. Quando: sem data, o Paulo pediu para deixar os reels para outra hora (22/12). Publicado: não.
 
 ```
 Cinco peças e cinco preços, de R$ 25 a R$ 40.
@@ -202,7 +202,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ## 13. Caveira porta-joias
 
-Arquivos: `pronto/feed/11-caveira/`. Quando: 4/1, 18h. Publicado: não. Pendência: ok do Paulo. Depois de publicar, arquivar a antiga (DglrVb5kdNL).
+Arquivos: `pronto/feed/11-caveira/`. Quando: 4/1, 18h. Publicado: não. Pendência: ok do Paulo.
 
 ```
 Caveira porta-joias, para anel, brinco e moeda.
@@ -216,7 +216,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ## 14. Porta-escova de dente
 
-Arquivos: `pronto/feed/12-dentinho/`. Quando: 5/1, 18h. Publicado: não. Pendência: ok do Paulo. Depois de publicar, arquivar a antiga (DglrF8EEXsS).
+Arquivos: `pronto/feed/12-dentinho/`. Quando: 5/1, 18h. Publicado: não. Pendência: ok do Paulo.
 
 ```
 Porta-escova em forma de dente, com sorriso e tudo.
@@ -229,7 +229,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ## 15. Suporte de controle
 
-Arquivos: `pronto/feed/13-suporte-de-controle/`. Quando: 6/1, 18h. Publicado: não. Pendência: ok do Paulo. Depois de publicar, arquivar a antiga (DglqF1xEUPf).
+Arquivos: `pronto/feed/13-suporte-de-controle/`. Quando: 6/1, 18h. Publicado: não. Pendência: ok do Paulo.
 
 ```
 Suporte para controle de videogame, em duas cores na mesma impressão.
@@ -242,7 +242,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ## 16. Organizador de pia
 
-Arquivos: `pronto/feed/14-organizador-de-pia/`. Quando: 7/1, 18h. Publicado: não. Pendência: ok do Paulo. Depois de publicar, arquivar a antiga (Dglp_lkEXLx).
+Arquivos: `pronto/feed/14-organizador-de-pia/`. Quando: 7/1, 18h. Publicado: não. Pendência: ok do Paulo.
 
 ```
 Organizador de pia, para a esponja e o detergente.
