@@ -32,6 +32,7 @@ body{{width:1080px;height:1440px;background:#FBF4EE;color:#4E1A33;font-family:D;
 .zap{{margin-top:auto}}.zap .n{{display:flex;align-items:center;gap:26px;padding:40px 44px;border-radius:30px;background:#4E1A33;color:#fff;font:600 74px/1 F;letter-spacing:-.02em}}.zap .n svg{{flex:none;width:70px;height:70px}}
 .zap p{{margin-top:28px;font:500 42px/1.35 D}}.chip{{display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:#F7F0EB}}.chip svg{{width:96px}}
 .lista{{margin-top:auto;display:grid}}.lista li{{display:flex;align-items:center;gap:30px;padding:36px 0;border-top:3px solid rgba(78,26,51,.2);font:600 48px/1.22 D}}.lista svg{{flex:none;width:66px;height:66px}}
+.lista--vinho li{{border-top-color:rgba(255,255,255,.24)}}.lista--vinho svg{{color:#CDBADD}}.lista--vinho{{margin-bottom:44px}}
 .comp{{position:absolute;inset:0}}.comp img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}}.comp .m{{clip-path:inset(0 50% 0 0)}}.comp i{{position:absolute;top:0;bottom:0;left:50%;width:7px;margin-left:-3.5px;background:#fff}}
 .comp .al{{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:126px;height:126px;margin:-63px 0 0 -63px;border-radius:50%;background:#fff;box-shadow:0 18px 50px rgba(64,18,42,.35)}}.comp .al svg{{width:62px;height:62px}}
 .comp span{{position:absolute;top:44px;padding:14px 30px;border-radius:20px;background:#fff;font:600 42px/1.2 D}}.comp .a{{left:44px}}.comp .b{{right:44px}}

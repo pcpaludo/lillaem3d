@@ -3,6 +3,7 @@
 Aprovado pelo Paulo em 22/12/2026. Marque aqui a data quando publicar.
 
 Sinop aparece no máximo uma vez por post: na linha de entrega ou numa hashtag. Pedido do Paulo.
+Fale direto: fazemos, entregamos, respondemos. Nada de "dá para fazer" nem "a gente vê se". Também é pedido dele.
 
 ## Nome (29 de 30 letras)
 
@@ -17,7 +18,7 @@ Peça no WhatsApp, link abaixo
 
 ## 1. Reel: Do projeto à peça pronta
 
-Arquivo: `pronto/reels/projeto-a-peca.mp4`, capa `pronto/reels/capa-projeto-a-peca.jpg`. Quando: Hoje, e fixar no perfil. Publicado: não.
+Arquivo: `pronto/reels/projeto-a-peca.mp4`, capa `pronto/reels/capa-projeto-a-peca.jpg`. Publicado: 22/12/2026, https://www.instagram.com/lillaem3d/reel/DhRHaAqo5h9/
 
 ```
 Do projeto à peça pronta.
@@ -32,7 +33,7 @@ WhatsApp (66) 99209-6109 ou o link da bio.
 
 ## 2. Cinco peças com preço
 
-Arquivos: `pronto/feed/01-pecas-com-preco/`. Quando: Hoje, assim que você aprovar · fixar no perfil. Publicado: não.
+Arquivos: `pronto/feed/01-pecas-com-preco/`. Publicado: 22/12/2026, https://www.instagram.com/p/DhRHMsAkXtp/
 
 ```
 Presépio, Aparecida, Jesus, cruz e organizador: de R$ 25 a R$ 40.
@@ -52,7 +53,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio. Entrega em Sinop ou r
 
 ## 3. Como pedir
 
-Arquivos: `pronto/feed/03-como-pedir/`. Quando: Hoje, junto · fixar no perfil. Publicado: não.
+Arquivos: `pronto/feed/03-como-pedir/`. Publicado: 22/12/2026, https://www.instagram.com/p/DhRHALDETcK/
 
 ```
 Como pedir a sua peça em impressão 3D, em quatro passos.
@@ -68,9 +69,24 @@ WhatsApp (66) 99209-6109 ou o link da bio.
 #impressao3d #presentepersonalizado #sobencomenda
 ```
 
+## 11. Reel: A mesma peça em outra cor
+
+Arquivo: `pronto/reels/outra-cor.mp4`, capa `pronto/reels/capa-outra-cor.jpg`. Quando: 23/12, 18h. Publicado: não. Pendência: ok do Paulo.
+
+```
+A mesma peça, em outra cor. Qual é a sua?
+
+Escolha no nosso site e veja a peça se imprimir na cor que você quiser. O link está na bio.
+Fazemos com até quatro cores na mesma peça.
+
+Cores simuladas sobre a foto da peça.
+
+#impressao3d #escultura #decoracao #sinopmt
+```
+
 ## 4. A mais curtida, agora com as costas
 
-Arquivos: `pronto/feed/04-escultura/`. Quando: 23/12, 18h. Publicado: não. Pendência: Falta o preço. Com ele, a primeira linha vira "Escultura Mulher com pássaro, R$ __."
+Arquivos: `pronto/feed/04-escultura/`. Quando: assim que o preço chegar, 18h. Publicado: não. Pendência: Falta o preço. Com ele, a primeira linha vira "Escultura Mulher com pássaro, R$ __."
 
 ```
 Escultura Mulher com pássaro, impressa em 3D.
@@ -95,7 +111,7 @@ Chaveiro com a sua logo, a partir de R$ 3,45 cada no lote de 100.
 50 chaveiros: R$ 185 a 225
 100 chaveiros: R$ 345 a 425
 
-É uma estimativa para duas cores, no Pix e já com a argola. Mande a logo e a gente passa o preço fechado com a prévia.
+Em duas cores, no Pix e já com a argola. Mande a logo e receba o preço fechado com a prévia.
 WhatsApp (66) 99209-6109 ou o link da bio.
 
 #impressao3d #brindespersonalizados #chaveiropersonalizado #sinopmt
@@ -106,14 +122,14 @@ WhatsApp (66) 99209-6109 ou o link da bio.
 Arquivos: `pronto/feed/06-peca-de-reposicao/`. Quando: 27/12, 18h. Publicado: não.
 
 ```
-Quebrou o puxador, a tampa ou a presilha? A gente faz outra.
+Quebrou o puxador, a tampa ou a presilha? Fazemos outra.
 
-Mande três coisas no WhatsApp:
+Mande no WhatsApp:
 1. A peça com uma moeda do lado, para mostrar o tamanho.
 2. O lugar onde ela encaixa.
 3. As medidas, se você tiver.
 
-A gente diz se dá para fazer e quanto fica.
+Já passamos o preço.
 WhatsApp (66) 99209-6109 ou o link da bio.
 
 #impressao3d #pecadereposicao #sinopmt
@@ -126,7 +142,7 @@ Arquivos: `pronto/feed/07-dragao/`. Quando: 28/12, 18h. Publicado: não. Pendên
 ```
 Dragão articulado, impresso em 3D. Mexe do focinho à ponta do rabo.
 
-Já sai da impressora montado, com todas as partes soltas entre si. Este é vermelho, mas dá para fazer em outra cor.
+Já sai da impressora montado, com todas as partes soltas entre si. Este é vermelho. Fazemos em qualquer cor.
 Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 #impressao3d #dragaoarticulado #presentecriativo #sinopmt
