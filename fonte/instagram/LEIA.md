@@ -9,6 +9,7 @@ O feed é a estante: cada post é um vão, com a peça, o nome e o preço na eti
 - `feed.py`: a lista de posts. Post novo é uma linha: `post('10-caveira', peca('caveira', 'Caveira porta-joias', 'Para anel, brinco e moeda', 50))`. Depois: `python3 feed.py 10`.
 - `destaques.py`: stories e capas de destaque.
 
-Legendas, datas e o que já foi publicado: página "Instagram da Lilla" e doc `claude/instagram.md` do projeto.
+- `pronto/quadradas/`: todas as peças em 1080x1080, para o catálogo do WhatsApp e o Google.
+- `legendas.md`: legendas, datas, nome, bio e o que já foi publicado.
 
 Regras: legenda começa com peça, preço e cidade. Sem prazo de "mesmo dia", sem personagem nem escudo de time. A tabela de chaveiros vem de `fonte/dados/faixas.json`.
