@@ -1,0 +1,32 @@
+<!--
+titulo: Peças impressas em 3D em Sinop, MT | Lilla em 3D
+descricao: Presépio, Nossa Senhora Aparecida, organizador, dragão, escultura e mais peças impressas em 3D em Sinop, MT. Veja as fotos e os preços e peça pelo WhatsApp.
+caminho: /pecas/
+migalha: Peças
+capa: pecas
+chamada: nao
+-->
+<section class="cabeca-pagina">
+  <div class="container">
+    <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Peças</li></ol></nav>
+    <h1>A estante da Lilla</h1>
+    <p class="cabeca-pagina__intro">Peças que já imprimimos aqui em Sinop. Dá para pedir igual, mudar a cor e o tamanho, ou usar de ponto de partida para a sua.</p>
+    <div class="filtros" role="group" aria-label="Filtrar as peças" data-filtros hidden>
+      <button type="button" class="filtro" data-filtro="" aria-pressed="true">Todas</button>
+      <button type="button" class="filtro" data-filtro="casa" aria-pressed="false">Para a casa</button>
+      <button type="button" class="filtro" data-filtro="presente" aria-pressed="false">Presentes e decoração</button>
+      <button type="button" class="filtro" data-filtro="fe" aria-pressed="false">Religiosos</button>
+      <button type="button" class="filtro" data-filtro="medida" aria-pressed="false">Sob medida e brindes</button>
+    </div>
+  </div>
+</section>
+<section class="secao secao--curta" aria-label="Lista de peças">
+  <div class="container">
+    <p class="sr" data-filtro-aviso aria-live="polite"></p>
+    <ul class="grade-pecas" data-grade>
+      {% pecas todas h2 %}
+    </ul>
+    <p class="nota-fotos">As fotos são das peças que saíram da nossa impressora. Só o fundo foi trocado.</p>
+  </div>
+</section>
+{% parte ideia %}

@@ -1,0 +1,28 @@
+<section class="ideia" id="ideia" aria-labelledby="ideia-titulo">
+  <div class="container ideia__grade">
+    <div class="ideia__texto">
+      <h2 class="titulo-secao" id="ideia-titulo">Este lugar é da sua ideia</h2>
+      <p class="intro">Escreva o que você precisa. No WhatsApp você junta a foto, o desenho ou o link.</p>
+      <form class="ideia__form" data-ideia action="https://wa.me/{{whatsapp}}" method="get" novalidate>
+        <label class="sr" for="ideia-campo">O que você precisa?</label>
+        <input class="ideia__campo" id="ideia-campo" name="text" type="text" autocomplete="off" maxlength="140" placeholder="Ex.: suporte de celular">
+        <button class="botao botao--primario" type="submit">{% icone mensagem %}Mandar no WhatsApp</button>
+      </form>
+      <ul class="ideia__chips" aria-label="Sugestões para preencher">
+        <li><button type="button" data-ideia-chip>Chaveiro com nome</button></li>
+        <li><button type="button" data-ideia-chip>Suporte de celular</button></li>
+        <li><button type="button" data-ideia-chip>Plaquinha de mesa</button></li>
+        <li><button type="button" data-ideia-chip>Display de Pix</button></li>
+        <li><button type="button" data-ideia-chip>Troféu</button></li>
+        <li><button type="button" data-ideia-chip>Luminária</button></li>
+        <li><button type="button" data-ideia-chip>Vaso</button></li>
+        <li><button type="button" data-ideia-chip>Gancho de parede</button></li>
+        <li><button type="button" data-ideia-chip>Peça que quebrou</button></li>
+      </ul>
+    </div>
+    <div class="ideia__vao" aria-hidden="true">
+      <span class="ideia__mesa"><svg viewBox="0 0 120 124" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"><path d="M60 4 114 32v58L60 120 6 90V32z"/><path d="M6 32l54 28 54-28M60 60v60"/></svg></span>
+      <span class="ideia__etiqueta"><span data-ideia-espelho>A sua ideia</span><span class="nicho__preco">R$ ?</span></span>
+    </div>
+  </div>
+</section>

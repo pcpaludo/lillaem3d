@@ -1,0 +1,38 @@
+<div class="container pagina-peca__topo">
+  <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/pecas/">Peças</a></li><li aria-current="page">{{nome_peca}}</li></ol></nav>
+</div>
+<section class="container ficha-peca">
+  <ul class="fotos fotos--{{qtd_fotos}}" tabindex="0" aria-label="Fotos da peça">
+    {{galeria}}
+  </ul>
+  <div class="ficha-peca__lado">
+    <a class="ficha-peca__grupo" href="/pecas/#{{grupo_id}}">{{grupo_nome}}</a>
+    <h1 class="ficha-peca__nome">{{nome_peca}}</h1>
+    <p class="ficha-peca__preco">{{preco_peca}}</p>
+    <p class="ficha-peca__texto">{{texto_peca}} {{detalhe_peca}}</p>
+    <div class="ficha-peca__acoes" id="comprar">
+      <a class="botao botao--primario botao--largo" href="{{wa_padrao}}">{% icone mensagem %}{{botao_peca}}</a>
+      <p class="ficha-peca__nota">{{nota_preco}}</p>
+    </div>
+    <ul class="ficha-peca__fatos">
+      {{fatos_peca}}
+    </ul>
+    {{outra_versao}}
+    <p class="ficha-peca__foto-real">{{nota_foto}}</p>
+  </div>
+</section>
+<section class="secao secao--bruma" aria-labelledby="mais-pecas">
+  <div class="container">
+    <div class="cabeca-secao cabeca-secao--linha">
+      <h2 class="titulo-secao titulo-secao--menor" id="mais-pecas">Mais peças da estante</h2>
+      <a class="link-forte" href="/pecas/">Ver todas</a>
+    </div>
+    <ul class="grade-pecas">
+      {{parecidas}}
+    </ul>
+  </div>
+</section>
+<div class="barra-peca" data-barra-peca aria-hidden="true">
+  <span class="barra-peca__preco">{{barra_texto}}</span>
+  <a class="botao botao--primario botao--pequeno" href="{{wa_padrao}}" tabindex="-1">{% icone mensagem %}{{botao_peca}}</a>
+</div>

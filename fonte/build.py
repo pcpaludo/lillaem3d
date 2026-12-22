@@ -3,8 +3,9 @@
 
 Uso:  python3 fonte/build.py
 Lê tudo de fonte/ e escreve o site pronto em site/ (a pasta que vai para o ar).
-Precisa de Python 3.8+ e Pillow (pip install pillow) para gerar as fotos.
+Precisa de Python 3.9+ e Pillow 11.3+ (pip install pillow) para gerar as fotos.
 """
+import base64
 import datetime
 import hashlib
 import json
@@ -20,15 +21,22 @@ from urllib.parse import quote
 RAIZ = Path(__file__).resolve().parent.parent
 FONTE = RAIZ / "fonte"
 SAIDA = RAIZ / "site"
+CACHE = RAIZ / ".cache" / "img"
 
 SITE = json.loads((FONTE / "site.json").read_text(encoding="utf-8"))
 FAIXAS = json.loads((FONTE / "dados" / "faixas.json").read_text(encoding="utf-8"))
-DUVIDAS = json.loads((FONTE / "dados" / "duvidas.json").read_text(encoding="utf-8"))["itens"]
-PECAS = json.loads((FONTE / "dados" / "pecas.json").read_text(encoding="utf-8"))["itens"]
+CORES = json.loads((FONTE / "dados" / "cores.json").read_text(encoding="utf-8"))
+_nomes = [c["nome"].lower() for c in CORES["pla"]]
+DUVIDAS = json.loads((FONTE / "dados" / "duvidas.json").read_text(encoding="utf-8")
+                     .replace("[total_cores]", str(len(_nomes))).replace("[lista_cores]", ", ".join(_nomes[:-1]) + " e " + _nomes[-1]))["itens"]
+_p = json.loads((FONTE / "dados" / "pecas.json").read_text(encoding="utf-8"))
+PECAS, GRUPOS = _p["itens"], _p["grupos"]
+POR_SLUG = {p["slug"]: p for p in PECAS}
 HOJE = datetime.date.today()
 
-# Larguras geradas para cada foto (4:5). A de 900 também sai em JPG para navegadores antigos.
-LARGURAS = (240, 480, 640, 900)
+# Larguras geradas para cada foto. AVIF para todos, JPG só para navegador antigo.
+LARGURAS = (240, 360, 540, 800, 1080, 1440)
+LARGURAS_JPG = (540, 1080)
 
 
 # ---------------------------------------------------------------- utilidades
@@ -43,7 +51,21 @@ def ler(caminho):
 
 
 def hash_curto(dados):
-    return hashlib.sha256(dados.encode("utf-8")).hexdigest()[:10]
+    if isinstance(dados, str):
+        dados = dados.encode("utf-8")
+    return hashlib.sha256(dados).hexdigest()[:10]
+
+
+def reais(valor):
+    return f"R$ {valor}"
+
+
+def preco_html(p, longo=False):
+    if p.get("exemplo"):
+        return '<span class="preco preco--orcar">Exemplo</span>'
+    if p.get("preco"):
+        return f'<span class="preco">{reais(p["preco"])}</span>'
+    return f'<span class="preco preco--orcar">{"Preço no WhatsApp" if longo else "Pergunte o preço"}</span>'
 
 
 def ler_icones():
@@ -61,28 +83,70 @@ ICONES = ler_icones()
 
 # ---------------------------------------------------------------- fotos
 
-def gerar_fotos():
-    try:
-        from PIL import Image
-    except ImportError:
-        sys.exit("Falta o Pillow para gerar as fotos: pip install pillow")
-    destino = SAIDA / "img"
-    destino.mkdir(parents=True, exist_ok=True)
-    medidas = {}
-    for origem in sorted((FONTE / "img").glob("*.jpg")):
-        nome = origem.stem
-        if nome == "capa":
-            shutil.copy(origem, destino / "capa.jpg")
-            continue
-        foto = Image.open(origem).convert("RGB")
-        for largura in LARGURAS:
-            altura = round(foto.height * largura / foto.width)
-            menor = foto.resize((largura, altura), Image.LANCZOS)
-            menor.save(destino / f"{nome}-{largura}.webp", "WEBP", quality=80, method=6)
-            if largura == LARGURAS[-1]:
-                menor.save(destino / f"{nome}-{largura}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
-                medidas[nome] = (largura, altura)
-    return medidas
+class Fotos:
+    """Gera cada foto em vários tamanhos, com nome versionado, e guarda em .cache para não refazer."""
+
+    def __init__(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            sys.exit("Falta o Pillow para gerar as fotos: pip install pillow")
+        self.Image = Image
+        self.destino = SAIDA / "img"
+        self.destino.mkdir(parents=True, exist_ok=True)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        self.info = {}
+
+    def _gerar(self, origem, chave, largura, formato):
+        nome = f"{origem.stem}-{largura}.{chave}.{formato}"
+        guardado = CACHE / nome
+        if not guardado.exists():
+            foto = self.Image.open(origem).convert("RGB")
+            if foto.width != largura:
+                foto = foto.resize((largura, round(foto.height * largura / foto.width)), self.Image.LANCZOS)
+            if formato == "avif":
+                foto.save(guardado, "AVIF", quality=62 if largura <= 540 else 58, speed=5)
+            else:
+                foto.save(guardado, "JPEG", quality=80, optimize=True, progressive=True)
+        shutil.copy(guardado, self.destino / nome)
+        return f"/img/{nome}"
+
+    def pegar(self, nome):
+        if nome in self.info:
+            return self.info[nome]
+        origem = FONTE / "img" / f"{nome}.jpg"
+        if not origem.exists():
+            sys.exit(f"Foto não encontrada: fonte/img/{nome}.jpg")
+        chave = hash_curto(origem.read_bytes())[:8]
+        with self.Image.open(origem) as im:
+            larg, alt = im.size
+        avif = [(l, self._gerar(origem, chave, l, "avif")) for l in LARGURAS if l <= larg] or [(larg, self._gerar(origem, chave, larg, "avif"))]
+        jpg = [(l, self._gerar(origem, chave, l, "jpg")) for l in LARGURAS_JPG if l <= larg] or [(larg, self._gerar(origem, chave, larg, "jpg"))]
+        self.info[nome] = {"avif": avif, "jpg": jpg, "larg": larg, "alt": alt}
+        return self.info[nome]
+
+    def tag(self, nome, alt="", tam="(min-width: 900px) 33vw, 90vw", classe="", prioridade=False, ate=None):
+        i = self.pegar(nome)
+        avif = [x for x in i["avif"] if ate is None or x[0] <= ate] or i["avif"][:1]
+        srcset = ", ".join(f"{u} {l}w" for l, u in avif)
+        jpgset = ", ".join(f"{u} {l}w" for l, u in i["jpg"])
+        w = i["jpg"][-1][0]
+        h = round(i["alt"] * w / i["larg"])
+        carregar = 'loading="eager" fetchpriority="high"' if prioridade else 'loading="lazy"'
+        cl = f' class="{classe}"' if classe else ""
+        return (f'<picture{cl}><source type="image/avif" srcset="{srcset}" sizes="{tam}">'
+                f'<img src="{i["jpg"][0][1]}" srcset="{jpgset}" sizes="{tam}" width="{w}" height="{h}" '
+                f'alt="{escape(alt)}" {carregar} decoding="async"></picture>')
+
+    def capa(self, nome):
+        """Imagem de compartilhamento (1200x630), em fonte/capas/<nome>.jpg."""
+        origem = FONTE / "capas" / f"{nome}.jpg"
+        if not origem.exists():
+            origem = FONTE / "capas" / "inicio.jpg"
+        chave = hash_curto(origem.read_bytes())[:8]
+        final = f"capa-{origem.stem}.{chave}.jpg"
+        shutil.copy(origem, self.destino / final)
+        return f"/img/{final}"
 
 
 # ---------------------------------------------------------------- simulador
@@ -109,16 +173,16 @@ def dados_simulador():
                 for i in (0, 1):
                     g, h = tam["gramas"][i], tam["horas"][i]
                     trabalho = c["trabalho_pedido_min"]
+                    vc = FAIXAS["varias_cores"][t] if cores > 1 else {"gramas": (0, 0), "horas": (0, 0)}
                     if cores > 1:
-                        vc = FAIXAS["varias_cores"][t]
-                        g += vc["gramas"][i]
-                        h += vc["horas"][i]
                         trabalho += c["trabalho_varias_cores_min"]
-                    h *= mat["fator_tempo"]
                     fixo = trabalho * minuto - extra
                     coef = []
-                    for lote, lucro in ((1.0, c["lucro_pct"]), (c["fator_tempo_lote"], c["lucro_quantidade_pct"])):
-                        por_peca = (g / 1000 * c["kg"][m] + h * lote * maquina_h) * falhas + extra
+                    for lote, parte, lucro in ((1.0, 1.0, c["lucro_pct"]),
+                                               (c["fator_tempo_lote"], c["fator_varias_cores_lote"], c["lucro_quantidade_pct"])):
+                        gramas = g + vc["gramas"][i] * parte
+                        horas = (h + vc["horas"][i] * parte) * mat["fator_tempo"] * lote
+                        por_peca = (gramas / 1000 * c["kg"][m] + horas * maquina_h) * falhas + extra
                         k = 1 + lucro / 100
                         coef += [round(fixo * k, 4), round(por_peca * k, 4)]
                     limites.append(coef)
@@ -134,7 +198,7 @@ def dados_simulador():
 
 
 def preco_simulado(dados, t, m, cores, n):
-    """Mesma conta do simulador.js, para conferir e para a tabela do README."""
+    """Mesma conta do simulador.js, para conferir e para o preço que aparece sem JavaScript."""
     saida = []
     for b1, a1, b2, a2 in dados["c"][f"{t}|{m}|{1 if cores == 1 else 4}"]:
         bruto = b1 + a1 * n if n < dados["qd"] else b2 + a2 * n
@@ -142,55 +206,111 @@ def preco_simulado(dados, t, m, cores, n):
     return tuple(saida)
 
 
+def tabela_chaveiro():
+    """Preço do chaveiro com logo em duas cores, por quantidade, com a conta de lote do simulador."""
+    c, ch = FAIXAS["custos"], FAIXAS["chaveiro"]
+    maquina_h = c["consumo_watts"] / 1000 * c["tarifa_kwh"] + c["impressora_reais"] / c["vida_util_horas"] + c["manutencao_por_hora"]
+    minuto = c["hora_trabalho"] / 60
+    extra = c["trabalho_por_peca_extra_min"] * minuto
+    fixo = (c["trabalho_pedido_min"] + c["trabalho_varias_cores_min"]) * minuto - extra
+    linhas = []
+    for n in ch["quantidades"]:
+        faixa = []
+        for g, h in zip(ch["gramas"], ch["horas"]):
+            por_peca = (g / 1000 * c["kg"]["pla"] + h * c["fator_tempo_lote"] * maquina_h) * (1 + c["falhas_pct"] / 100) + extra
+            bruto = (fixo + por_peca * n) * (1 + c["lucro_quantidade_pct"] / 100)
+            faixa.append(math.ceil(bruto / c["arredondar_para"] - 1e-9) * c["arredondar_para"])
+        linhas.append((n, *faixa))
+    return linhas
+
+
 # ---------------------------------------------------------------- modelos
 
+def msg_peca(p):
+    if p.get("exemplo"):
+        return f"Olá! Vi no site a peça \"{p['nome']}\" e quero algo parecido."
+    if p.get("preco"):
+        return f"Olá! Vi no site e quero {p['artigo']} {p['nome']}, de R$ {p['preco']}."
+    return f"Olá! Vi no site a peça \"{p['nome']}\". Quanto fica?"
+
+
+def msg_outra(p):
+    return f"Olá! Vi no site a peça \"{p['nome']}\" e quero em outra cor ou outro tamanho."
+
+
+def fatos_peca(p):
+    """Linhas da ficha: tamanho, material, prazo, entrega e pagamento."""
+    pronta = bool(p.get("preco"))
+    linhas = [
+        ("regua", f'{p["medida"]}, como na foto.') if p.get("medida") else None,
+        ("cores", f'{p["material"]}. Dá para fazer em outra das <a href="/materiais/#cores">{len(CORES["pla"])} cores</a>.') if pronta
+        else ("cores", f'Dá para mudar a cor e o tamanho, com até 4 das <a href="/materiais/#cores">{len(CORES["pla"])} cores</a> na mesma peça.'),
+        ("calendario", "O prazo a gente passa na conversa, antes de você fechar.") if pronta
+        else ("olho", "Você vê o preço, o prazo e uma prévia antes de a gente imprimir."),
+        ("local", "Entrega em Sinop ou retirada com a gente."),
+        ("moeda", "Pix, cartão ou o que for melhor para você."),
+    ]
+    return "\n".join(f"<li>{ICONES[i]}<span>{t}</span></li>" for i, t in filter(None, linhas))
+
+
 class Montador:
-    def __init__(self, medidas, simulador):
-        self.medidas = medidas
+    def __init__(self, fotos, simulador):
+        self.fotos = fotos
         self.simulador = simulador
 
     def foto(self, args):
-        nome = args[0]
         op = dict(a.split("=", 1) for a in args[1:] if "=" in a)
-        if nome not in self.medidas:
-            sys.exit(f"Foto não encontrada: fonte/img/{nome}.jpg")
-        largura, altura = self.medidas[nome]
-        prioridade = op.get("prioridade") == "1"
-        tam = op.get("tam", "(min-width: 900px) 33vw, 90vw")
-        srcset = ", ".join(f"/img/{nome}-{l}.webp {l}w" for l in LARGURAS)
-        carregar = 'loading="eager" fetchpriority="high"' if prioridade else 'loading="lazy"'
-        classe = f' class="{op["classe"]}"' if op.get("classe") else ""
-        return (f'<picture{classe}><source type="image/webp" srcset="{srcset}" sizes="{tam}">'
-                f'<img src="/img/{nome}-{LARGURAS[-1]}.jpg" width="{largura}" height="{altura}" '
-                f'alt="{escape(op.get("alt", ""))}" {carregar} decoding="async"></picture>')
+        return self.fotos.tag(args[0], op.get("alt", ""), op.get("tam", "(min-width: 900px) 33vw, 90vw"),
+                              op.get("classe", ""), op.get("prioridade") == "1", int(op["ate"]) if op.get("ate") else None)
 
-    def galeria(self):
-        itens = []
-        for p in PECAS:
-            msg = f"Olá! Vi no site da Lilla em 3D a peça \"{p['titulo']}\" e quero uma assim ou parecida."
-            itens.append(
-                '<li class="carrossel__item"><article class="peca">'
-                + self.foto([p["foto"], f"alt={p['alt']}", "tam=(min-width: 900px) 300px, 78vw", "classe=peca__foto"])
-                + f'<div class="peca__corpo"><p class="etiqueta">{p["categoria"]}</p>'
-                f'<h3 class="peca__titulo">{p["titulo"]}</h3><p class="peca__texto">{p["texto"]}</p>'
-                f'<a class="link-forte" href="{wa(msg)}">Quero uma assim</a></div></article></li>')
-        itens.append(
-            '<li class="carrossel__item"><article class="peca peca--ideia">'
-            '<div class="peca__corpo"><p class="etiqueta etiqueta--clara">Sob medida</p>'
-            '<h3 class="peca__titulo">A sua ideia entra aqui.</h3>'
-            '<p class="peca__texto">Ela não precisa estar nesta página. Mande uma foto, um desenho ou só explique o que você precisa.</p>'
-            f'<a class="botao botao--claro" href="{wa("Olá! Vim pelo site da Lilla em 3D. Tenho uma ideia e vou mandar a foto.")}">Mandar minha ideia</a>'
-            '</div></article></li>')
-        return "\n".join(itens)
+    def nicho(self, args):
+        """Um vão da estante da página inicial: fundo vazio + foto que 'imprime' de baixo para cima."""
+        p = POR_SLUG[args[0]]
+        op = dict(a.split("=", 1) for a in args[1:] if "=" in a)
+        f = p["fotos"][0]
+        foto = op.get("foto", f["arquivo"])
+        vazio = self.fotos.pegar(f"{foto}-vazio")["avif"][0][1]
+        largo = op.get("so") == "largo"
+        return (f'<li class="nicho{" nicho--largo" if largo else ""}" style="--i:{op.get("i", "0")}"><a class="nicho__link" href="/pecas/{p["slug"]}/">'
+                f'<span class="nicho__vao"><img class="nicho__fundo" src="{vazio}" alt="" width="240" height="240">'
+                + self.fotos.tag(foto, op.get("alt", f["alt"]), "(min-width: 900px) 200px, 30vw", "nicho__foto", not largo, 540)
+                + f'</span><span class="nicho__etiqueta"><span class="nicho__nome">{p["curto"]}</span>'
+                + (f'<span class="nicho__preco">{reais(p["preco"])}</span>' if p.get("preco") else '<span class="nicho__preco nicho__preco--orcar">Pergunte o preço</span>')
+                + '</span></a></li>')
+
+    def cartao(self, p, tam="(min-width: 1100px) 280px, (min-width: 700px) 30vw, 45vw", titulo="h3"):
+        f = p["fotos"][0]
+        return (f'<li class="peca" data-grupo="{p["grupo"]}"><a class="peca__link" href="/pecas/{p["slug"]}/">'
+                + self.fotos.tag(f["arquivo"], f["alt"], tam, "peca__foto", False, 1080)
+                + f'<div class="peca__etiqueta"><{titulo} class="peca__nome">{p["nome"]}</{titulo}>{preco_html(p)}</div></a></li>')
+
+    def cartoes(self, quais, titulo="h3"):
+        if quais == "todas":
+            itens = PECAS
+        elif quais in GRUPOS:
+            itens = [p for p in PECAS if p["grupo"] == quais]
+        elif quais.startswith("menos:"):
+            fora = quais[6:].split(",")
+            itens = [p for p in PECAS if p["grupo"] not in fora]
+        else:
+            itens = [POR_SLUG[s] for s in quais.split(",")]
+        return "\n".join(self.cartao(p, titulo=titulo) for p in itens)
 
     def duvidas(self, qual):
-        itens = [d for d in DUVIDAS if qual == "todas" or d.get("inicio")]
+        ids = qual.split(",")
+        itens = [d for d in DUVIDAS if qual == "todas" or (qual == "inicio" and d.get("inicio")) or d["id"] in ids]
         return "\n".join(
-            f'<details class="sanfona"><summary class="sanfona__pergunta">{d["pergunta"]}'
+            f'<details class="sanfona" id="duvida-{d["id"]}"><summary class="sanfona__pergunta">{d["pergunta"]}'
             f'<span class="sanfona__icone" aria-hidden="true"></span></summary>'
             f'<div class="sanfona__resposta"><p>{d["resposta"]}</p></div></details>' for d in itens)
 
+    def cores(self, qual):
+        return "\n".join(
+            f'<li class="cor"><span class="cor__amostra" style="background:{c["hex"]}"></span>{c["nome"]}</li>'
+            for c in CORES[qual])
+
     def tag(self, conteudo, ctx):
+        conteudo = re.sub(r"\{\{\s*(\w+)\s*\}\}", lambda m: str(ctx[m.group(1)]), conteudo)
         nome, _, resto = conteudo.strip().partition(" ")
         resto = resto.strip()
         if nome == "parte":
@@ -202,18 +322,36 @@ class Montador:
             return wa(resto or SITE["msg_padrao"])
         if nome == "foto":
             return self.foto(shlex.split(resto))
+        if nome == "nicho":
+            return self.nicho(shlex.split(resto))
+        if nome == "pecas":
+            args = resto.split()
+            return self.cartoes(args[0] if args else "todas", args[1] if len(args) > 1 else "h3")
         if nome == "icone":
             if resto not in ICONES:
                 sys.exit(f"Ícone não encontrado: {resto}")
             return ICONES[resto]
-        if nome == "galeria":
-            return self.galeria()
         if nome == "duvidas":
             return self.duvidas(resto or "inicio")
+        if nome == "cores":
+            return self.cores(resto)
+        if nome == "total_pecas":
+            return str(len(PECAS))
+        if nome == "total_cores":
+            return str(len(CORES["pla"]))
         if nome == "bolinhas":
             n = int(resto)
             bolas = "".join('<i class="cheia"></i>' if i < n else "<i></i>" for i in range(3))
             return f'<span class="bolinhas" role="img" aria-label="{n} de 3">{bolas}</span>'
+        if nome == "faixa":
+            t, m, cores, n = resto.split()
+            a, b = preco_simulado(self.simulador, t, m, int(cores), int(n))
+            return reais(a) if a == b else f"{reais(a)} a {reais(b)}"
+        if nome == "ate_cm":
+            return str(FAIXAS["tamanhos"][resto]["ate_cm"])
+        if nome == "tabela_chaveiro":
+            cada = lambda v: f"{v:.2f}".replace(".", ",")
+            return "\n".join(f'<tr><th scope="row">{n}</th><td>R$ {a} a {z}</td><td>R$ {cada(a / n)} a {cada(z / n)}</td></tr>' for n, a, z in tabela_chaveiro())
         if nome == "dados_simulador":
             js = json.dumps(self.simulador, ensure_ascii=False, separators=(",", ":"))
             return f'<script type="application/json" id="dados-simulador">{js}</script>'
@@ -243,32 +381,52 @@ def ler_pagina(arquivo):
     return meta, texto
 
 
-def json_ld(meta):
-    blocos = []
-    if meta["caminho"] == "/":
-        blocos.append({
-            "@context": "https://schema.org", "@type": "LocalBusiness",
-            "name": SITE["nome"], "url": SITE["url"] + "/", "image": SITE["url"] + "/img/capa.jpg",
-            "description": meta["descricao"], "telephone": "+55 66 99209-6109",
-            "areaServed": {"@type": "City", "name": SITE["cidade"]},
-            "address": {"@type": "PostalAddress", "addressLocality": SITE["cidade"],
-                        "addressRegion": SITE["uf"], "addressCountry": "BR"},
-            "sameAs": [f"https://instagram.com/{SITE['instagram']}"],
-        })
-    if meta.get("faq") == "sim":
-        blocos.append({
-            "@context": "https://schema.org", "@type": "FAQPage",
-            "mainEntity": [{"@type": "Question", "name": d["pergunta"],
-                            "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", d["resposta"])}}
-                           for d in DUVIDAS],
-        })
-    return "\n".join(f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>' for b in blocos)
+# ---------------------------------------------------------------- dados estruturados
+
+def ld(bloco):
+    return '<script type="application/ld+json">' + json.dumps(bloco, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def ld_negocio(capa):
+    return {
+        "@type": "LocalBusiness", "@id": SITE["url"] + "/#negocio",
+        "name": SITE["nome"], "url": SITE["url"] + "/", "image": SITE["url"] + capa,
+        "logo": SITE["url"] + "/icone-512.png",
+        "description": "Impressão 3D sob encomenda em Sinop, MT: presentes, utilidades para a casa, peças de reposição e brindes.",
+        "telephone": "+55 66 99209-6109", "priceRange": "R$",
+        "areaServed": {"@type": "City", "name": "Sinop, MT"},
+        "address": {"@type": "PostalAddress", "addressLocality": SITE["cidade"], "addressRegion": SITE["uf"], "addressCountry": "BR"},
+        "hasMap": SITE["mapa"],
+        "sameAs": [f"https://www.instagram.com/{SITE['instagram']}/", SITE["mapa"]],
+    }
+
+
+def ld_migalhas(itens):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE["url"] + u} for i, (n, u) in enumerate(itens)]}
+
+
+def ld_faq(itens):
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": d["pergunta"],
+         "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", d["resposta"])}} for d in itens]}
+
+
+def ld_produto(p, url, imagens):
+    bloco = {"@type": "Product", "@id": url + "#peca", "name": p["nome"], "description": f'{p["texto"]} {p["detalhe"]}',
+             "image": imagens, "url": url, "brand": {"@type": "Brand", "name": SITE["nome"]}, "category": GRUPOS[p["grupo"]]["titulo"]}
+    if p.get("preco"):
+        bloco["offers"] = {"@type": "Offer", "url": url, "price": f'{p["preco"]}.00', "priceCurrency": "BRL",
+                           "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
+                           "seller": {"@id": SITE["url"] + "/#negocio"}}
+    return bloco
 
 
 def minificar_css(css):
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    linhas = [l.strip() for l in css.splitlines()]
-    return "\n".join(l for l in linhas if l) + "\n"
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    return css.replace(";}", "}").strip() + "\n"
 
 
 # ---------------------------------------------------------------- montagem
@@ -278,13 +436,25 @@ def principal():
         shutil.rmtree(SAIDA)
     SAIDA.mkdir()
 
-    medidas = gerar_fotos()
+    fotos = Fotos()
     simulador = dados_simulador()
 
-    # Fontes, ícone e arquivos com nome versionado (cache longo no navegador).
-    shutil.copytree(FONTE / "fontes", SAIDA / "fonts")
-    shutil.copy(FONTE / "partes" / "favicon.svg", SAIDA / "favicon.svg")
-    css = minificar_css(ler(FONTE / "css" / "lilla.css"))
+    # Fontes, ícones e arquivos com nome versionado (cache longo no navegador).
+    fontes = {}
+    (SAIDA / "fonts").mkdir()
+    for f in sorted((FONTE / "fontes").iterdir()):
+        nome = f"{f.stem}.{hash_curto(f.read_bytes())[:8]}.woff2" if f.suffix == ".woff2" else f.name
+        shutil.copy(f, SAIDA / "fonts" / nome)
+        fontes[f"/fonts/{f.name}"] = f"/fonts/{nome}"
+
+    def com_fontes(texto):
+        for a, b in fontes.items():
+            texto = texto.replace(a, b)
+        return texto
+
+    for arquivo in sorted((FONTE / "icones").glob("*")):
+        shutil.copy(arquivo, SAIDA / arquivo.name)
+    css = minificar_css(com_fontes(ler(FONTE / "css" / "lilla.css")))
     js_site = ler(FONTE / "js" / "site.js")
     js_sim = ler(FONTE / "js" / "simulador.js")
     nomes = {
@@ -297,55 +467,126 @@ def principal():
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(conteudo, encoding="utf-8")
 
-    montador = Montador(medidas, simulador)
-    base = ler(FONTE / "partes" / "base.html")
+    montador = Montador(fotos, simulador)
+    base = com_fontes(ler(FONTE / "partes" / "base.html"))
     paginas = []
-    for arquivo in sorted((FONTE / "paginas").glob("*.html")):
-        meta, corpo = ler_pagina(arquivo)
+    reg_arq = FONTE / "dados" / "lastmod.json"
+    datas = json.loads(reg_arq.read_text(encoding="utf-8")) if reg_arq.exists() else {}
+    scripts_soltos = set()
+
+    def publicar(meta, corpo, id_pagina, blocos):
         caminho = meta["caminho"]
         ctx = {k: v for k, v in SITE.items() if isinstance(v, str)}
         ctx.update(meta)
+        capa = fotos.capa(meta.get("capa", "inicio"))
         ctx.update({
-            "id": arquivo.stem,
+            "id": id_pagina,
             "ano": str(HOJE.year),
             "url_pagina": SITE["url"] + caminho,
-            "wa_padrao": wa(SITE["msg_padrao"]),
+            "capa": capa,
+            "wa_padrao": wa(meta.get("mensagem") or SITE["msg_padrao"]),
             "css": nomes["css"],
             "js_site": nomes["js_site"],
             "js_extra": f'<script src="{nomes["js_sim"]}" defer></script>' if meta.get("simulador") == "sim" else "",
-            "ld_json": json_ld(meta),
             "robos": '<meta name="robots" content="noindex">' if meta.get("indexar") == "nao" else "",
+            "classe_corpo": meta.get("classe", ""),
+            "tipo_og": meta.get("tipo_og", "website"),
+            "preco_og": meta.get("preco_og", ""),
         })
-        for item in ("inicio", "materiais", "reposicao", "brindes", "como-pedir"):
-            ctx["atual_" + item.replace("-", "_")] = ' aria-current="page"' if arquivo.stem == item else ""
-        fotos = [x.strip() for x in meta.get("precarregar_foto", "").split(",") if x.strip()]
-        ctx["precarregar"] = "".join(
-            f'<link rel="preload" as="image" type="image/webp" fetchpriority="high" '
-            f'imagesrcset="{", ".join(f"/img/{foto}-{l}.webp {l}w" for l in LARGURAS)}" '
-            f'imagesizes="{meta.get("precarregar_tam", "90vw")}">' for foto in fotos)
+        for item in ("inicio", "pecas", "religiosos", "presentes", "materiais", "reposicao", "brindes", "como-pedir"):
+            ctx["atual_" + item.replace("-", "_")] = ' aria-current="page"' if id_pagina == item else ""
         ctx["conteudo"] = montador.montar(corpo, ctx)
         ctx["chamada"] = "" if meta.get("chamada") == "nao" else montador.montar(ler(FONTE / "partes" / "chamada.html"), ctx)
+        grafo = [ld_negocio(fotos.capa("inicio"))] + blocos
+        ctx["ld_json"] = "" if meta.get("indexar") == "nao" else ld({"@context": "https://schema.org", "@graph": grafo})
         html = montador.montar(base, ctx)
         html = re.sub(r"\n\s*\n+", "\n", html)
         if "{{" in html or "{%" in html:
-            sys.exit(f"Sobrou marcação sem trocar em {arquivo.name}")
+            sys.exit(f"Sobrou marcação sem trocar em {caminho}")
+        for s in re.findall(r"<script>(.*?)</script>", html, re.S):
+            scripts_soltos.add("'sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() + "'")
         destino = SAIDA / ("404.html" if caminho == "/404.html" else caminho.strip("/") + "/index.html" if caminho != "/" else "index.html")
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(html, encoding="utf-8")
         if meta.get("indexar") != "nao":
             paginas.append(caminho)
+            marca = hash_curto(meta["titulo"] + meta["descricao"] + ctx["conteudo"])
+            if datas.get(caminho, {}).get("marca") != marca:
+                datas[caminho] = {"marca": marca, "data": HOJE.isoformat()}
+
+    # Páginas de fonte/paginas
+    for arquivo in sorted((FONTE / "paginas").glob("*.html")):
+        meta, corpo = ler_pagina(arquivo)
+        blocos = []
+        if meta["caminho"] == "/":
+            blocos.append({"@type": "WebSite", "@id": SITE["url"] + "/#site", "url": SITE["url"] + "/", "name": SITE["nome"], "alternateName": ["lillaem3d", "Lilla em 3D Sinop"], "inLanguage": "pt-BR",
+                           "publisher": {"@id": SITE["url"] + "/#negocio"}})
+        elif meta.get("migalha"):
+            blocos.append(ld_migalhas([("Início", "/"), (meta["migalha"], meta["caminho"])]))
+        if meta.get("faq") == "sim":
+            blocos.append(ld_faq(DUVIDAS))
+        if arquivo.stem == "pecas":
+            blocos.append({"@type": "ItemList", "name": "Peças da Lilla em 3D", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "url": f'{SITE["url"]}/pecas/{p["slug"]}/', "name": p["nome"]} for i, p in enumerate(PECAS)]})
+        publicar(meta, corpo, arquivo.stem, blocos)
+
+    # Uma página por peça
+    modelo = ler(FONTE / "partes" / "peca.html")
+    for n, p in enumerate(PECAS):
+        g = GRUPOS[p["grupo"]]
+        caminho = f'/pecas/{p["slug"]}/'
+        galeria = "\n".join(
+            f'<li class="fotos__item">{fotos.tag(f["arquivo"], f["alt"], "(min-width: 1000px) 560px, 88vw", "", i == 0)}</li>' for i, f in enumerate(p["fotos"]))
+        mesmos = [x for x in PECAS if x["grupo"] == p["grupo"] and x is not p]
+        outros = [x for x in PECAS[:9] if x["grupo"] != p["grupo"]]
+        parecidas = sorted(mesmos + outros, key=lambda x: bool(x.get("exemplo")))[:4]
+        meta = {
+            "titulo": f'{p["nome"]} em impressão 3D | Lilla em 3D, Sinop' if len(p["nome"]) < 24 else f'{p["nome"]} em Sinop | Lilla em 3D',
+            "descricao": p["seo"], "caminho": caminho, "capa": p["slug"], "classe": "pagina-peca", "tipo_og": "product",
+            "preco_og": f'<meta property="product:price:amount" content="{p["preco"]}.00">\n<meta property="product:price:currency" content="BRL">' if p.get("preco") else "",
+            "mensagem": msg_peca(p), "nome_peca": p["nome"], "grupo_nome": g["titulo"], "grupo_id": p["grupo"],
+            "texto_peca": p["texto"], "detalhe_peca": p["detalhe"], "preco_peca": preco_html(p, True),
+            "botao_peca": "Quero algo parecido" if p.get("exemplo") else p["pedir"] if p.get("preco") else "Perguntar o preço",
+            "fatos_peca": fatos_peca(p),
+            "nota_preco": ("Esta está aqui de exemplo. Conte o que você quer que a gente cria uma para você." if p.get("exemplo")
+                           else "Preço da peça como na foto." if p.get("preco")
+                           else "Depende do tamanho, da cor e da quantidade. A resposta costuma vir em até 15 minutos."),
+            "outra_versao": "" if p.get("exemplo") else f'<p class="ficha-peca__outra"><a class="link-forte" href="{wa(msg_outra(p))}">Quero em outra cor ou tamanho</a></p>',
+            "nota_foto": ("Fotos reais da peça, com o fundo trocado. A das quatro juntas é uma montagem, na mesma escala."
+                          if any(f["arquivo"] == "religiosos-grupo" for f in p["fotos"]) else "Foto real da peça. Só o fundo foi trocado."),
+            "barra_texto": preco_html(p) if p.get("preco") else f'<span class="preco--orcar">{p["curto"]}</span>',
+            "galeria": galeria, "qtd_fotos": str(len(p["fotos"])),
+            "parecidas": "\n".join(montador.cartao(x) for x in parecidas),
+            "chamada": "nao",
+        }
+        imagens = [SITE["url"] + fotos.pegar(f["arquivo"])["jpg"][-1][1] for f in p["fotos"]]
+        publicar(meta, modelo, "peca", [ld_migalhas([("Início", "/"), ("Peças", "/pecas/"), (p["nome"], caminho)]), ld_produto(p, SITE["url"] + caminho, imagens)])
 
     # Arquivos de apoio
+    shutil.copy(FONTE / "capas" / "inicio.jpg", SAIDA / "img" / "capa.jpg")  # endereço antigo, ainda guardado em prévias de link
+    reg_arq.write_text(json.dumps({p: datas[p] for p in sorted(paginas)}, ensure_ascii=False, indent=1), encoding="utf-8")
     (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n", encoding="utf-8")
-    urls = "".join(f"<url><loc>{SITE['url']}{p}</loc><lastmod>{HOJE.isoformat()}</lastmod></url>" for p in sorted(paginas, key=lambda p: (p != "/", p)))
+    ordem = lambda p: (p != "/", p.count("/"), p)
+    urls = "".join(f"<url><loc>{SITE['url']}{p}</loc><lastmod>{datas[p]["data"]}</lastmod></url>" for p in sorted(paginas, key=ordem))
     (SAIDA / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
-    # Endereços curtos que levam ao WhatsApp com mensagem pronta (o Cloudflare Pages lê o _redirects)
-    (SAIDA / "_redirects").write_text("".join(f"{a['caminho']} {wa(a['mensagem'])} 302\n" for a in SITE["atalhos"]), encoding="utf-8")
-    shutil.copy(FONTE / "partes" / "_headers", SAIDA / "_headers")
+    # Endereços curtos: WhatsApp com mensagem pronta e avaliação no Google (o Cloudflare Pages lê o _redirects)
+    linhas = []
+    for a in SITE["atalhos"]:
+        alvo = wa(a["mensagem"]) if "mensagem" in a else a["destino"]
+        for c in [a["caminho"]] + a.get("apelidos", []):
+            linhas += [f"{quote(c)} {alvo} 302", f"{quote(c)}/ {alvo} 302"]
+    (SAIDA / "_redirects").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    cab = ler(FONTE / "partes" / "_headers").replace("{{scripts_soltos}}", " ".join(sorted(scripts_soltos)))
+    (SAIDA / "_headers").write_text(cab, encoding="utf-8")
+    (SAIDA / "site.webmanifest").write_text(json.dumps({
+        "name": SITE["nome"], "short_name": SITE["nome"], "lang": "pt-BR", "start_url": "/", "display": "browser",
+        "background_color": "#F7F0EB", "theme_color": "#CDBADD",
+        "icons": [{"src": "/icone-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icone-512.png", "sizes": "512x512", "type": "image/png"}],
+    }, ensure_ascii=False), encoding="utf-8")
 
     # Resumo
-    print("Site montado em site/:", ", ".join(paginas))
+    print(f"Site montado em site/: {len(paginas)} páginas")
     print("Faixas para 1 peça (Pix):")
     for t in FAIXAS["tamanhos"]:
         linha = []

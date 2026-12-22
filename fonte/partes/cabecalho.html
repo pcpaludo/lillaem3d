@@ -1,19 +1,20 @@
 <header class="topo" id="topo-site">
   <div class="container topo__barra">
     <a class="marca" href="/" aria-label="Lilla em 3D, página inicial">
-      <svg class="marca__flor" viewBox="78 78 244 244" aria-hidden="true" focusable="false"><path d="M200 200C174 174 130 98 200 82L200 200ZM200 200C226 174 302 130 318 200L200 200ZM200 200C226 226 270 302 200 318L200 200ZM200 200C174 226 98 270 82 200L200 200Z" fill="#BEABC9"/><path d="M200 200C226 174 270 98 200 82L200 200ZM200 200C226 226 302 270 318 200L200 200ZM200 200C174 226 130 302 200 318L200 200ZM200 200C174 174 98 130 82 200L200 200Z" fill="#9479B0"/><circle cx="200" cy="200" r="13" fill="#4E1A33"/></svg>
+      {% parte marca flor_a=#BEABC9 flor_b=#9479B0 flor_c=#4E1A33 %}
       <span class="marca__nome">Lilla em 3D</span>
     </a>
     <nav class="topo__nav" aria-label="Principal">
       <ul>
-        <li><a href="/#simulador">Simulador</a></li>
-        <li><a href="/materiais/"{{atual_materiais}}>Materiais</a></li>
+        <li><a href="/pecas/"{{atual_pecas}}>Peças</a></li>
+        <li><a href="/religiosos/"{{atual_religiosos}}>Religiosos</a></li>
+        <li><a href="/presentes/"{{atual_presentes}}>Presentes</a></li>
         <li><a href="/reposicao/"{{atual_reposicao}}>Reposição</a></li>
         <li><a href="/brindes/"{{atual_brindes}}>Brindes</a></li>
         <li><a href="/como-pedir/"{{atual_como_pedir}}>Como pedir</a></li>
       </ul>
     </nav>
-    <a class="botao botao--primario botao--pequeno topo__cta" href="{{wa_padrao}}"><span class="so-largo">Pedir orçamento</span><span class="so-estreito">Orçamento</span></a>
+    <a class="botao botao--primario botao--pequeno topo__cta" href="{{wa_padrao}}">{% icone mensagem %}<span>WhatsApp</span></a>
     <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-movel">
       <span class="topo__menu-abrir">{% icone menu %}</span><span class="topo__menu-fechar">{% icone fechar %}</span>
       <span class="sr">Menu</span>
@@ -22,15 +23,15 @@
   <div class="menu-movel" id="menu-movel" hidden>
     <nav class="container" aria-label="Menu">
       <ul>
-        <li><a href="/"{{atual_inicio}}>Início</a></li>
-        <li><a href="/#simulador">Simulador de preço</a></li>
-        <li><a href="/materiais/"{{atual_materiais}}>Materiais</a></li>
+        <li><a href="/pecas/"{{atual_pecas}}>Todas as peças</a></li>
+        <li><a href="/religiosos/"{{atual_religiosos}}>Religiosos</a></li>
+        <li><a href="/presentes/"{{atual_presentes}}>Presentes</a></li>
+        <li><a href="/#simulador">Simular o preço</a></li>
         <li><a href="/reposicao/"{{atual_reposicao}}>Peças de reposição</a></li>
-        <li><a href="/brindes/"{{atual_brindes}}>Brindes</a></li>
-        <li><a href="/como-pedir/"{{atual_como_pedir}}>Como pedir</a></li>
-        <li><a href="/como-pedir/#duvidas">Dúvidas</a></li>
+        <li><a href="/brindes/"{{atual_brindes}}>Brindes para empresa e festa</a></li>
+        <li><a href="/materiais/"{{atual_materiais}}>Materiais e cores</a></li>
+        <li><a href="/como-pedir/"{{atual_como_pedir}}>Como pedir e dúvidas</a></li>
       </ul>
-      <a class="botao botao--primario botao--largo" href="{{wa_padrao}}">{% icone mensagem %}Pedir orçamento no WhatsApp</a>
     </nav>
   </div>
 </header>

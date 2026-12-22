@@ -1,124 +1,359 @@
 {
-  "_leia": "Peças da galeria (fotos reais de peças que a Lilla já imprimiu). A foto fica em fonte/img/<foto>.jpg, na proporção 4:5.",
+  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. grupo: casa, presente, fe ou medida.",
+  "grupos": {
+    "casa": {
+      "nome": "Casa",
+      "titulo": "Para a casa"
+    },
+    "presente": {
+      "nome": "Presentes",
+      "titulo": "Presentes e decoração"
+    },
+    "fe": {
+      "nome": "Religiosos",
+      "titulo": "Religiosos"
+    },
+    "medida": {
+      "nome": "Sob medida",
+      "titulo": "Sob medida e brindes"
+    }
+  },
   "itens": [
     {
-      "foto": "vila",
-      "titulo": "Vila na montanha com trem",
-      "categoria": "Decoração",
-      "texto": "Igreja, castelo, casinhas, pinheiros e um trem sobre o viaduto, tudo numa peça só.",
-      "alt": "Montanha branca impressa em 3D, com igreja, castelo, casinhas, pinheiros e um trem sobre um viaduto"
-    },
-    {
-      "foto": "presepio",
-      "titulo": "Presépio minimalista",
-      "categoria": "Natal",
+      "slug": "presepio-minimalista",
+      "grupo": "fe",
+      "preco": 40,
+      "nome": "Presépio minimalista",
+      "curto": "Presépio",
+      "fotos": [
+        {
+          "arquivo": "presepio",
+          "alt": "Presépio branco impresso em 3D, com Maria, José de cajado e o Menino Jesus no colo"
+        },
+        {
+          "arquivo": "religiosos-grupo",
+          "alt": "Presépio, cruz de mesa, Nossa Senhora Aparecida porta-terço e Jesus sentado na estante, na mesma escala"
+        }
+      ],
       "texto": "Maria, José e o Menino Jesus numa peça só, em linhas simples.",
-      "alt": "Presépio minimalista branco com Maria, José e o Menino Jesus, impresso em 3D"
+      "detalhe": "Fica bem na estante, na mesa da sala ou na entrada de casa, no Natal e no resto do ano.",
+      "seo": "Presépio minimalista branco impresso em 3D em Sinop, MT, por R$ 40. Maria, José e o Menino Jesus numa peça só. Peça pelo WhatsApp, com entrega ou retirada.",
+      "medida": "11 cm de altura",
+      "artigo": "o",
+      "pedir": "Quero este presépio",
+      "material": "PLA branco"
     },
     {
-      "foto": "salsicha",
-      "titulo": "Cachorro salsicha porta-objetos",
-      "categoria": "Casa",
-      "texto": "No lombo cabem chave, relógio e brinco. Fica bem na mesa de cabeceira.",
-      "alt": "Porta-objetos preto em formato de cachorro salsicha, impresso em 3D"
+      "slug": "escultura-mulher-com-passaro",
+      "grupo": "presente",
+      "nome": "Escultura Mulher com pássaro",
+      "curto": "Escultura",
+      "fotos": [
+        {
+          "arquivo": "escultura",
+          "alt": "Escultura preta de mulher sentada com um pássaro pousado no joelho, impressa em 3D"
+        },
+        {
+          "arquivo": "escultura-costas",
+          "alt": "A mesma escultura vista de costas, com o cabelo preso e as dobras do vestido"
+        }
+      ],
+      "texto": "Uma mulher sentada, com um pássaro pousado no joelho.",
+      "detalhe": "As dobras do vestido, o cabelo preso e as penas saem direto da impressora, sem pintura.",
+      "seo": "Escultura de mulher com pássaro impressa em 3D em Sinop, MT. Peça de decoração para estante ou mesa. Orçamento pelo WhatsApp."
     },
     {
-      "foto": "organizador-controles",
-      "titulo": "Organizador de controles de parede",
-      "categoria": "Sob medida",
-      "texto": "Feito para um cliente: cada encaixe tem a medida de um dos controles dele, e a peça vai presa na parede.",
-      "alt": "Organizador de controles preto, de parede, com quatro encaixes de tamanhos diferentes, impresso em 3D"
+      "slug": "organizador-4-divisorias",
+      "grupo": "casa",
+      "preco": 30,
+      "nome": "Organizador de 4 divisórias",
+      "curto": "Organizador",
+      "fotos": [
+        {
+          "arquivo": "organizador-controles-tv",
+          "alt": "Organizador cinza de 4 divisórias com o controle do ar-condicionado, impresso em 3D"
+        },
+        {
+          "arquivo": "porta-controles",
+          "alt": "Organizador cinza de frente, com dois controles remotos"
+        },
+        {
+          "arquivo": "organizador",
+          "alt": "Organizador cinza visto de cima, com alicate, chave e outras ferramentas"
+        }
+      ],
+      "texto": "Para os controles da sala, as ferramentas da bancada ou os lápis da mesa.",
+      "detalhe": "São quatro divisórias em dois níveis, então o que é curto não some atrás do que é comprido.",
+      "seo": "Organizador de 4 divisórias impresso em 3D em Sinop, MT, por R$ 30. Para controle remoto, ferramentas ou material de mesa. Peça pelo WhatsApp.",
+      "artigo": "o",
+      "pedir": "Quero este organizador",
+      "material": "PLA cinza"
     },
     {
-      "foto": "aparecida",
-      "titulo": "Nossa Senhora Aparecida porta-terço",
-      "categoria": "Religioso",
-      "texto": "A imagem vem com uma base na frente para guardar o terço.",
-      "alt": "Imagem branca de Nossa Senhora Aparecida com base porta-terço, impressa em 3D"
+      "slug": "nossa-senhora-aparecida-porta-terco",
+      "grupo": "fe",
+      "preco": 40,
+      "nome": "Nossa Senhora Aparecida porta-terço",
+      "curto": "Aparecida",
+      "fotos": [
+        {
+          "arquivo": "aparecida",
+          "alt": "Imagem branca de Nossa Senhora Aparecida com base porta-terço, impressa em 3D"
+        },
+        {
+          "arquivo": "religiosos-grupo",
+          "alt": "Presépio, cruz de mesa, Nossa Senhora Aparecida porta-terço e Jesus sentado na estante, na mesma escala"
+        }
+      ],
+      "texto": "A imagem de Nossa Senhora com uma base na frente para guardar o terço.",
+      "detalhe": "Fica na cabeceira ou no cantinho de oração, com o terço sempre à mão.",
+      "seo": "Imagem de Nossa Senhora Aparecida porta-terço, branca, impressa em 3D em Sinop, MT, por R$ 40. Peça pelo WhatsApp, com entrega ou retirada.",
+      "medida": "17 cm de altura",
+      "artigo": "a",
+      "pedir": "Quero esta imagem",
+      "material": "PLA branco"
     },
     {
-      "foto": "escultura",
-      "titulo": "Escultura Sussurradora de Pássaros",
-      "categoria": "Decoração",
-      "texto": "Uma mulher sentada, com um pássaro pousado no joelho. As dobras do vestido, o cabelo preso e as penas saem direto da impressora.",
-      "alt": "Escultura de mulher com um pássaro pousado no joelho, impressa em 3D na cor preta"
+      "slug": "jesus-sentado",
+      "grupo": "fe",
+      "preco": 40,
+      "nome": "Jesus sentado",
+      "curto": "Jesus sentado",
+      "fotos": [
+        {
+          "arquivo": "jesus-sentado",
+          "alt": "Imagem branca de Jesus sentado na beira de uma estante, impressa em 3D"
+        },
+        {
+          "arquivo": "religiosos-grupo",
+          "alt": "Presépio, cruz de mesa, Nossa Senhora Aparecida porta-terço e Jesus sentado na estante, na mesma escala"
+        }
+      ],
+      "texto": "Fica sentado na beira da estante, da prateleira ou do monitor.",
+      "detalhe": "O cabelo, a barba, o manto e as sandálias aparecem em detalhe.",
+      "seo": "Imagem de Jesus sentado com 11 cm, branca, para a beira da estante ou do monitor. Impressa em 3D em Sinop, MT, por R$ 40. Peça pelo WhatsApp.",
+      "medida": "11 cm de altura",
+      "artigo": "o",
+      "pedir": "Quero esta imagem",
+      "material": "PLA branco"
     },
     {
-      "foto": "dragao",
-      "titulo": "Dragão articulado",
-      "categoria": "Presente",
-      "texto": "Mexe do focinho à ponta do rabo e já sai da impressora montado.",
-      "alt": "Dragão vermelho articulado, impresso em 3D, deitado em diagonal"
+      "slug": "dragao-articulado",
+      "grupo": "presente",
+      "nome": "Dragão articulado",
+      "curto": "Dragão",
+      "fotos": [
+        {
+          "arquivo": "dragao",
+          "alt": "Dragão vermelho articulado, impresso em 3D"
+        }
+      ],
+      "texto": "Mexe do focinho à ponta do rabo.",
+      "detalhe": "Já sai da impressora montado, com todas as partes soltas entre si.",
+      "seo": "Dragão articulado impresso em 3D em Sinop, MT. Mexe do focinho à ponta do rabo. Orçamento pelo WhatsApp."
     },
     {
-      "foto": "cruz-espinhos",
-      "titulo": "Cruz com coroa de espinhos",
-      "categoria": "Religioso",
+      "slug": "cruz-coroa-de-espinhos",
+      "grupo": "fe",
+      "preco": 25,
+      "nome": "Cruz com coroa de espinhos",
+      "curto": "Cruz de mesa",
+      "fotos": [
+        {
+          "arquivo": "cruz-espinhos",
+          "alt": "Cruz de mesa branca com manto e coroa de espinhos em relevo, impressa em 3D"
+        },
+        {
+          "arquivo": "religiosos-grupo",
+          "alt": "Presépio, cruz de mesa, Nossa Senhora Aparecida porta-terço e Jesus sentado na estante, na mesma escala"
+        }
+      ],
       "texto": "Cruz de mesa com o manto e a coroa de espinhos em relevo.",
-      "alt": "Cruz de mesa branca com manto e coroa de espinhos em relevo, impressa em 3D"
+      "detalhe": "Já vem com a base e fica em pé sozinha.",
+      "seo": "Cruz de mesa com manto e coroa de espinhos em relevo, impressa em 3D em Sinop, MT, por R$ 25. Peça pelo WhatsApp, com entrega ou retirada.",
+      "medida": "18 cm de altura",
+      "artigo": "a",
+      "pedir": "Quero esta cruz",
+      "material": "PLA branco"
     },
     {
-      "foto": "organizador-pia",
-      "titulo": "Organizador de pia",
-      "categoria": "Cozinha",
-      "texto": "Cesto vazado e bandeja para deixar a pia em ordem.",
-      "alt": "Organizador de pia preto com cesto vazado e bandeja, impresso em 3D"
-    },
-    {
-      "foto": "batata",
-      "titulo": "Batata frita articulada",
-      "categoria": "Presente",
-      "texto": "Caixinha com batatas que se mexem. Presente que diverte quem ganha.",
-      "alt": "Caixinha vermelha com batatas fritas amarelas articuladas, impressa em 3D"
-    },
-    {
-      "foto": "jesus-sentado",
-      "titulo": "Jesus sentado",
-      "categoria": "Religioso",
-      "texto": "Imagem de 11 cm com detalhes no rosto, no manto e nas sandálias.",
-      "alt": "Imagem branca de Jesus sentado, com barba, manto e sandálias, impressa em 3D"
-    },
-    {
-      "foto": "porta-cotonete",
-      "titulo": "Porta-cotonete e algodão",
-      "categoria": "Banheiro",
+      "slug": "porta-cotonete-e-algodao",
+      "grupo": "casa",
+      "nome": "Porta-cotonete e algodão",
+      "curto": "Porta-cotonete",
+      "fotos": [
+        {
+          "arquivo": "porta-cotonete",
+          "alt": "Porta-cotonete e algodão branco canelado, com discos de algodão e cotonetes, impresso em 3D"
+        }
+      ],
       "texto": "Dois potes canelados juntos, um para cada coisa.",
-      "alt": "Porta-cotonete e algodão branco canelado, impresso em 3D"
+      "detalhe": "O disco de algodão sai pela abertura da frente e os cotonetes ficam do lado.",
+      "seo": "Porta-cotonete e algodão canelado impresso em 3D em Sinop, MT. Deixa a bancada do banheiro em ordem. Orçamento pelo WhatsApp."
     },
     {
-      "foto": "porta-controles",
-      "titulo": "Porta-controles",
-      "categoria": "Sala",
-      "texto": "Os controles da sala sempre no mesmo lugar.",
-      "alt": "Porta-controles cinza com dois controles remotos, impresso em 3D"
+      "slug": "batata-frita-articulada",
+      "grupo": "presente",
+      "nome": "Batata frita articulada",
+      "curto": "Batata frita",
+      "fotos": [
+        {
+          "arquivo": "batata",
+          "alt": "Caixinha vermelha com batatas fritas amarelas articuladas, impressa em 3D"
+        }
+      ],
+      "texto": "Caixinha com batatas que se mexem.",
+      "detalhe": "Um presente que diverte quem ganha e quem está por perto.",
+      "seo": "Batata frita articulada impressa em 3D em Sinop, MT. Presente divertido, em duas cores. Orçamento pelo WhatsApp."
     },
     {
-      "foto": "organizador",
-      "titulo": "Organizador de ferramentas",
-      "categoria": "Organização",
-      "texto": "Quatro divisórias para alicate, chave e ferramentas pequenas.",
-      "alt": "Organizador cinza com quatro compartimentos e ferramentas pequenas, impresso em 3D"
+      "slug": "organizador-de-pia",
+      "grupo": "casa",
+      "nome": "Organizador de pia",
+      "curto": "Organizador de pia",
+      "fotos": [
+        {
+          "arquivo": "organizador-pia",
+          "alt": "Organizador de pia preto com cesto vazado e bandeja, impresso em 3D"
+        },
+        {
+          "arquivo": "organizador-pia-tras",
+          "alt": "Organizador de pia preto visto por trás"
+        }
+      ],
+      "texto": "Cesto vazado e bandeja, para a esponja e o detergente.",
+      "detalhe": "A água escorre pela bandeja e a bancada fica seca.",
+      "seo": "Organizador de pia com cesto vazado e bandeja, impresso em 3D em Sinop, MT. Orçamento pelo WhatsApp, com entrega ou retirada."
     },
     {
-      "foto": "suporte-controle",
-      "titulo": "Suporte para controle",
-      "categoria": "Games",
-      "texto": "Apoio para o controle do videogame, em duas cores na mesma impressão.",
-      "alt": "Suporte para controle de videogame preto e bege, impresso em 3D"
+      "slug": "caveira-porta-joias",
+      "grupo": "presente",
+      "nome": "Caveira porta-joias",
+      "curto": "Caveira",
+      "fotos": [
+        {
+          "arquivo": "caveira",
+          "alt": "Caveira branca de faces retas, de frente, impressa em 3D"
+        },
+        {
+          "arquivo": "caveira-lado",
+          "alt": "A mesma caveira de lado, com a abertura em cima e o pezinho de apoio"
+        }
+      ],
+      "texto": "Aberta em cima, para guardar anel, brinco ou moeda.",
+      "detalhe": "As faces são retas, como se fosse esculpida em papel dobrado.",
+      "seo": "Caveira porta-joias de faces retas impressa em 3D em Sinop, MT. Guarda anel, brinco ou moeda. Orçamento pelo WhatsApp."
     },
     {
-      "foto": "caveira",
-      "titulo": "Caveira porta-joias",
-      "categoria": "Decoração",
-      "texto": "Faces retas, com espaço para guardar anéis e brincos.",
-      "alt": "Caveira porta-joias branca de faces retas, vista de lado, impressa em 3D"
+      "slug": "porta-escova-de-dente",
+      "grupo": "casa",
+      "nome": "Porta-escova de dente",
+      "curto": "Porta-escova",
+      "fotos": [
+        {
+          "arquivo": "dente",
+          "alt": "Porta-escova branco em formato de dente com rostinho sorridente, impresso em 3D"
+        }
+      ],
+      "texto": "Um dente sorridente que guarda a escova e a pasta.",
+      "detalhe": "Ajuda a criança a lembrar de escovar e alegra a pia de todo mundo.",
+      "seo": "Porta-escova em formato de dente impresso em 3D em Sinop, MT. Guarda escova e pasta. Orçamento pelo WhatsApp."
     },
     {
-      "foto": "dente",
-      "titulo": "Porta-escova de dente",
-      "categoria": "Banheiro",
-      "texto": "Um dente sorridente que segura as escovas.",
-      "alt": "Porta-escova branco em formato de dente com rostinho sorridente, impresso em 3D"
+      "slug": "suporte-para-controle",
+      "grupo": "casa",
+      "nome": "Suporte para controle de videogame",
+      "curto": "Suporte de controle",
+      "fotos": [
+        {
+          "arquivo": "suporte-controle",
+          "alt": "Suporte para controle de videogame preto e bege, impresso em 3D"
+        }
+      ],
+      "texto": "O controle fica apoiado, à mão e fora da mesa.",
+      "detalhe": "Esta saiu em duas cores na mesma impressão. Dá para fazer nas cores do seu quarto.",
+      "seo": "Suporte para controle de videogame impresso em 3D em Sinop, MT, em duas cores. Orçamento pelo WhatsApp."
+    },
+    {
+      "slug": "chaveiro-com-logo",
+      "grupo": "medida",
+      "nome": "Chaveiro com logo",
+      "curto": "Chaveiro com logo",
+      "fotos": [
+        {
+          "arquivo": "chaveiro-logo",
+          "alt": "Chaveiro preto com a flor da Lilla e o nome Lilla em 3D em branco"
+        }
+      ],
+      "texto": "Com a logo da empresa, um nome ou uma data. Este é com a nossa.",
+      "detalhe": "A partir de 10 iguais, o preço de cada um cai.",
+      "seo": "Chaveiro personalizado com logo, nome ou data, em impressão 3D, em Sinop, MT. Desconto a partir de 10 peças iguais. Orçamento pelo WhatsApp."
+    },
+    {
+      "slug": "organizador-de-controles-de-parede",
+      "grupo": "medida",
+      "nome": "Organizador de controles de parede",
+      "curto": "Sob medida",
+      "fotos": [
+        {
+          "arquivo": "organizador-controles",
+          "alt": "Organizador de controles preto, de parede, com quatro encaixes de tamanhos diferentes, impresso em 3D"
+        }
+      ],
+      "texto": "Feito para um cliente: cada encaixe tem a medida de um controle dele.",
+      "detalhe": "Vai preso na parede. Mande a foto e as medidas do que você quer guardar que a gente monta o seu.",
+      "seo": "Organizador de controles de parede feito sob medida em impressão 3D, em Sinop, MT. Cada encaixe na medida do seu controle. Orçamento pelo WhatsApp."
+    },
+    {
+      "slug": "puxador-de-gaveta",
+      "grupo": "medida",
+      "nome": "Puxador de gaveta",
+      "curto": "Puxador",
+      "fotos": [
+        {
+          "arquivo": "puxador",
+          "alt": "Puxador de gaveta preto impresso em 3D"
+        }
+      ],
+      "texto": "Quebrou o original? A gente mede e imprime outro.",
+      "detalhe": "Vale para puxador, tampa, presilha, botão e muita peça de plástico que não se acha mais para comprar.",
+      "seo": "Puxador de gaveta impresso em 3D em Sinop, MT, na medida do original. Mande a foto pelo WhatsApp e peça o orçamento."
+    },
+    {
+      "slug": "vila-na-montanha",
+      "grupo": "presente",
+      "nome": "Vila na montanha com trem",
+      "curto": "Vila na montanha",
+      "fotos": [
+        {
+          "arquivo": "vila",
+          "alt": "Montanha branca impressa em 3D, com igreja, castelo, casinhas, pinheiros e um trem sobre um viaduto"
+        }
+      ],
+      "texto": "Igreja, castelo, casinhas, pinheiros e um trem sobre o viaduto.",
+      "detalhe": "Vai uma luz por dentro, que acende a vila e troca de cor.",
+      "seo": "Vila na montanha com trem impressa em 3D em Sinop, MT, com luz por dentro. Orçamento pelo WhatsApp.",
+      "exemplo": true
+    },
+    {
+      "slug": "cachorro-salsicha-porta-objetos",
+      "grupo": "presente",
+      "nome": "Cachorro salsicha porta-objetos",
+      "curto": "Salsicha",
+      "fotos": [
+        {
+          "arquivo": "salsicha",
+          "alt": "Porta-objetos preto em formato de cachorro salsicha, impresso em 3D"
+        },
+        {
+          "arquivo": "salsicha-perfil",
+          "alt": "O mesmo cachorro salsicha visto de lado"
+        }
+      ],
+      "texto": "No lombo cabem chave, relógio e brinco.",
+      "detalhe": "Fica bem na entrada de casa ou na mesa de cabeceira de quem ama cachorro.",
+      "seo": "Porta-objetos em formato de cachorro salsicha impresso em 3D em Sinop, MT. Presente para quem ama cachorro. Orçamento pelo WhatsApp.",
+      "exemplo": true
     }
   ]
 }

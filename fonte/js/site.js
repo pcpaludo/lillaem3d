@@ -1,7 +1,9 @@
-/* Lilla em 3D: menu, carrossel, botões flutuantes e formulário que abre o WhatsApp. */
+/* Lilla em 3D: menu, filtro da estante, comparador, campo da ideia e pedido que abrem o WhatsApp. */
 (function () {
   'use strict';
   var doc = document;
+  var temObservador = 'IntersectionObserver' in window;
+  var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Topo: linha embaixo quando a página rola */
   var topo = doc.querySelector('.topo');
@@ -13,10 +15,9 @@
   var botaoMenu = doc.querySelector('.topo__menu');
   var menu = doc.getElementById('menu-movel');
   function abrirMenu(abrir) {
-    if (!botaoMenu || !menu) return;
     botaoMenu.setAttribute('aria-expanded', abrir ? 'true' : 'false');
     menu.hidden = !abrir;
-    if (topo) topo.classList.toggle('aberto', abrir);
+    topo.classList.toggle('aberto', abrir);
   }
   if (botaoMenu && menu) {
     botaoMenu.addEventListener('click', function () { abrirMenu(menu.hidden); });
@@ -24,103 +25,148 @@
     doc.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !menu.hidden) { abrirMenu(false); botaoMenu.focus(); }
     });
-    window.addEventListener('resize', function () { if (window.innerWidth >= 1040) abrirMenu(false); });
+    /* Toque fora só fecha o menu: não abre o link ou o botão que estava embaixo */
+    var toqueFora = false;
+    doc.addEventListener('pointerdown', function (e) { toqueFora = !menu.hidden && !topo.contains(e.target); if (toqueFora) abrirMenu(false); }, true);
+    doc.addEventListener('click', function (e) { if (toqueFora) { toqueFora = false; e.preventDefault(); e.stopPropagation(); } }, true);
+    topo.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !topo.contains(e.relatedTarget)) abrirMenu(false); });
   }
 
-  /* Carrossel: setas e fim da lista */
-  doc.querySelectorAll('[data-setas-de]').forEach(function (setas) {
-    var trilho = doc.getElementById(setas.getAttribute('data-setas-de'));
-    if (!trilho) return;
-    var botoes = setas.querySelectorAll('[data-ir]');
-    var itens = trilho.querySelectorAll('.carrossel__item');
-    if (!itens.length) return;
-    var primeiro = itens[0], ultimo = itens[itens.length - 1];
-    botoes[0].disabled = true;
-    if ('IntersectionObserver' in window) {
-      var observador = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (e) {
-          var inteiro = e.intersectionRatio > 0.9;
-          if (e.target === primeiro) botoes[0].disabled = inteiro;
-          if (e.target === ultimo) botoes[1].disabled = inteiro;
-        });
-      }, { root: trilho, threshold: [0, 0.9, 1] });
-      observador.observe(primeiro);
-      observador.observe(ultimo);
-    }
-    botoes.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var item = trilho.querySelector('.carrossel__item');
-        var passo = item ? item.getBoundingClientRect().width + 16 : trilho.clientWidth * 0.8;
-        var quantos = Math.max(1, Math.floor(trilho.clientWidth / passo) - 1);
-        trilho.scrollBy({ left: Number(b.getAttribute('data-ir')) * passo * quantos, behavior: 'smooth' });
+  /* Filtro da estante em /pecas/, com endereço próprio (#casa, #presente, #fe, #medida) */
+  var filtros = doc.querySelector('[data-filtros]');
+  var grade = doc.querySelector('[data-grade]');
+  if (filtros && grade) {
+    var aviso = doc.querySelector('[data-filtro-aviso]');
+    var botoes = Array.prototype.slice.call(filtros.querySelectorAll('[data-filtro]'));
+    var itens = Array.prototype.slice.call(grade.children);
+    var filtrar = function (grupo, gravar) {
+      if (!botoes.some(function (b) { return b.getAttribute('data-filtro') === grupo; })) grupo = '';
+      var total = 0, atual;
+      botoes.forEach(function (b) {
+        var sim = b.getAttribute('data-filtro') === grupo;
+        b.setAttribute('aria-pressed', sim ? 'true' : 'false');
+        if (sim) atual = b;
       });
+      itens.forEach(function (li) {
+        var mostrar = !grupo || li.getAttribute('data-grupo') === grupo;
+        li.hidden = !mostrar;
+        if (mostrar) total++;
+      });
+      if (gravar) {
+        history.replaceState(null, '', grupo ? '#' + grupo : location.pathname);
+        if (aviso) aviso.textContent = total + (total === 1 ? ' peça' : ' peças') + ' em ' + atual.textContent.trim();
+      }
+    };
+    filtros.hidden = false;
+    filtros.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-filtro]');
+      if (b) filtrar(b.getAttribute('data-filtro'), true);
     });
+    window.addEventListener('hashchange', function () { filtrar(location.hash.slice(1), false); });
+    if (location.hash) filtrar(location.hash.slice(1), false);
+  }
+
+  /* O vão vazio: o que a pessoa escreve aparece na etiqueta e vira a mensagem do WhatsApp */
+  doc.querySelectorAll('[data-ideia]').forEach(function (form) {
+    var campo = form.querySelector('input');
+    var secao = form.closest('.ideia');
+    var espelho = secao.querySelector('[data-ideia-espelho]');
+    var chips = Array.prototype.slice.call(secao.querySelectorAll('[data-ideia-chip]'));
+    function atualizar() {
+      var v = campo.value.trim();
+      espelho.textContent = v || 'A sua ideia';
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.textContent.trim() === v ? 'true' : 'false'); });
+    }
+    campo.addEventListener('input', atualizar);
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () { campo.value = c.textContent.trim(); atualizar(); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = campo.value.trim();
+      window.location.href = form.getAttribute('action') + '?text=' + encodeURIComponent('Olá! Vim pelo site da Lilla em 3D e quero' + (v ? ': ' + v : ' um orçamento.'));
+    });
+    atualizar();
   });
 
-  /* Botão flutuante do WhatsApp: some no topo da página e onde já existe um botão grande */
-  var fab = doc.getElementById('fab');
-  var voltar = doc.getElementById('voltar-topo');
-  if (fab && !('IntersectionObserver' in window)) fab.classList.remove('fora');
-  if (fab && 'IntersectionObserver' in window) {
-    var visiveis = new Set();
-    var observador = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); });
-      fab.classList.toggle('fora', visiveis.size > 0);
-    }, { rootMargin: '0px 0px -30% 0px' });
-    doc.querySelectorAll('.hero, .cabeca-pagina, #contato, .chamada, #simulador').forEach(function (el) { observador.observe(el); });
+  /* Página de peça no celular: barra com preço quando o botão principal sai da tela */
+  var barra = doc.querySelector('[data-barra-peca]');
+  var comprar = doc.getElementById('comprar');
+  if (barra && comprar && temObservador) {
+    var noBotao = true, noFim = false;
+    var mostrarBarra = function () {
+      var ativa = !noBotao && !noFim;
+      barra.classList.toggle('ativa', ativa);
+      barra.setAttribute('aria-hidden', ativa ? 'false' : 'true');
+      barra.querySelector('a').tabIndex = ativa ? 0 : -1;
+    };
+    new IntersectionObserver(function (e) { noBotao = e[0].isIntersecting; mostrarBarra(); }, { threshold: 0.2 }).observe(comprar);
+    doc.querySelectorAll('.ideia, .rodape').forEach(function (el) {
+      var dentro = false;
+      new IntersectionObserver(function (e) {
+        dentro = e[0].isIntersecting; el._dentro = dentro;
+        noFim = Array.prototype.some.call(doc.querySelectorAll('.ideia, .rodape'), function (x) { return x._dentro; });
+        mostrarBarra();
+      }, { rootMargin: '0px 0px -30% 0px' }).observe(el);
+    });
   }
-  var rodapeVisivel = false;
-  function mostrarVoltar() { if (voltar) voltar.classList.toggle('fora', rodapeVisivel || window.scrollY < window.innerHeight * 1.5); }
-  var rodape = doc.querySelector('.rodape');
-  if (rodape && voltar && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { rodapeVisivel = e[0].isIntersecting; mostrarVoltar(); }, { rootMargin: '0px 0px -40% 0px' }).observe(rodape);
-  }
-  window.addEventListener('scroll', mostrarVoltar, { passive: true });
-  mostrarVoltar();
 
-  /* Comparador prévia x peça pronta */
+  /* Comparador: o projeto vira a peça pronta uma vez, depois a pessoa arrasta como quiser */
   doc.querySelectorAll('[data-comparar]').forEach(function (caixa) {
     var controle = caixa.querySelector('.comparar__controle');
     var mexeu = false;
     function aplicar(v) { caixa.style.setProperty('--pos', v + '%'); }
-    controle.addEventListener('input', function () { mexeu = true; aplicar(controle.value); });
-    aplicar(controle.value);
-    /* Um empurrãozinho, uma vez, para mostrar que dá para arrastar */
-    var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (calmo || !('IntersectionObserver' in window)) return;
+    function usar(v) {
+      mexeu = true;
+      controle.value = Math.round(v);
+      controle.setAttribute('aria-valuetext', controle.value + '% prévia');
+      aplicar(controle.value);
+    }
+    controle.addEventListener('input', function () { usar(Number(controle.value)); });
+    controle.addEventListener('keydown', function () { mexeu = true; });
+    /* Arrasto direto na foto: o range nativo do iPhone só responde em cima da bolinha */
+    var x0 = null, y0 = 0, arrasta = false;
+    function noDedo(e) { var r = caixa.getBoundingClientRect(); return Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); }
+    caixa.addEventListener('pointerdown', function (e) { if (e.button) return; x0 = e.clientX; y0 = e.clientY; arrasta = false; caixa.setPointerCapture(e.pointerId); });
+    caixa.addEventListener('pointermove', function (e) {
+      if (x0 === null) return;
+      if (!arrasta && Math.abs(e.clientX - x0) > 4) arrasta = true;
+      if (arrasta) usar(noDedo(e));
+    });
+    caixa.addEventListener('pointerup', function (e) { if (x0 !== null && !arrasta && Math.abs(e.clientY - y0) < 8) usar(noDedo(e)); x0 = null; });
+    caixa.addEventListener('pointercancel', function () { x0 = null; });
+    if (calmo || !temObservador || !window.requestAnimationFrame) { aplicar(controle.value); return; }
+    function levar(de, ate, tempo, depois) {
+      var inicio = null;
+      requestAnimationFrame(function quadro(t) {
+        if (mexeu) { aplicar(controle.value); return; }
+        if (inicio === null) inicio = t;
+        var p = Math.min(1, (t - inicio) / tempo);
+        var s = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        aplicar((de + (ate - de) * s).toFixed(2));
+        if (p < 1) requestAnimationFrame(quadro); else if (depois) setTimeout(depois, 700);
+      });
+    }
+    function comecar() { levar(100, 0, 2400, function () { levar(0, 50, 1300); }); }
+    var fotos = Array.prototype.slice.call(caixa.querySelectorAll('img'));
     var obs = new IntersectionObserver(function (entradas) {
       if (!entradas[0].isIntersecting) return;
       obs.disconnect();
-      setTimeout(function () {
-        if (mexeu) return;
-        var inicio = null;
-        function quadro(t) {
-          if (mexeu) return;
-          if (inicio === null) inicio = t;
-          var p = Math.min(1, (t - inicio) / 1400);
-          var v = 50 - 22 * Math.sin(p * Math.PI);
-          aplicar(v.toFixed(1));
-          if (p < 1) requestAnimationFrame(quadro); else aplicar(controle.value);
-        }
-        requestAnimationFrame(quadro);
-      }, 700);
-    }, { threshold: 0.6 });
+      var prontas = Promise.all(fotos.map(function (f) { return f.complete ? 0 : new Promise(function (ok) { f.onload = f.onerror = ok; }); }));
+      Promise.race([prontas, new Promise(function (ok) { setTimeout(ok, 4000); })]).then(function () { setTimeout(comecar, 700); });
+    }, { threshold: 0.4 });
     obs.observe(caixa);
   });
 
   /* Monte seu pedido: a mensagem do WhatsApp vai se montando enquanto a pessoa preenche */
   doc.querySelectorAll('[data-pedido]').forEach(function (form) {
-    var enviar = form.querySelector('[data-pedido-enviar]');
-    if (!enviar) return;
-    var numero = enviar.getAttribute('href').split('?')[0];
     function valor(nome) {
       var campo = form.elements[nome];
-      if (!campo) return '';
-      return String(campo.value || '').trim();
+      return campo ? String(campo.value || '').trim() : '';
     }
     function montar() {
       var linhas = ['Olá! Vim pelo site da Lilla em 3D e quero um orçamento.'];
-      if (valor('ideia')) linhas.push('O que preciso: ' + valor('ideia'));
+      if (valor('text')) linhas.push('O que preciso: ' + valor('text'));
       if (valor('tamanho')) linhas.push('Tamanho: ' + valor('tamanho'));
       if (valor('material')) linhas.push('Material: ' + valor('material'));
       if (valor('cores')) linhas.push('Cores: ' + valor('cores'));
@@ -129,12 +175,8 @@
       if (valor('prazo')) linhas.push('Pra quando: ' + valor('prazo'));
       if (valor('entrega')) linhas.push('Entrega: ' + valor('entrega'));
       if (valor('ref')) linhas.push('Referência: ' + valor('ref'));
-      if (valor('nome')) linhas.push('Meu nome: ' + valor('nome'));
-      enviar.href = numero + '?text=' + encodeURIComponent(linhas.join('\n'));
+      return form.getAttribute('action') + '?text=' + encodeURIComponent(linhas.join('\n'));
     }
-    form.addEventListener('input', montar);
-    form.addEventListener('change', montar);
-    form.addEventListener('submit', function (e) { e.preventDefault(); montar(); window.location.href = enviar.href; });
-    montar();
+    form.addEventListener('submit', function (e) { e.preventDefault(); window.location.href = montar(); });
   });
 })();

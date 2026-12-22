@@ -8,10 +8,15 @@
   "cidade": "Sinop",
   "uf": "MT",
   "estado": "Mato Grosso",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Lilla%20em%203D%20Sinop&query_place_id=ChIJNzOyDcD5lwoRq7lHsF6ZPdI",
+  "avaliar": "https://search.google.com/local/writereview?placeid=ChIJNzOyDcD5lwoRq7lHsF6ZPdI",
   "msg_padrao": "Olá! Vim pelo site da Lilla em 3D e quero um orçamento.",
+  "_atalhos": "Endereços curtos: lillaem3d.com.br/whatsapp, /zap, /cartao (WhatsApp com mensagem pronta), /avaliar (avaliação no Google) e /insta.",
   "atalhos": [
-    {"caminho": "/whatsapp", "mensagem": "Olá! Vim pelo Instagram e quero fazer um orçamento."},
+    {"caminho": "/whatsapp", "apelidos": ["/WhatsApp", "/Whatsapp"], "mensagem": "Olá! Vim pelo Instagram e quero fazer um orçamento."},
     {"caminho": "/zap", "mensagem": "Olá! Vim pelo site da Lilla em 3D e quero fazer um orçamento."},
-    {"caminho": "/cartao", "mensagem": "Olá! Peguei o cartão da Lilla em 3D e quero fazer um orçamento."}
+    {"caminho": "/cartao", "apelidos": ["/cartão", "/Cartao"], "mensagem": "Olá! Peguei o cartão da Lilla em 3D e quero fazer um orçamento."},
+    {"caminho": "/avaliar", "apelidos": ["/Avaliar"], "destino": "https://search.google.com/local/writereview?placeid=ChIJNzOyDcD5lwoRq7lHsF6ZPdI"},
+    {"caminho": "/insta", "destino": "https://www.instagram.com/lillaem3d/"}
   ]
 }

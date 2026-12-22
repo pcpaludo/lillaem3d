@@ -1,81 +1,74 @@
 <!--
-titulo: Peças de reposição em impressão 3D em Sinop | Lilla em 3D
-descricao: Quebrou um puxador, uma tampa ou uma presilha? A Lilla em 3D faz a peça nova em impressão 3D, em Sinop, MT. Veja o que mandar no WhatsApp e como medir.
+titulo: Peça de reposição em impressão 3D em Sinop | Lilla em 3D
+descricao: Quebrou puxador, tampa, presilha ou botão? A Lilla em 3D faz a peça nova em impressão 3D, em Sinop, MT. Veja o que mandar no WhatsApp e como medir.
 caminho: /reposicao/
+migalha: Peças de reposição
+capa: puxador-de-gaveta
+mensagem: Olá! Vim pelo site da Lilla em 3D. Quebrou uma peça e quero fazer outra. Vou mandar a foto.
 -->
 <section class="cabeca-pagina">
   <div class="container cabeca-pagina__grade">
     <div>
       <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Peças de reposição</li></ol></nav>
-      <p class="rotulo">Peças de reposição</p>
       <h1>Quebrou uma peça? A gente faz outra.</h1>
-      <p class="cabeca-pagina__intro">Puxador de gaveta, tampa, presilha, botão, suporte. Se a peça é de plástico e cabe na impressora, na maioria das vezes dá para fazer uma nova, sem precisar trocar o aparelho ou o móvel inteiro.</p>
+      <p class="cabeca-pagina__intro">Se a peça é de plástico e tem até 25 cm, na maioria das vezes dá para imprimir uma nova. Você não troca o móvel nem o aparelho inteiro.</p>
       <div class="cabeca-pagina__acoes">
-        <a class="botao botao--primario" href="{% wa Olá! Vim pelo site da Lilla em 3D. Quebrou uma peça e quero fazer outra. Vou mandar a foto. %}">{% icone camera %}Mandar foto da peça</a>
+        <a class="botao botao--primario" href="{{wa_padrao}}">{% icone camera %}Mandar foto da peça</a>
         <a class="botao botao--contorno" href="#medir">Como medir</a>
       </div>
     </div>
-    <aside class="cabeca-pagina__lado" aria-label="Exemplos">
-      <figure class="cabeca-pagina__foto">
-        {% foto puxador alt="Puxador de gaveta preto impresso em 3D" tam="(min-width: 900px) 360px, 92vw" %}
-        <figcaption>Puxador de gaveta impresso em PLA.</figcaption>
-      </figure>
-      <h2>Dá para fazer, por exemplo</h2>
-      <ul class="tags" style="margin-top:14px">
-        <li>Puxador de gaveta</li>
-        <li>Tampa de pilha</li>
-        <li>Presilha</li>
-        <li>Botão</li>
-        <li>Suporte de prateleira</li>
-        <li>Pé de móvel</li>
-        <li>Calço</li>
-        <li>Engate</li>
-        <li>Peça de brinquedo</li>
-      </ul>
-    </aside>
+    <figure class="cabeca-pagina__foto">
+      {% foto puxador alt="Puxador de gaveta preto impresso em 3D" tam="(min-width: 900px) 420px, 92vw" prioridade=1 %}
+      <figcaption>Puxador de gaveta que imprimimos.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="secao secao--papel" id="o-que-mandar">
+<section class="secao" id="o-que-mandar" aria-labelledby="mandar-titulo">
   <div class="container">
     <div class="cabeca-secao">
-      <h2 class="titulo-secao">O que mandar no WhatsApp</h2>
-      <p class="intro">Com estas três coisas a gente já consegue dizer se dá para fazer e quanto fica.</p>
+      <h2 class="titulo-secao" id="mandar-titulo">O que mandar no WhatsApp</h2>
+      <p class="intro">Com isto a gente já diz se dá para fazer e quanto fica.</p>
     </div>
     <ol class="etapas etapas--3">
-      <li class="etapa"><h3>Uma foto da peça com uma moeda do lado</h3><p>A moeda ajuda a gente a ver o tamanho certo.</p></li>
-      <li class="etapa"><h3>Uma foto de onde ela encaixa</h3><p>Assim a gente vê como ela precisa ficar.</p></li>
+      <li class="etapa"><h3>A peça com uma moeda do lado</h3><p>A moeda mostra o tamanho certo.</p></li>
+      <li class="etapa"><h3>O lugar onde ela encaixa</h3><p>Uma foto de perto, para ver como ela precisa ficar.</p></li>
       <li class="etapa"><h3>Se der, traga a peça</h3><p>Mesmo quebrada, ela ajuda a acertar as medidas.</p></li>
     </ol>
-    <p class="secao__mais"><a class="botao botao--primario" href="{% wa Olá! Vim pelo site da Lilla em 3D. Quebrou uma peça e quero fazer outra. Vou mandar a foto. %}">{% icone camera %}Mandar foto da peça</a></p>
   </div>
 </section>
 
-<section class="secao" id="medir">
+<section class="secao secao--papel" aria-labelledby="exemplos-titulo">
   <div class="container duas-colunas">
     <div>
-      <h2 class="titulo-secao">Se tiver régua ou paquímetro, melhor ainda</h2>
-      <p class="intro">Com as medidas certas, a peça nova sai mais perto da original. Anote em milímetros:</p>
-      <ul class="lista-check" style="margin-top:22px">
+      <h2 class="titulo-secao" id="exemplos-titulo">Dá para fazer, por exemplo</h2>
+      <ul class="tags">
+        <li>Puxador de gaveta</li><li>Tampa de pilha</li><li>Presilha</li><li>Botão</li><li>Suporte de prateleira</li><li>Pé de móvel</li><li>Calço</li><li>Engate</li><li>Peça de brinquedo</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="titulo-secao" id="nao-da">O que não dá</h2>
+      <p class="intro">Peça que aguenta muito peso, que fica perto de motor ou de fogo, ou que precisa ser de borracha ou de metal. Na dúvida, mande a foto que a gente diz.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="medir" aria-labelledby="medir-titulo">
+  <div class="container duas-colunas">
+    <div>
+      <h2 class="titulo-secao" id="medir-titulo">Tem régua ou paquímetro? Melhor ainda.</h2>
+      <p class="intro">Anote em milímetros:</p>
+      <ul class="lista-check">
         <li>{% icone regua %}<span>Comprimento, largura e altura da peça.</span></li>
         <li>{% icone alvo %}<span>O diâmetro dos furos e a distância entre eles.</span></li>
         <li>{% icone camadas %}<span>A espessura das partes que encaixam.</span></li>
-        <li>{% icone camera %}<span>Uma foto com a régua encostada na peça ajuda muito.</span></li>
       </ul>
-      <div class="nota">{% icone check %}<p>A gente testou as folgas de encaixe da nossa impressora. Por isso já sabe quanto espaço deixar para a peça nova encaixar no lugar.</p></div>
+      <p class="nota">{% icone check %}<span>A gente mediu as folgas de encaixe da nossa impressora. Por isso já sabe quanto espaço deixar para a peça entrar no lugar.</span></p>
     </div>
-    <div class="cartoes cartoes--pilha">
-      <div class="cartao">
-        {% icone cubo %}
-        <h3>Qual material usar</h3>
-        <p>Peça que abre e fecha, segura peso ou pega sol costuma durar mais em PETG. Para peça que só fica parada, o PLA resolve.</p>
-        <a class="link-forte" href="/materiais/">Comparar os materiais</a>
-      </div>
-      <div class="cartao">
-        {% icone chave %}
-        <h3>O que não dá para imprimir</h3>
-        <p>Peça que aguenta muito peso, que fica perto de motor ou de fogo, ou que precisa ser de borracha ou de metal. Na dúvida, mande a foto que a gente diz se dá.</p>
-      </div>
+    <div>
+      <h2 class="titulo-secao">Qual material usar</h2>
+      <p class="intro">Peça que abre e fecha, segura peso ou pega sol costuma durar mais em PETG. Para a que só fica parada, o PLA resolve.</p>
+      <p class="secao__mais"><a class="link-forte" href="/materiais/">Comparar os materiais</a></p>
     </div>
   </div>
 </section>

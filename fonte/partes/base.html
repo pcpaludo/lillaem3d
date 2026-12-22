@@ -7,25 +7,31 @@
 <meta name="description" content="{{descricao}}">
 {{robos}}
 <link rel="canonical" href="{{url_pagina}}">
-<meta name="theme-color" content="#F7F0EB">
-<meta property="og:type" content="website">
+<meta name="theme-color" content="#CDBADD">
+<meta property="og:type" content="{{tipo_og}}">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Lilla em 3D">
 <meta property="og:title" content="{{titulo}}">
 <meta property="og:description" content="{{descricao}}">
 <meta property="og:url" content="{{url_pagina}}">
-<meta property="og:image" content="{{url}}/img/capa.jpg">
+<meta property="og:image" content="{{url}}{{capa}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{titulo}}">
+{{preco_og}}
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/fraunces-latin-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dmsans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-{{precarregar}}
 <link rel="stylesheet" href="{{css}}">
 {{ld_json}}
+<noscript><style>.topo__menu{display:none!important}</style></noscript>
 </head>
-<body>
+<body class="{{classe_corpo}}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 {% parte cabecalho %}
 <main id="conteudo" tabindex="-1">
@@ -33,8 +39,6 @@
 </main>
 {{chamada}}
 {% parte rodape %}
-<a class="fab fora" id="fab" href="{{wa_padrao}}">{% icone mensagem %}<span>Orçamento</span></a>
-<a class="voltar-topo fora" id="voltar-topo" href="#topo-site" aria-label="Voltar ao topo">{% icone topo %}</a>
 <script src="{{js_site}}" defer></script>
 {{js_extra}}
 </body>

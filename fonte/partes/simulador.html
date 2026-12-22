@@ -1,50 +1,47 @@
 <div class="simulador" data-simulador data-tamanho="{{sim_tamanho}}" data-material="{{sim_material}}" data-cores="{{sim_cores}}" data-qtd="{{sim_qtd}}">
   <form class="sim__form" action="#" novalidate>
     <fieldset class="sim__grupo">
-      <legend class="sim__legenda">Tamanho da peça</legend>
-      <div class="sim__opcoes sim__opcoes--3 sim__opcoes--tamanho">
-        <label class="opcao"><input type="radio" name="tamanho" value="pequena"><span class="opcao__caixa"><span class="opcao__titulo">Pequena</span><span class="opcao__info">até 5 cm<br>chaveiro, presilha</span></span></label>
-        <label class="opcao"><input type="radio" name="tamanho" value="media" checked><span class="opcao__caixa"><span class="opcao__titulo">Média</span><span class="opcao__info">até 12 cm<br>cabe na mão</span></span></label>
-        <label class="opcao"><input type="radio" name="tamanho" value="grande"><span class="opcao__caixa"><span class="opcao__titulo">Grande</span><span class="opcao__info">até 25 cm<br>um palmo</span></span></label>
+      <legend class="sim__legenda">Tamanho</legend>
+      <div class="sim__opcoes">
+        <label class="opcao"><input type="radio" name="tamanho" value="pequena"><span class="opcao__caixa"><span class="opcao__desenho opcao__desenho--p" aria-hidden="true"></span><span class="opcao__titulo">Pequena</span><span class="opcao__info">até {% ate_cm pequena %} cm</span></span></label>
+        <label class="opcao"><input type="radio" name="tamanho" value="media" checked><span class="opcao__caixa"><span class="opcao__desenho opcao__desenho--m" aria-hidden="true"></span><span class="opcao__titulo">Média</span><span class="opcao__info">até {% ate_cm media %} cm</span></span></label>
+        <label class="opcao"><input type="radio" name="tamanho" value="grande"><span class="opcao__caixa"><span class="opcao__desenho opcao__desenho--g" aria-hidden="true"></span><span class="opcao__titulo">Grande</span><span class="opcao__info">até {% ate_cm grande %} cm</span></span></label>
       </div>
     </fieldset>
     <fieldset class="sim__grupo">
-      <legend class="sim__legenda">Material <a class="sim__ajuda" href="/materiais/">Qual escolher?</a></legend>
-      <div class="sim__opcoes sim__opcoes--3">
+      <legend class="sim__legenda">Material</legend>
+      <div class="sim__opcoes">
         <label class="opcao"><input type="radio" name="material" value="pla" checked><span class="opcao__caixa"><span class="opcao__titulo">PLA</span><span class="opcao__info">o mais usado</span></span></label>
         <label class="opcao"><input type="radio" name="material" value="silk"><span class="opcao__caixa"><span class="opcao__titulo">PLA Silk</span><span class="opcao__info">com brilho</span></span></label>
-        <label class="opcao"><input type="radio" name="material" value="petg"><span class="opcao__caixa"><span class="opcao__titulo">PETG</span><span class="opcao__info">mais resistente</span></span></label>
+        <label class="opcao"><input type="radio" name="material" value="petg"><span class="opcao__caixa"><span class="opcao__titulo">PETG</span><span class="opcao__info">resistente</span></span></label>
       </div>
+      <p class="sim__ajuda"><a href="/materiais/">Qual material escolher?</a></p>
     </fieldset>
-    <fieldset class="sim__grupo">
-      <legend class="sim__legenda">Cores na mesma peça</legend>
-      <div class="sim__opcoes sim__opcoes--2">
-        <label class="opcao"><input type="radio" name="cores" value="1" checked><span class="opcao__caixa"><span class="opcao__titulo">1 cor</span></span></label>
-        <label class="opcao"><input type="radio" name="cores" value="4"><span class="opcao__caixa"><span class="opcao__titulo">2 a 4 cores</span></span></label>
-      </div>
-    </fieldset>
-    <div class="sim__grupo">
-      <label class="sim__legenda" for="sim-qtd">Quantidade de peças iguais</label>
-      <div class="contador">
-        <button class="contador__botao" type="button" data-passo="-1" aria-label="Diminuir a quantidade">{% icone menos %}</button>
-        <input class="contador__numero" id="sim-qtd" name="qtd" type="number" inputmode="numeric" min="1" max="500" step="1" value="1">
-        <button class="contador__botao" type="button" data-passo="1" aria-label="Aumentar a quantidade">{% icone mais %}</button>
+    <div class="sim__dupla">
+      <fieldset class="sim__grupo">
+        <legend class="sim__legenda">Cores</legend>
+        <div class="sim__opcoes sim__opcoes--2">
+          <label class="opcao"><input type="radio" name="cores" value="1" checked><span class="opcao__caixa"><span class="opcao__titulo">1 cor</span></span></label>
+          <label class="opcao"><input type="radio" name="cores" value="4"><span class="opcao__caixa"><span class="opcao__titulo">2 a 4</span></span></label>
+        </div>
+      </fieldset>
+      <div class="sim__grupo">
+        <label class="sim__legenda" for="sim-qtd">Quantas iguais?</label>
+        <div class="contador">
+          <button class="contador__botao" type="button" data-passo="-1" aria-label="Diminuir a quantidade">{% icone menos %}</button>
+          <input class="contador__numero" id="sim-qtd" name="qtd" type="number" inputmode="numeric" min="1" max="500" step="1" value="{{sim_qtd}}">
+          <button class="contador__botao" type="button" data-passo="1" aria-label="Aumentar a quantidade">{% icone mais %}</button>
+        </div>
       </div>
     </div>
   </form>
-  <div class="sim__barra" data-sim-barra aria-hidden="true">
-    <span class="sim__barra-rotulo">Faixa estimada</span>
-    <strong class="sim__barra-valor" data-sim-barra-valor></strong>
-    <button class="sim__barra-ver" type="button" data-sim-ver tabindex="-1">Ver</button>
-  </div>
   <div class="sim__resultado">
-    <p class="sim__rotulo">Faixa estimada</p>
-    <p class="sim__valor" data-sim-valor aria-live="polite">Escolha as opções</p>
+    <p class="sim__rotulo">Fica em torno de</p>
+    <p class="sim__valor" data-sim-valor aria-live="polite">{% faixa {{sim_tamanho}} {{sim_material}} {{sim_cores}} {{sim_qtd}} %}</p>
     <p class="sim__unidade" data-sim-unidade></p>
     <p class="sim__nota" data-sim-nota></p>
-    <a class="botao botao--primario botao--largo" data-sim-wa href="{{wa_padrao}}">{% icone mensagem %}Pedir orçamento com essa simulação</a>
-    <p class="sim__aviso">Valor estimado para pagamento no Pix. O preço fechado vem no WhatsApp, depois de ver a sua ideia.</p>
+    <a class="botao botao--claro botao--largo" data-sim-wa href="{{wa_padrao}}">{% icone mensagem %}Pedir com essa simulação</a>
+    <p class="sim__aviso">Estimativa para pagamento no Pix. O preço fechado vem no WhatsApp, depois de ver a sua ideia.</p>
   </div>
-  <noscript><p class="sim__semjs">Para usar o simulador, ative o JavaScript do navegador, ou chame a gente no WhatsApp.</p></noscript>
   {% dados_simulador %}
 </div>

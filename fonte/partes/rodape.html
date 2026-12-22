@@ -2,34 +2,28 @@
   <div class="container rodape__grade">
     <div class="rodape__marca">
       <a class="marca" href="/" aria-label="Lilla em 3D, página inicial">
-        <svg class="marca__flor" viewBox="78 78 244 244" aria-hidden="true" focusable="false"><path d="M200 200C174 174 130 98 200 82L200 200ZM200 200C226 174 302 130 318 200L200 200ZM200 200C226 226 270 302 200 318L200 200ZM200 200C174 226 98 270 82 200L200 200Z" fill="#BEABC9"/><path d="M200 200C226 174 270 98 200 82L200 200ZM200 200C226 226 302 270 318 200L200 200ZM200 200C174 226 130 302 200 318L200 200ZM200 200C174 174 98 130 82 200L200 200Z" fill="#9479B0"/><circle cx="200" cy="200" r="13" fill="#4E1A33"/></svg>
+        {% parte marca flor_a=#BEABC9 flor_b=#9479B0 flor_c=#4E1A33 %}
         <span class="marca__nome">Lilla em 3D</span>
       </a>
-      <p>Impressão 3D sob medida em Sinop, MT. Se dá para imaginar, a gente imprime.</p>
-      <div class="rodape__contatos">
-        <a class="botao botao--primario botao--pequeno" href="{{wa_padrao}}">{% icone mensagem %}WhatsApp <span class="sem-quebra">{{whatsapp_exibir}}</span></a>
-        <a class="botao botao--contorno botao--pequeno" href="https://instagram.com/{{instagram}}">Instagram @{{instagram}}</a>
-      </div>
+      <p>Impressão 3D em Sinop, MT.<br>Entrega na cidade ou retirada com a gente.</p>
     </div>
-    <nav class="rodape__coluna rodape__paginas" aria-label="Páginas do site">
-      <h2 class="rodape__titulo">No site</h2>
-      <ul>
-        <li><a href="/">Início</a></li>
-        <li><a href="/#simulador">Simulador</a></li>
-        <li><a href="/materiais/">Materiais</a></li>
+    <nav class="rodape__coluna" aria-label="Páginas do site">
+      <ul class="rodape__links">
+        <li><a href="/pecas/">Todas as peças</a></li>
+        <li><a href="/religiosos/">Religiosos</a></li>
+        <li><a href="/presentes/">Presentes</a></li>
         <li><a href="/reposicao/">Reposição</a></li>
         <li><a href="/brindes/">Brindes</a></li>
+        <li><a href="/#simulador">Simular o preço</a></li>
+        <li><a href="/materiais/">Materiais e cores</a></li>
         <li><a href="/como-pedir/">Como pedir</a></li>
-        <li><a href="/como-pedir/#duvidas">Dúvidas</a></li>
       </ul>
     </nav>
-    <div class="rodape__coluna">
-      <h2 class="rodape__titulo">Onde atendemos</h2>
-      <p>{{cidade}}, {{estado}}. Entrega na cidade ou retirada com a gente.</p>
-    </div>
+    <ul class="rodape__links rodape__links--um">
+      <li><a href="{{wa_padrao}}">WhatsApp {{whatsapp_exibir}}</a></li>
+      <li><a href="https://www.instagram.com/{{instagram}}/">Instagram @{{instagram}}</a></li>
+      <li><a href="/avaliar">Já comprou? Avalie no Google</a></li>
+    </ul>
   </div>
-  <div class="container rodape__base">
-    <p>© {{ano}} Lilla em 3D. Feito sob demanda em Sinop.</p>
-    <a href="#topo-site">Voltar ao topo</a>
-  </div>
+  <p class="container rodape__base">© {{ano}} Lilla em 3D, Sinop, Mato Grosso</p>
 </footer>

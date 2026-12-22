@@ -1,0 +1,48 @@
+<!--
+titulo: Imagens religiosas em impressão 3D em Sinop | Lilla em 3D
+descricao: Nossa Senhora Aparecida porta-terço, Jesus sentado e presépio por R$ 40, cruz de mesa por R$ 25. Impressão 3D em Sinop, com entrega ou retirada.
+caminho: /religiosos/
+migalha: Religiosos
+capa: religiosos
+mensagem: Olá! Vim pelo site da Lilla em 3D e quero uma peça religiosa.
+chamada: nao
+-->
+<section class="cabeca-pagina">
+  <div class="container cabeca-pagina__grade cabeca-pagina__grade--foto">
+    <div>
+      <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Religiosos</li></ol></nav>
+      <h1>Imagens religiosas feitas em Sinop</h1>
+      <p class="cabeca-pagina__intro">Para o cantinho de oração, para a cabeceira ou para dar de presente. O preço é o da peça como na foto, e dá para pedir em outra cor ou tamanho.</p>
+      <div class="cabeca-pagina__acoes">
+        <a class="botao botao--primario" href="{{wa_padrao}}">{% icone mensagem %}Pedir pelo WhatsApp</a>
+      </div>
+    </div>
+    <figure class="cabeca-pagina__foto">
+      {% foto religiosos-juntos alt="Presépio, Nossa Senhora Aparecida porta-terço, Jesus sentado e cruz de mesa, brancos, lado a lado na estante" tam="(min-width: 900px) 520px, 92vw" prioridade=1 %}
+      <figcaption>As quatro na mesma escala, de R$ 25 a R$ 40</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="secao" aria-labelledby="lista-titulo">
+  <div class="container">
+    <div class="cabeca-secao"><h2 class="titulo-secao" id="lista-titulo">Peças e preços</h2></div>
+    <ul class="grade-pecas">
+      {% pecas fe %}
+    </ul>
+    <p class="nota-fotos">Fotos reais das peças, com o fundo trocado. A das quatro juntas é uma montagem, na mesma escala.</p>
+  </div>
+</section>
+<section class="secao secao--papel" aria-labelledby="outro-titulo">
+  <div class="container duas-colunas">
+    <div>
+      <h2 class="titulo-secao" id="outro-titulo">Procura outro santo ou outra peça?</h2>
+      <p class="intro">Mande uma foto ou o nome no WhatsApp. A gente vê se dá para fazer, passa o preço e mostra uma prévia antes de imprimir.</p>
+      <p class="secao__mais"><a class="botao botao--primario" href="{% wa Olá! Vim pelo site da Lilla em 3D e procuro uma imagem religiosa. Vou mandar a foto. %}">{% icone camera %}Mandar a foto</a></p>
+    </div>
+    <div>
+      <h2 class="titulo-secao">Lembrancinha de batizado e primeira comunhão</h2>
+      <p class="intro">Para dar aos convidados, com o nome e a data. A partir de 10 iguais, cada uma sai mais barata.</p>
+      <p class="secao__mais"><a class="link-forte" href="/brindes/">Ver lembrancinhas e brindes</a></p>
+    </div>
+  </div>
+</section>

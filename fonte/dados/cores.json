@@ -1,0 +1,20 @@
+{
+  "_leia": "Cores de PLA que a Lilla tem e que saem direto da impressora. Acabou um rolo? Tire a linha e rode python3 fonte/build.py: a cartela e os números do site se ajustam sozinhos.",
+  "pla": [
+    {"nome": "Branco", "hex": "#FBF9F5"},
+    {"nome": "Cinza", "hex": "#8C8E92"},
+    {"nome": "Preto", "hex": "#1F1B1D"},
+    {"nome": "Pele", "hex": "#EBCDB4"},
+    {"nome": "Madeira", "hex": "#B98A5C"},
+    {"nome": "Marrom", "hex": "#6A4632"},
+    {"nome": "Amarelo", "hex": "#F2C21B"},
+    {"nome": "Laranja", "hex": "#EC7A2B"},
+    {"nome": "Vermelho", "hex": "#C62A2F"},
+    {"nome": "Rosa", "hex": "#F0C3CB"},
+    {"nome": "Lilás", "hex": "#B9A2D0"},
+    {"nome": "Roxo", "hex": "#5B3A8C"},
+    {"nome": "Azul", "hex": "#2C5AA0"},
+    {"nome": "Azul-claro", "hex": "#8CC4E8"},
+    {"nome": "Verde", "hex": "#3E7D4C"}
+  ]
+}

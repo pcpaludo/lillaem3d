@@ -1,274 +1,114 @@
 <!--
-titulo: Lilla em 3D | Impressão 3D sob medida em Sinop, MT
-descricao: Impressão 3D sob medida em Sinop, MT: utilidades, peças de reposição, presentes e brindes, com prévia antes de imprimir. Simule o preço e peça o orçamento pelo WhatsApp.
+titulo: Impressão 3D em Sinop, MT | Lilla em 3D
+descricao: Impressão 3D sob encomenda em Sinop, MT: presentes, peças religiosas, organizadores, reposição e brindes. Veja os preços e peça pelo WhatsApp.
 caminho: /
 simulador: sim
-precarregar_foto: salsicha-previa, salsicha-foto
-precarregar_tam: (min-width: 900px) 460px, 340px
+classe: pagina-inicio
+chamada: nao
 -->
 <section class="hero">
   <div class="container hero__grade">
     <div class="hero__texto">
-      <p class="rotulo">Impressão 3D sob medida em Sinop, MT</p>
-      <h1 class="hero__titulo">Se dá para imaginar, <span class="hero__fim">a gente imprime.</span></h1>
-      <p class="hero__intro">Utilidades para a casa, peças de reposição, presentes e brindes. Você manda a ideia, aprova a prévia e a gente imprime.</p>
-      <div class="hero__acoes">
-        <a class="botao botao--primario" href="{{wa_padrao}}">{% icone mensagem %}Pedir orçamento</a>
-        <a class="botao botao--contorno" href="#simulador">Simular o preço</a>
-      </div>
+      <h1 class="hero__titulo"><span class="hero__local">Impressão 3D em Sinop, MT</span> <span class="junto junto--cel">Se dá para imaginar,</span> <span class="junto">a gente imprime.</span></h1>
+      <p class="hero__intro">Escolha uma peça ou mande a sua ideia.<span class="mais-largo"> Você vê o preço e uma prévia antes de a gente imprimir.</span></p>
     </div>
-    <div class="hero__mesa">
-      <div class="comparar" data-comparar>
-        {% foto salsicha-foto alt="Foto do cachorro salsicha porta-objetos já impresso, na cor preta" tam="(min-width: 900px) 460px, 340px" prioridade=1 classe="comparar__imagem" %}
-        {% foto salsicha-previa alt="Prévia em 3D do mesmo cachorro salsicha porta-objetos, como o cliente vê antes de aprovar" tam="(min-width: 900px) 460px, 340px" prioridade=1 classe="comparar__imagem comparar__imagem--previa" %}
-        <span class="comparar__rotulo comparar__rotulo--previa" aria-hidden="true">Prévia</span>
-        <span class="comparar__rotulo comparar__rotulo--pronta" aria-hidden="true">Peça pronta</span>
-        <span class="comparar__linha" aria-hidden="true"><span class="comparar__alca">{% icone setas %}</span></span>
-        <input class="comparar__controle" type="range" min="0" max="100" value="50" step="1" aria-label="Arraste para comparar a prévia com a peça pronta">
-      </div>
-      <p class="hero__comparar-dica">Arraste para comparar a prévia que você aprova com a peça impressa.</p>
+    <ul class="estante" id="estante" aria-label="A prévia, a peça pronta e outras peças que já fizemos">
+      <li class="nicho nicho--grande">
+        <div class="comparar" data-comparar style="--pos:100%">
+          {% foto previa-foto alt="Foto do porta-objetos de cachorro salsicha já impresso, na cor preta" tam="(min-width: 900px) 420px, 88vw" prioridade=1 classe="comparar__imagem" %}
+          {% foto previa-modelo alt="Prévia em 3D da mesma peça, como o cliente vê antes de aprovar" tam="(min-width: 900px) 420px, 88vw" prioridade=1 classe="comparar__imagem comparar__imagem--previa" %}
+          <span class="comparar__rotulo comparar__rotulo--previa" aria-hidden="true">A prévia</span>
+          <span class="comparar__rotulo comparar__rotulo--pronta" aria-hidden="true">A peça</span>
+          <span class="comparar__linha" aria-hidden="true"><span class="comparar__alca">{% icone setas %}</span></span>
+          <input class="comparar__controle" type="range" min="0" max="100" value="50" step="1" aria-label="Comparar a prévia com a peça pronta">
+        </div>
+        <p class="nicho__etiqueta nicho__etiqueta--linha"><span class="nicho__nome">Do projeto à peça pronta</span><span class="nicho__dica">Arraste e compare</span></p>
+      </li>
+      {% nicho presepio-minimalista foto=nicho-presepio i=0 %}
+      {% nicho organizador-4-divisorias foto=nicho-organizador i=1 %}
+      {% nicho nossa-senhora-aparecida-porta-terco foto=nicho-aparecida i=2 so=largo %}
+      {% nicho dragao-articulado foto=nicho-dragao i=3 so=largo %}
+      <li class="nicho nicho--vazio"><a class="nicho__link" href="#ideia"><span class="nicho__vao"><span class="nicho__mais">{% icone mais %}</span></span><span class="nicho__etiqueta"><span class="nicho__nome">A sua ideia</span><span class="nicho__preco">R$ ?</span></span></a></li>
+    </ul>
+    <div class="hero__acoes">
+      <a class="botao botao--primario" href="{% wa Olá! Vim pelo site da Lilla em 3D e quero mandar uma ideia. %}">{% icone mensagem %}Mandar minha ideia</a>
+      <a class="botao botao--contorno" href="/pecas/">Ver as peças</a>
     </div>
+    <script>(function(){var n=document.querySelectorAll('#estante .nicho');if(!('animate' in Element.prototype)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;n.forEach(function(v){var i=v.querySelector('.nicho__foto img');if(!i)return;v.classList.add('espera');var f=function(){v.classList.add('imprime')};if(i.complete)f();else{i.addEventListener('load',f);i.addEventListener('error',f);setTimeout(f,3000)}})})()</script>
   </div>
 </section>
 
-<section class="faixa-diferenciais" aria-label="Por que pedir com a gente">
-  <ul class="container diferenciais">
-    <li class="diferencial">{% icone relogio %}<p><strong>Resposta rápida</strong>Em geral, em até 15 minutos no WhatsApp.</p></li>
-    <li class="diferencial">{% icone olho %}<p><strong>Prévia antes de imprimir</strong>Você vê como vai ficar e só imprimimos com o seu ok.</p></li>
-    <li class="diferencial">{% icone cores %}<p><strong>Até 4 cores na mesma peça</strong>A peça sai colorida direto da impressora.</p></li>
-    <li class="diferencial">{% icone local %}<p><strong>Entrega ou retirada em Sinop</strong>Você escolhe como prefere receber.</p></li>
-  </ul>
+<section class="secao" id="pecas" aria-labelledby="pecas-titulo">
+  <div class="container">
+    <div class="cabeca-secao cabeca-secao--linha">
+      <div>
+        <h2 class="titulo-secao" id="pecas-titulo">Já saíram da nossa impressora</h2>
+        <p class="intro">Quer igual, em outra cor ou em outro tamanho? É só falar.</p>
+      </div>
+      <a class="botao botao--contorno botao--pequeno so-largo" href="/pecas/">Ver as {% total_pecas %} peças</a>
+    </div>
+    <ul class="grade-pecas">
+      {% pecas escultura-mulher-com-passaro,nossa-senhora-aparecida-porta-terco,jesus-sentado,dragao-articulado,porta-cotonete-e-algodao,cruz-coroa-de-espinhos,batata-frita-articulada,caveira-porta-joias %}
+    </ul>
+    <p class="secao__mais so-estreito"><a class="botao botao--contorno botao--largo" href="/pecas/">Ver as {% total_pecas %} peças</a></p>
+  </div>
 </section>
 
-<section class="secao" id="como-funciona">
+<section class="secao secao--junta" id="na-medida" aria-labelledby="portas-titulo">
   <div class="container">
     <div class="cabeca-secao">
-      <h2 class="titulo-secao">Da sua ideia à peça na sua mão</h2>
-      <p class="intro">Tudo combinado pelo WhatsApp, do primeiro contato até a entrega.</p>
+      <h2 class="titulo-secao" id="portas-titulo">Feito na sua medida</h2>
     </div>
-    <ol class="passos">
-      <li class="passo">
-        <span class="passo__icone">{% icone mensagem %}</span>
-        <h3 class="passo__titulo">Mande sua ideia</h3>
-        <p>Chame no WhatsApp com uma foto, um desenho ou um link de referência. Em geral, a gente responde em até 15 minutos.</p>
-      </li>
-      <li class="passo">
-        <span class="passo__icone">{% icone imagem %}</span>
-        <h3 class="passo__titulo">Orçamento e prévia</h3>
-        <p>A gente manda o preço, o prazo e uma imagem de como a peça vai ficar. Só imprime depois do seu ok.</p>
-      </li>
-      <li class="passo">
-        <span class="passo__icone">{% icone camadas %}</span>
-        <h3 class="passo__titulo">A gente imprime</h3>
-        <p>Sua peça sai da impressora já colorida, com até quatro cores, do jeito que você aprovou na prévia.</p>
-      </li>
-      <li class="passo">
-        <span class="passo__icone">{% icone caixa %}</span>
-        <h3 class="passo__titulo">Conferência e entrega</h3>
-        <p>A gente confere o acabamento e entrega em Sinop, ou você retira com a gente.</p>
-      </li>
+    <ul class="portas">
+      <li><a class="porta" href="/reposicao/">{% foto puxador alt="" classe="porta__foto" tam="(min-width: 800px) 250px, 34vw" ate=800 %}<span class="porta__corpo"><span class="porta__titulo">Quebrou uma peça?</span><span class="porta__texto">Mande a foto com uma moeda do lado. A gente diz se dá para fazer outra.</span><span class="porta__ir">Ver o que mandar</span></span></a></li>
+      <li><a class="porta" href="/brindes/">{% foto chaveiro-logo alt="" classe="porta__foto" tam="(min-width: 800px) 250px, 34vw" ate=800 %}<span class="porta__corpo"><span class="porta__titulo">Brinde com a sua logo</span><span class="porta__texto">Chaveiro, display de Pix, plaquinha. A partir de 10 iguais, cada um sai mais barato.</span><span class="porta__ir">Ver brindes e preços</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+{% parte ideia %}
+
+<section class="secao secao--papel" id="como-funciona" aria-labelledby="como-titulo">
+  <div class="container">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao" id="como-titulo">Você vê antes de a gente imprimir</h2>
+    </div>
+    <ol class="etapas etapas--4">
+      <li class="etapa"><h3>Mande a ideia</h3><p>Foto, desenho, link ou só a explicação, pelo WhatsApp.</p></li>
+      <li class="etapa"><h3>Receba o preço e a prévia</h3><p>A Lídice responde, em geral em até 15 minutos.</p></li>
+      <li class="etapa"><h3>Dê o seu ok</h3><p>Sem ele, a impressão não começa.</p></li>
+      <li class="etapa"><h3>Receba em Sinop ou retire</h3><p>Pix, cartão ou o que for melhor para você.</p></li>
     </ol>
-    <p class="secao__mais"><a class="link-forte" href="/como-pedir/">Ver o passo a passo completo</a></p>
   </div>
 </section>
 
-<section class="secao secao--lilas" id="simulador">
+<section class="secao secao--bruma" id="simulador" aria-labelledby="sim-titulo">
   <div class="container">
     <div class="cabeca-secao">
-      <p class="rotulo">Simulador de preço</p>
-      <h2 class="titulo-secao">Quanto fica a sua peça?</h2>
-      <p class="intro">Escolha o tamanho, o material, as cores e a quantidade para ver uma faixa de preço na hora.</p>
+      <h2 class="titulo-secao" id="sim-titulo">Quanto fica a sua peça?</h2>
+      <p class="intro">Escolha e veja uma faixa de preço na hora.</p>
     </div>
     {% parte simulador sim_tamanho=media sim_material=pla sim_cores=1 sim_qtd=1 %}
   </div>
 </section>
 
-<section class="secao" id="para-que-serve">
-  <div class="container">
-    <div class="cabeca-secao">
-      <h2 class="titulo-secao">Para que serve? Para quase tudo.</h2>
-      <p class="intro">Se dá para fazer em plástico e cabe na impressora, a gente provavelmente faz. Escolha um caminho para começar.</p>
-    </div>
-    <ul class="usos">
-      <li class="uso">
-        <a class="uso__link" href="{% wa Olá! Vim pelo site da Lilla em 3D e quero uma peça útil para a casa. %}">
-          {% foto organizador-pia alt="" classe=uso__foto tam="(min-width: 1000px) 380px, (min-width: 700px) 45vw, 104px" %}
-          <span class="uso__corpo"><span class="etiqueta">Casa e dia a dia</span><span class="uso__titulo">Organizadores, suportes e ganchos</span><span class="uso__texto">Aquilo que falta no seu cantinho, do tamanho certo.</span></span>
-        </a>
-      </li>
-      <li class="uso">
-        <a class="uso__link" href="{% wa Olá! Vim pelo site da Lilla em 3D e quero um presente. %}">
-          {% foto escultura alt="" classe="uso__foto uso__foto--topo" tam="(min-width: 1000px) 380px, (min-width: 700px) 45vw, 104px" %}
-          <span class="uso__corpo"><span class="etiqueta">Presentes e decoração</span><span class="uso__titulo">Lembranças que ninguém mais tem</span><span class="uso__texto">Chaveiro com nome, miniatura, escultura, luminária.</span></span>
-        </a>
-      </li>
-      <li class="uso">
-        <a class="uso__link" href="/reposicao/">
-          {% foto puxador alt="" classe=uso__foto tam="(min-width: 1000px) 380px, (min-width: 700px) 45vw, 104px" %}
-          <span class="uso__corpo"><span class="etiqueta">Peças de reposição</span><span class="uso__titulo">Quebrou? A gente faz outra</span><span class="uso__texto">Puxador, tampa, presilha, botão. Veja o que mandar.</span></span>
-        </a>
-      </li>
-      <li class="uso">
-        <a class="uso__link" href="/brindes/">
-          {% foto chaveiro-logo alt="" classe=uso__foto tam="(min-width: 1000px) 380px, (min-width: 700px) 45vw, 104px" %}
-          <span class="uso__corpo"><span class="etiqueta">Empresas e eventos</span><span class="uso__titulo">Brindes com a sua marca</span><span class="uso__texto">Com desconto a partir de 10 peças iguais.</span></span>
-        </a>
-      </li>
-      <li class="uso">
-        <a class="uso__link" href="/como-pedir/#entrega">
-          {% foto pino-sinop alt="" classe=uso__foto tam="(min-width: 1000px) 380px, (min-width: 700px) 45vw, 104px" %}
-          <span class="uso__corpo"><span class="etiqueta">Está em Sinop?</span><span class="uso__titulo">Entrega ou retirada</span><span class="uso__texto">A gente entrega na cidade ou você retira com a gente.</span></span>
-        </a>
-      </li>
-      <li class="uso uso--icone uso--destaque">
-        <a class="uso__link" href="{% wa Olá! Vim pelo site da Lilla em 3D. Tenho uma ideia e vou mandar a foto. %}">
-          <span class="uso__arte">{% icone mais %}</span>
-          <span class="uso__corpo"><span class="etiqueta">Outra ideia?</span><span class="uso__titulo">Conte o que você imaginou</span><span class="uso__texto">Mande uma foto, um desenho ou só explique.</span></span>
-        </a>
-      </li>
-    </ul>
-    <div class="ideias">
-      <h3 class="ideias__titulo">Pedidos que dá para fazer, para dar uma ideia</h3>
-      <div class="ideias__grupos">
-        <div class="ideias__grupo">
-          <h4 class="ideias__nome">{% icone casa %}Para usar todo dia</h4>
-          <ul class="ideias__lista">
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Suporte de celular. %}">Suporte de celular</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Organizador de gaveta. %}">Organizador de gaveta</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Porta-chaves. %}">Porta-chaves</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Gancho de parede. %}">Gancho de parede</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Organizador de cabos. %}">Organizador de cabos</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Saboneteira. %}">Saboneteira</a></li>
-          </ul>
-        </div>
-        <div class="ideias__grupo">
-          <h4 class="ideias__nome">{% icone chave %}Para repor e adaptar</h4>
-          <ul class="ideias__lista">
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Puxador. %}">Puxador</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Tampa que quebrou. %}">Tampa que quebrou</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Calço. %}">Calço</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Adaptador. %}">Adaptador</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Suporte de ferramenta. %}">Suporte de ferramenta</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Encaixe sob medida. %}">Encaixe sob medida</a></li>
-          </ul>
-        </div>
-        <div class="ideias__grupo">
-          <h4 class="ideias__nome">{% icone presente %}Para decorar e presentear</h4>
-          <ul class="ideias__lista">
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Vaso. %}">Vaso</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Luminária. %}">Luminária</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Enfeite de Natal. %}">Enfeite de Natal</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Chaveiro com nome. %}">Chaveiro com nome</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Miniatura. %}">Miniatura</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Porta-retrato. %}">Porta-retrato</a></li>
-          </ul>
-        </div>
-        <div class="ideias__grupo">
-          <h4 class="ideias__nome">{% icone maleta %}Para empresa e evento</h4>
-          <ul class="ideias__lista">
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Plaquinha de mesa. %}">Plaquinha de mesa</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Display de Pix. %}">Display de Pix</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Troféu. %}">Troféu</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Brinde com logo. %}">Brinde com logo</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Letreiro. %}">Letreiro</a></li>
-            <li><a href="{% wa Olá! Vim pelo site da Lilla em 3D e quero: Protótipo. %}">Protótipo</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="ideias__fim">E o que mais você inventar.</p>
-    </div>
-  </div>
-</section>
-
-<section class="secao secao--papel" id="exemplos">
-  <div class="container cabeca-secao cabeca-secao--setas">
-    <div>
-      <h2 class="titulo-secao">Algumas peças que já saíram da nossa impressora</h2>
-      <p class="intro">Não é um catálogo fechado. A sua pode ser igual, parecida ou totalmente diferente.</p>
-    </div>
-    <div class="setas" data-setas-de="galeria">
-      <button class="seta" type="button" data-ir="-1" aria-label="Ver peças anteriores">{% icone seta-esq %}</button>
-      <button class="seta" type="button" data-ir="1" aria-label="Ver próximas peças">{% icone seta-dir %}</button>
-    </div>
-  </div>
-  <div class="carrossel">
-    <ul class="carrossel__trilho" id="galeria" tabindex="0" aria-label="Galeria de peças. Arraste para o lado para ver mais.">
-      {% galeria %}
-    </ul>
-  </div>
-</section>
-
-<section class="secao" id="criar">
-  <div class="container criar">
-    <div class="criar__cabeca">
-      <h2 class="titulo-secao">Não tem o modelo? A gente cria.</h2>
-      <p class="intro">Você não precisa ter arquivo 3D. Com qualquer uma destas coisas a gente já começa. Quando é preciso modelar do zero, esse trabalho já vem no orçamento.</p>
-    </div>
-    <ul class="criar__lista">
-      <li class="criar__item">{% icone camera %}<h3>Uma foto ou um desenho</h3><p>Até um rabisco no papel serve, com as medidas que você souber.</p></li>
-      <li class="criar__item">{% icone link %}<h3>Um link da internet</h3><p>Viu algo num site ou no Instagram? Mande o link que a gente vê.</p></li>
-      <li class="criar__item">{% icone chave %}<h3>A peça quebrada</h3><p>A gente mede e faz outra. <a href="/reposicao/">Veja como mandar</a>.</p></li>
-      <li class="criar__item">{% icone etiqueta %}<h3>Um nome ou uma logo</h3><p>Personalizamos com nome, frase, data ou a marca da sua empresa.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="secao secao--papel" id="materiais">
-  <div class="container">
-    <div class="cabeca-secao">
-      <h2 class="titulo-secao">Três materiais, cada um para um uso</h2>
-      <p class="intro">Se ficar em dúvida, conte para que vai servir a peça que a gente indica.</p>
-    </div>
-    <ul class="materiais">
-      <li class="material material--pla">
-        <span class="material__amostra" aria-hidden="true"></span>
-        <h3 class="material__nome">PLA</h3>
-        <p class="material__uso">Para o dia a dia</p>
-        <p>O mais usado. Firme, com ótimo acabamento e nas seis cores da casa. Bom para decoração, organizadores e presentes.</p>
-      </li>
-      <li class="material material--silk">
-        <span class="material__amostra" aria-hidden="true"></span>
-        <h3 class="material__nome">PLA Silk</h3>
-        <p class="material__uso">Para brilhar</p>
-        <p>Tem brilho acetinado, com cara de metal ou de cetim. Bom para presentes, troféus e peças de decoração.</p>
-      </li>
-      <li class="material material--petg">
-        <span class="material__amostra" aria-hidden="true"></span>
-        <h3 class="material__nome">PETG</h3>
-        <p class="material__uso">Para aguentar mais</p>
-        <p>Mais resistente a batida, calor e sol. Bom para peças de reposição, suportes e uso ao ar livre.</p>
-      </li>
-    </ul>
-    <p class="secao__mais"><a class="link-forte" href="/materiais/">Comparar os materiais</a></p>
-  </div>
-</section>
-
-<section class="secao" id="duvidas">
+<section class="secao secao--papel" id="duvidas" aria-labelledby="duvidas-titulo">
   <div class="container duvidas">
     <div class="duvidas__cabeca">
-      <h2 class="titulo-secao">Dúvidas comuns</h2>
-      <p class="intro">Não achou a sua? Pergunte no WhatsApp.</p>
-      <a class="botao botao--contorno" href="{% wa Olá! Vim pelo site da Lilla em 3D e tenho uma dúvida. %}">Perguntar no WhatsApp</a>
+      <h2 class="titulo-secao" id="duvidas-titulo">Antes de pedir</h2>
+      <p class="intro">Quem responde no WhatsApp é a Lídice, e ela acompanha o seu pedido até a entrega.</p>
+      <a class="botao botao--contorno" href="{% wa Olá! Vim pelo site da Lilla em 3D e tenho uma dúvida. %}">Perguntar para a Lídice</a>
     </div>
-    <div class="duvidas__lista">
-      {% duvidas inicio %}
+    <div>
+      <dl class="antes">
+        <div><dt>Prazo</dt><dd>Depende do tamanho e da quantidade. Vai junto com o preço, antes de você fechar.</dd></div>
+        <div><dt>Entrega</dt><dd>Em Sinop, a gente leva ou você retira. Fora daqui, chame para a gente ver junto.</dd></div>
+        <div><dt>Pagamento</dt><dd>Pix, cartão ou o que for melhor para você.</dd></div>
+        <div><dt>Cores</dt><dd>São <a href="/materiais/#cores">{% total_cores %} cores</a>, e a mesma peça pode ter até quatro.</dd></div>
+        <div><dt>Tamanho</dt><dd>Até 25 cm numa peça só.</dd></div>
+        <div><dt>Arquivo 3D</dt><dd>Não precisa ter. Foto, desenho, link ou só a explicação já servem.</dd></div>
+      </dl>
       <p class="secao__mais"><a class="link-forte" href="/como-pedir/#duvidas">Ver todas as dúvidas</a></p>
     </div>
-  </div>
-</section>
-
-<section class="secao secao--lilas" id="contato">
-  <div class="container pedido-grade">
-    <div class="pedido-grade__lado">
-      <h2 class="titulo-secao">Monte seu pedido</h2>
-      <p class="intro">Preencha o que souber e toque em enviar. O WhatsApp abre com a mensagem pronta, e lá você manda foto, desenho ou medidas.</p>
-      <p class="pedido-grade__quem">Quem responde é a Lídice, em geral em até 15 minutos, e ela acompanha o seu pedido do orçamento à entrega.</p>
-      <dl class="contatos">
-        <div><dt>WhatsApp</dt><dd><a href="{{wa_padrao}}">{{whatsapp_exibir}}</a></dd></div>
-        <div><dt>Instagram</dt><dd><a href="https://instagram.com/{{instagram}}">@{{instagram}}</a></dd></div>
-        <div><dt>Onde estamos</dt><dd>{{cidade}}, {{estado}}</dd></div>
-      </dl>
-    </div>
-    {% parte pedido %}
   </div>
 </section>

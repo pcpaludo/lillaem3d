@@ -24,9 +24,6 @@
       wa: raiz.querySelector('[data-sim-wa]')
     };
     var numero = saida.wa.getAttribute('href').split('?')[0];
-    var barra = raiz.querySelector('[data-sim-barra]');
-    var barraValor = raiz.querySelector('[data-sim-barra-valor]');
-    var resultado = raiz.querySelector('.sim__resultado');
     var ultimo = '';
 
     function marcar(nome, valor) {
@@ -56,14 +53,13 @@
       var a = preco(faixa[0], n), b = preco(faixa[1], n);
       var texto = a === b ? inteiro.format(a) : inteiro.format(a) + ' a ' + inteiro.format(b);
       saida.valor.textContent = texto;
-      if (barraValor) barraValor.textContent = texto;
       if (ultimo && texto !== ultimo && saida.valor.animate && !calmo) {
         saida.valor.animate([{ opacity: 0.35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'ease' });
       }
       ultimo = texto;
       saida.unidade.textContent = n > 1
         ? (a === b ? 'Cada peça sai por ' + centavos.format(a / n) : 'Cada peça sai entre ' + centavos.format(a / n) + ' e ' + centavos.format(b / n))
-        : '1 peça';
+        : 'para 1 peça';
       var notas = [];
       if (D.minimo > 0 && a === D.minimo) notas.push('O pedido mínimo é de ' + inteiro.format(D.minimo) + '.');
       if (n >= D.qd) notas.push('Com ' + D.qd + ' ou mais peças iguais, já entra o desconto de quantidade.');
@@ -77,7 +73,7 @@
         (a === b ? inteiro.format(a) : 'entre ' + inteiro.format(a) + ' e ' + inteiro.format(b)) +
         '. Quero um orçamento.';
       saida.wa.href = numero + '?text=' + encodeURIComponent(msg);
-      raiz.querySelectorAll('[data-passo="-1"]').forEach(function (b) { b.disabled = n <= 1; });
+      raiz.querySelectorAll('[data-passo="-1"]').forEach(function (b) { b.setAttribute('aria-disabled', n <= 1 ? 'true' : 'false'); });
     }
 
     raiz.querySelectorAll('[data-passo]').forEach(function (botao) {
@@ -93,14 +89,5 @@
     form.addEventListener('input', calcular);
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     calcular();
-
-    /* No celular, enquanto a pessoa mexe nas opções, uma barra embaixo mostra a faixa */
-    if (barra && resultado && 'IntersectionObserver' in window) {
-      var formVisivel = false, resultadoVisivel = false;
-      var atualizarBarra = function () { barra.classList.toggle('ativa', formVisivel && !resultadoVisivel && window.innerWidth < 960); };
-      new IntersectionObserver(function (e) { formVisivel = e[0].isIntersecting; atualizarBarra(); }, { rootMargin: '0px 0px -25% 0px' }).observe(form);
-      new IntersectionObserver(function (e) { resultadoVisivel = e[0].isIntersecting; atualizarBarra(); }, { threshold: 0.35 }).observe(resultado);
-      raiz.querySelector('[data-sim-ver]').addEventListener('click', function () { resultado.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-    }
   });
 })();

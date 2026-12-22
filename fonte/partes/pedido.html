@@ -1,61 +1,62 @@
-<form class="pedido" data-pedido action="#" novalidate>
+<form class="pedido" data-pedido action="https://wa.me/{{whatsapp}}" method="get" novalidate>
   <div class="campo campo--largo">
     <label class="campo__rotulo" for="p-ideia">O que você precisa?</label>
-    <textarea class="campo__entrada" id="p-ideia" name="ideia" rows="3" placeholder="Ex.: um suporte de celular para a mesa do escritório"></textarea>
+    <textarea class="campo__entrada" id="p-ideia" name="text" rows="3" placeholder="Ex.: um suporte de celular para a mesa do escritório"></textarea>
   </div>
   <fieldset class="campo campo--largo">
     <legend class="campo__rotulo">Tamanho aproximado</legend>
     <div class="chips">
-      <label class="chip"><input type="radio" name="tamanho" value="Pequena (até 5 cm)"><span>Pequena, até 5 cm</span></label>
-      <label class="chip"><input type="radio" name="tamanho" value="Média (até 12 cm)"><span>Média, até 12 cm</span></label>
-      <label class="chip"><input type="radio" name="tamanho" value="Grande (até 25 cm)"><span>Grande, até 25 cm</span></label>
+      <label class="chip"><input type="radio" name="tamanho" value="Pequena (até {% ate_cm pequena %} cm)"><span>Até {% ate_cm pequena %} cm</span></label>
+      <label class="chip"><input type="radio" name="tamanho" value="Média (até {% ate_cm media %} cm)"><span>Até {% ate_cm media %} cm</span></label>
+      <label class="chip"><input type="radio" name="tamanho" value="Grande (até {% ate_cm grande %} cm)"><span>Até {% ate_cm grande %} cm</span></label>
       <label class="chip"><input type="radio" name="tamanho" value="" checked><span>Não sei</span></label>
     </div>
   </fieldset>
-  <div class="campo">
-    <label class="campo__rotulo" for="p-material">Material</label>
-    <select class="campo__entrada" id="p-material" name="material">
-      <option value="">Vocês indicam</option>
-      <option>PLA</option>
-      <option>PLA Silk</option>
-      <option>PETG</option>
-    </select>
-  </div>
-  <div class="campo">
-    <label class="campo__rotulo" for="p-cores">Cores</label>
-    <input class="campo__entrada" id="p-cores" name="cores" type="text" placeholder="Ex.: preto e branco">
-  </div>
   <div class="campo">
     <label class="campo__rotulo" for="p-qtd">Quantidade</label>
     <input class="campo__entrada" id="p-qtd" name="qtd" type="number" inputmode="numeric" min="1" value="1">
   </div>
   <div class="campo">
-    <label class="campo__rotulo" for="p-nome">Seu nome</label>
-    <input class="campo__entrada" id="p-nome" name="nome" type="text" autocomplete="given-name">
+    <label class="campo__rotulo" for="p-prazo">Pra quando?</label>
+    <select class="campo__entrada" id="p-prazo" name="prazo">
+      <option value="">Sem pressa</option>
+      <option>O quanto antes</option>
+      <option>Esta semana</option>
+      <option>Este mês</option>
+    </select>
   </div>
-  <fieldset class="campo campo--largo">
-    <legend class="campo__rotulo">Pra quando?</legend>
-    <div class="chips">
-      <label class="chip"><input type="radio" name="prazo" value="O quanto antes"><span>O quanto antes</span></label>
-      <label class="chip"><input type="radio" name="prazo" value="Esta semana"><span>Esta semana</span></label>
-      <label class="chip"><input type="radio" name="prazo" value="Este mês"><span>Este mês</span></label>
-      <label class="chip"><input type="radio" name="prazo" value="" checked><span>Sem pressa</span></label>
+  <details class="pedido__mais campo--largo">
+    <summary>Cor, material e entrega (opcional)<span class="sanfona__icone" aria-hidden="true"></span></summary>
+    <div class="pedido__extras">
+      <div class="campo">
+        <label class="campo__rotulo" for="p-cores">Cores</label>
+        <input class="campo__entrada" id="p-cores" name="cores" type="text" placeholder="Ex.: preto e branco">
+      </div>
+      <div class="campo">
+        <label class="campo__rotulo" for="p-material">Material</label>
+        <select class="campo__entrada" id="p-material" name="material">
+          <option value="">Vocês indicam</option>
+          <option>PLA</option>
+          <option>PLA Silk</option>
+          <option>PETG</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label class="campo__rotulo" for="p-entrega">Entrega ou retirada</label>
+        <select class="campo__entrada" id="p-entrega" name="entrega">
+          <option value="">Ainda não sei</option>
+          <option>Entrega em Sinop</option>
+          <option>Retiro com vocês</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label class="campo__rotulo" for="p-ref">Link de referência</label>
+        <input class="campo__entrada" id="p-ref" name="ref" type="url" inputmode="url" placeholder="Cole aqui, se tiver">
+      </div>
     </div>
-  </fieldset>
-  <fieldset class="campo campo--largo">
-    <legend class="campo__rotulo">Entrega ou retirada?</legend>
-    <div class="chips">
-      <label class="chip"><input type="radio" name="entrega" value="Entrega em Sinop"><span>Entrega em Sinop</span></label>
-      <label class="chip"><input type="radio" name="entrega" value="Retiro com vocês"><span>Retiro com vocês</span></label>
-      <label class="chip"><input type="radio" name="entrega" value="" checked><span>Ainda não sei</span></label>
-    </div>
-  </fieldset>
-  <div class="campo campo--largo">
-    <label class="campo__rotulo" for="p-ref">Link de referência <span class="campo__opcional">(opcional)</span></label>
-    <input class="campo__entrada" id="p-ref" name="ref" type="url" inputmode="url" placeholder="Cole aqui um link, se tiver">
-  </div>
+  </details>
   <div class="pedido__enviar campo--largo">
-    <a class="botao botao--primario" data-pedido-enviar href="{{wa_padrao}}">{% icone mensagem %}Enviar pelo WhatsApp</a>
+    <button class="botao botao--primario botao--largo" type="submit">{% icone mensagem %}Enviar pelo WhatsApp</button>
     <p class="pedido__dica">Não precisa ter tudo: só a ideia já serve. Fotos e desenhos você manda lá na conversa.</p>
   </div>
 </form>

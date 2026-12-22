@@ -1,81 +1,36 @@
 <!--
-titulo: Materiais: PLA, PLA Silk e PETG | Lilla em 3D
-descricao: Compare PLA, PLA Silk e PETG para a sua peça impressa em 3D: resistência, calor, brilho, cores e para que cada um serve. Lilla em 3D, Sinop, MT.
+titulo: Materiais e cores: PLA, PLA Silk e PETG | Lilla em 3D
+descricao: Compare PLA, PLA Silk e PETG para a sua peça impressa em 3D: resistência, calor, brilho, preço e cores. Lilla em 3D, impressão 3D em Sinop, MT.
 caminho: /materiais/
+migalha: Materiais e cores
+mensagem: Olá! Vim pelo site da Lilla em 3D e quero ajuda para escolher o material da minha peça.
 -->
 <section class="cabeca-pagina">
-  <div class="container cabeca-pagina__grade">
+  <div class="container cabeca-pagina__grade cabeca-pagina__grade--texto">
     <div>
-      <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Materiais</li></ol></nav>
+      <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Materiais e cores</li></ol></nav>
       <h1>Qual material escolher?</h1>
-      <p class="cabeca-pagina__intro">A gente imprime em três materiais, cada um com um ponto forte. Se ficar em dúvida, conte para que vai servir a peça que a gente indica.</p>
+      <p class="cabeca-pagina__intro">São três, cada um com um ponto forte. Se ficar em dúvida, conte para que vai servir a peça que a gente indica.</p>
       <div class="cabeca-pagina__acoes">
-        <a class="botao botao--primario" href="{% wa Olá! Vim pelo site da Lilla em 3D e quero ajuda para escolher o material da minha peça. %}">{% icone mensagem %}Pedir uma indicação</a>
-        <a class="botao botao--contorno" href="#comparar">Comparar lado a lado</a>
+        <a class="botao botao--primario" href="{{wa_padrao}}">{% icone mensagem %}Pedir uma indicação</a>
       </div>
     </div>
-    <aside class="cabeca-pagina__lado" aria-label="Resumo">
-      <h2>Na dúvida</h2>
-      <ul class="lista-check">
-        <li>{% icone check %}<span><strong>PLA</strong> para a maioria das peças.</span></li>
-        <li>{% icone check %}<span><strong>PLA Silk</strong> quando o brilho importa.</span></li>
-        <li>{% icone check %}<span><strong>PETG</strong> para peça que leva batida, pega sol ou fica em lugar quente.</span></li>
-      </ul>
-    </aside>
+    <ul class="resumo-materiais" aria-label="Resumo">
+      <li><strong>PLA</strong> para a maioria das peças.</li>
+      <li><strong>PLA Silk</strong> quando o brilho importa.</li>
+      <li><strong>PETG</strong> para o que leva batida, pega sol ou fica em lugar quente.</li>
+    </ul>
   </div>
 </section>
 
-<section class="secao secao--papel" aria-label="Os três materiais">
-  <div class="container">
-    <article class="ficha" id="pla">
-      <div>
-        <div class="ficha__nome"><span class="material__amostra amostra--pla" aria-hidden="true"></span><h2>PLA</h2></div>
-        <p class="ficha__resumo">O material mais usado na impressão 3D. É firme, pega bem os detalhes e tem o melhor custo.</p>
-      </div>
-      <dl class="ficha__lista">
-        <div><dt>Bom para</dt><dd>Decoração, organizadores, suportes, presentes, miniaturas e protótipos.</dd></div>
-        <div><dt>Acabamento</dt><dd>Fosco ou acetinado, com as linhas das camadas bem discretas.</dd></div>
-        <div><dt>Cuidado com</dt><dd>Calor forte. O PLA amolece a partir de uns 55 °C, então não é para ficar dentro do carro no sol nem perto do fogão.</dd></div>
-        <div><dt>Cores</dt><dd>Preto, branco, amarelo, vermelho, bege e cinza, com até quatro cores na mesma peça.</dd></div>
-      </dl>
-    </article>
-    <article class="ficha" id="silk">
-      <div>
-        <div class="ficha__nome"><span class="material__amostra amostra--silk" aria-hidden="true"></span><h2>PLA Silk</h2></div>
-        <p class="ficha__resumo">Um PLA com brilho sedoso, que lembra metal ou cetim. A peça já sai com cara de acabamento especial, sem pintura.</p>
-      </div>
-      <dl class="ficha__lista">
-        <div><dt>Bom para</dt><dd>Presentes, troféus, vasos, enfeites e peças de decoração.</dd></div>
-        <div><dt>Acabamento</dt><dd>Brilhante, com um reflexo que muda conforme a luz.</dd></div>
-        <div><dt>Cuidado com</dt><dd>Esforço e batida, porque é um pouco mais frágil que o PLA comum. Com calor, vale o mesmo cuidado do PLA.</dd></div>
-        <div><dt>Cores</dt><dd>Sob consulta.</dd></div>
-      </dl>
-    </article>
-    <article class="ficha" id="petg">
-      <div>
-        <div class="ficha__nome"><span class="material__amostra amostra--petg" aria-hidden="true"></span><h2>PETG</h2></div>
-        <p class="ficha__resumo">Mais resistente e um pouco flexível. Aguenta melhor batida, umidade, sol e calor do que o PLA, até perto de 70 °C.</p>
-      </div>
-      <dl class="ficha__lista">
-        <div><dt>Bom para</dt><dd>Peças de reposição, suportes que seguram peso, peças para área externa e para o banheiro.</dd></div>
-        <div><dt>Acabamento</dt><dd>Liso, com um leve brilho.</dd></div>
-        <div><dt>Cuidado com</dt><dd>Detalhes muito pequenos, que ficam um pouco menos marcados que no PLA. Para miniaturas, o PLA costuma ficar melhor.</dd></div>
-        <div><dt>Cores</dt><dd>Sob consulta.</dd></div>
-      </dl>
-    </article>
-    <div class="nota">{% icone olho %}<p><strong>Peça que vai encostar em comida?</strong> Peça impressa em 3D não é indicada para contato frequente com alimentos, como pratos, copos e talheres. Se a sua peça vai encostar em comida, conte para a gente antes.</p></div>
-  </div>
-</section>
-
-<section class="secao" id="comparar">
+<section class="secao" id="comparar" aria-labelledby="comparar-titulo">
   <div class="container">
     <div class="cabeca-secao">
-      <h2 class="titulo-secao">Lado a lado</h2>
-      <p class="intro">Comparando os três entre si: quanto mais bolinhas, melhor naquele ponto.</p>
+      <h2 class="titulo-secao" id="comparar-titulo">Lado a lado</h2>
+      <p class="intro">Quanto mais bolinhas, melhor naquele ponto.</p>
     </div>
     <div class="tabela-rolagem">
-      <table class="tabela">
-        <caption class="sr">Comparação entre PLA, PLA Silk e PETG</caption>
+      <table class="tabela" aria-label="Comparação dos materiais">
         <thead>
           <tr><th scope="col"><span class="sr">Ponto</span></th><th scope="col">PLA</th><th scope="col">PLA Silk</th><th scope="col">PETG</th></tr>
         </thead>
@@ -88,24 +43,52 @@ caminho: /materiais/
         </tbody>
       </table>
     </div>
-    <p class="legenda-tabela">Quer ver a diferença de preço na sua peça? Use o <a href="/#simulador">simulador</a>.</p>
+    <p class="legenda-tabela">Quer ver a diferença na sua peça? Use o <a href="/#simulador">simulador</a>.</p>
   </div>
 </section>
 
-<section class="secao secao--lilas" id="cores">
-  <div class="container duas-colunas">
-    <div>
-      <h2 class="titulo-secao">Cores que saem direto da impressora</h2>
-      <p class="intro">Em PLA, estas seis cores saem direto da impressora, e dá para usar até quatro delas na mesma peça. Em PLA Silk e PETG, as cores são sob consulta.</p>
-      <p class="intro">Precisa de outro tom? Sob pedido, a peça pode ser pintada à mão.</p>
+<section class="secao secao--papel" aria-label="Os três materiais em detalhe">
+  <div class="container fichas">
+    <article class="ficha" id="pla">
+      <div><h2><span class="amostra amostra--pla" aria-hidden="true"></span>PLA</h2>
+      <p class="ficha__resumo">O mais usado. É firme, pega bem os detalhes e tem o melhor preço.</p></div>
+      <dl class="ficha__lista">
+        <div><dt>Bom para</dt><dd>Decoração, organizadores, suportes, presentes e miniaturas.</dd></div>
+        <div><dt>Acabamento</dt><dd>Fosco ou acetinado, com as linhas das camadas discretas.</dd></div>
+        <div><dt>Cuidado com</dt><dd>Calor forte. Amolece a partir de uns 55 °C, então não é para ficar dentro do carro no sol nem perto do fogão.</dd></div>
+      </dl>
+    </article>
+    <article class="ficha" id="silk">
+      <div><h2><span class="amostra amostra--silk" aria-hidden="true"></span>PLA Silk</h2>
+      <p class="ficha__resumo">Um PLA com brilho sedoso, que lembra metal ou cetim, sem pintura.</p></div>
+      <dl class="ficha__lista">
+        <div><dt>Bom para</dt><dd>Presentes, troféus, vasos e enfeites.</dd></div>
+        <div><dt>Acabamento</dt><dd>Brilhante, com um reflexo que muda conforme a luz.</dd></div>
+        <div><dt>Cuidado com</dt><dd>Esforço e batida, porque é um pouco mais frágil que o PLA comum. Com calor, vale o mesmo cuidado.</dd></div>
+      </dl>
+    </article>
+    <article class="ficha" id="petg">
+      <div><h2><span class="amostra amostra--petg" aria-hidden="true"></span>PETG</h2>
+      <p class="ficha__resumo">Mais resistente e um pouco flexível. Aguenta melhor batida, umidade, sol e calor, até perto de 70 °C.</p></div>
+      <dl class="ficha__lista">
+        <div><dt>Bom para</dt><dd>Peças de reposição, suportes com peso, área externa e banheiro.</dd></div>
+        <div><dt>Acabamento</dt><dd>Liso, com um leve brilho.</dd></div>
+        <div><dt>Cuidado com</dt><dd>Detalhes muito pequenos, que ficam menos marcados. Para miniatura, o PLA costuma ficar melhor.</dd></div>
+      </dl>
+    </article>
+    <p class="nota">{% icone olho %}<span><strong>Vai encostar em comida?</strong> Peça impressa em 3D não é indicada para contato frequente com alimento, como prato, copo e talher. Conte para a gente antes.</span></p>
+  </div>
+</section>
+
+<section class="secao secao--bruma" id="cores" aria-labelledby="cores-titulo">
+  <div class="container">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao" id="cores-titulo">{% total_cores %} cores que saem direto da impressora</h2>
+      <p class="intro">São as cores em PLA, e uma peça pode ter até quatro. Em PETG temos preto. Outras cores de PETG e PLA Silk são sob consulta.</p>
     </div>
     <ul class="cores" aria-label="Cores em PLA">
-      <li class="cor"><span class="cor__amostra" style="background:#1F1B1D"></span>Preto</li>
-      <li class="cor"><span class="cor__amostra" style="background:#FAF8F4"></span>Branco</li>
-      <li class="cor"><span class="cor__amostra" style="background:#F2C21B"></span>Amarelo</li>
-      <li class="cor"><span class="cor__amostra" style="background:#C62A2F"></span>Vermelho</li>
-      <li class="cor"><span class="cor__amostra" style="background:#D8C3A1"></span>Bege</li>
-      <li class="cor"><span class="cor__amostra" style="background:#8C8E92"></span>Cinza</li>
+      {% cores pla %}
     </ul>
+    <p class="nota-fotos">A cor na tela muda um pouco de um aparelho para outro. Precisa de um tom que não está aqui? Sob pedido, a peça pode ser pintada à mão.</p>
   </div>
 </section>

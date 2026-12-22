@@ -1,0 +1,49 @@
+<!--
+titulo: Presente personalizado em Sinop, MT | Lilla em 3D
+descricao: Chaveiro com nome, escultura, dragão articulado, porta-joias e outros presentes em impressão 3D, feitos em Sinop, MT. Entrega na cidade ou retirada.
+caminho: /presentes/
+migalha: Presentes
+capa: escultura-mulher-com-passaro
+mensagem: Olá! Vim pelo site da Lilla em 3D e quero um presente.
+chamada: nao
+-->
+<section class="cabeca-pagina">
+  <div class="container cabeca-pagina__grade cabeca-pagina__grade--foto">
+    <div>
+      <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Presentes</li></ol></nav>
+      <h1>Presente personalizado, feito em Sinop</h1>
+      <p class="cabeca-pagina__intro">Conte para quem é e do que a pessoa gosta. A gente sugere, manda uma prévia e só imprime com o seu ok.</p>
+      <div class="cabeca-pagina__acoes">
+        <a class="botao botao--primario" href="{{wa_padrao}}">{% icone mensagem %}Pedir uma sugestão</a>
+        <a class="botao botao--contorno" href="/#simulador">Simular o preço</a>
+      </div>
+    </div>
+    <figure class="cabeca-pagina__foto">
+      {% foto escultura-larga alt="Escultura preta de mulher sentada com um pássaro pousado no joelho" tam="(min-width: 900px) 520px, 92vw" prioridade=1 %}
+      <figcaption>Escultura Mulher com pássaro</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="secao" aria-labelledby="lista-titulo">
+  <div class="container">
+    <div class="cabeca-secao"><h2 class="titulo-secao" id="lista-titulo">Para dar ideia</h2></div>
+    <ul class="grade-pecas">
+      {% pecas escultura-mulher-com-passaro,presepio-minimalista,dragao-articulado,jesus-sentado,batata-frita-articulada,caveira-porta-joias,vila-na-montanha,cachorro-salsicha-porta-objetos %}
+    </ul>
+  </div>
+</section>
+<section class="secao secao--papel" aria-labelledby="ideias-titulo">
+  <div class="container">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao" id="ideias-titulo">Com o nome de quem ganha</h2>
+      <p class="intro">Nome, data, frase curta ou desenho, em até quatro cores.</p>
+    </div>
+    <ul class="lista-ideias">
+      <li><h3>Chaveiro com nome</h3><p>O presente mais simples de acertar.</p></li>
+      <li><h3>Plaquinha de porta ou mesa</h3><p>Para o quarto, o escritório ou a bancada.</p></li>
+      <li><h3>Miniatura</h3><p>Do pet, da casa ou do que a pessoa coleciona.</p></li>
+      <li><h3>Luminária</h3><p>Com a luz passando pela peça.</p></li>
+    </ul>
+  </div>
+</section>
+{% parte ideia %}

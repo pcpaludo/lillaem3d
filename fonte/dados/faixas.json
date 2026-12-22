@@ -17,16 +17,20 @@
     "lucro_quantidade_pct": 60,
     "quantidade_com_desconto": 10,
     "fator_tempo_lote": 0.85,
+    "fator_varias_cores_lote": 0.25,
     "minimo_pedido": 0,
     "arredondar_para": 5
   },
 
-  "_nota_tamanhos": "Gramas e horas de UMA peça em PLA, 1 cor, como o fatiador costuma mostrar. O primeiro número é a peça mais simples do tamanho, o segundo é a mais cheia.",
+  "_nota_tamanhos": "Gramas e horas de UMA peça em PLA, 1 cor, como o fatiador costuma mostrar. O primeiro número é a peça mais simples do tamanho, o segundo é a mais cheia. A faixa da média foi conferida em 22/12/2026 com as peças que já têm preço: cruz de 18 cm (R$ 25), presépio e Jesus de 11 cm e Aparecida de 17 cm (R$ 40).",
   "tamanhos": {
     "pequena": {"rotulo": "Pequena", "ate_cm": 5,  "exemplo": "chaveiro, presilha, botão", "gramas": [5, 25],    "horas": [0.5, 1.5]},
-    "media":   {"rotulo": "Média",   "ate_cm": 12, "exemplo": "cabe na mão",               "gramas": [30, 100],  "horas": [2, 6]},
+    "media":   {"rotulo": "Média",   "ate_cm": 18, "exemplo": "presépio, imagem, organizador", "gramas": [25, 140],  "horas": [1.6, 7.5]},
     "grande":  {"rotulo": "Grande",  "ate_cm": 25, "exemplo": "até um palmo",              "gramas": [150, 380], "horas": [8, 16]}
   },
+
+  "_nota_chaveiro": "Tabela da página de brindes: chaveiro com logo, em duas cores, sem a argola. Gramas e horas por chaveiro, medidos na mesa de teste de 14/12/2026 (chaveiros da Lilla).",
+  "chaveiro": {"gramas": [4, 7], "horas": [0.2, 0.33], "quantidades": [10, 25, 50, 100]},
 
   "_nota_materiais": "fator_tempo: PLA Silk e PETG imprimem um pouco mais devagar que o PLA comum.",
   "materiais": {
@@ -35,7 +39,7 @@
     "petg": {"rotulo": "PETG",     "fator_tempo": 1.15}
   },
 
-  "_nota_varias_cores": "O que se soma a cada peça quando ela tem de 2 a 4 cores (filamento gasto na troca de cor e tempo a mais).",
+  "_nota_varias_cores": "O que se soma a cada peça quando ela tem de 2 a 4 cores (filamento gasto na troca de cor e tempo a mais). No lote as peças dividem a mesma troca, então só entra uma parte disso: fator_varias_cores_lote.",
   "varias_cores": {
     "pequena": {"gramas": [5, 15],   "horas": [0.3, 1]},
     "media":   {"gramas": [15, 45],  "horas": [1, 3]},
