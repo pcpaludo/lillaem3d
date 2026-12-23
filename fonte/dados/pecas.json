@@ -46,6 +46,7 @@
     {
       "slug": "escultura-mulher-com-passaro",
       "grupo": "presente",
+      "preco": 60,
       "nome": "Escultura Mulher com pássaro",
       "curto": "Escultura",
       "fotos": [
@@ -60,7 +61,10 @@
       ],
       "texto": "Uma mulher sentada, com um pássaro pousado no joelho.",
       "detalhe": "As dobras do vestido, o cabelo preso e as penas saem direto da impressora, sem pintura.",
-      "seo": "Escultura de mulher com pássaro impressa em 3D em Sinop, MT. Peça de decoração para estante ou mesa. Orçamento pelo WhatsApp."
+      "seo": "Escultura de mulher com pássaro impressa em 3D em Sinop, MT, por R$ 60. Decoração para estante ou mesa. Peça pelo WhatsApp.",
+      "artigo": "a",
+      "pedir": "Quero esta escultura",
+      "material": "PLA preto"
     },
     {
       "slug": "organizador-4-divisorias",
@@ -140,6 +144,7 @@
     {
       "slug": "dragao-articulado",
       "grupo": "presente",
+      "preco": 35,
       "nome": "Dragão articulado",
       "curto": "Dragão",
       "fotos": [
@@ -150,7 +155,10 @@
       ],
       "texto": "Mexe do focinho à ponta do rabo.",
       "detalhe": "Já sai da impressora montado, com todas as partes soltas entre si.",
-      "seo": "Dragão articulado impresso em 3D em Sinop, MT. Mexe do focinho à ponta do rabo. Orçamento pelo WhatsApp."
+      "seo": "Dragão articulado impresso em 3D em Sinop, MT, por R$ 35. Mexe do focinho à ponta do rabo. Peça pelo WhatsApp.",
+      "artigo": "o",
+      "pedir": "Quero este dragão",
+      "material": "PLA vermelho"
     },
     {
       "slug": "cruz-coroa-de-espinhos",
@@ -179,6 +187,7 @@
     {
       "slug": "porta-cotonete-e-algodao",
       "grupo": "casa",
+      "preco": 25,
       "nome": "Porta-cotonete e algodão",
       "curto": "Porta-cotonete",
       "fotos": [
@@ -189,11 +198,15 @@
       ],
       "texto": "Dois potes canelados juntos, um para cada coisa.",
       "detalhe": "O disco de algodão sai pela abertura da frente e os cotonetes ficam do lado.",
-      "seo": "Porta-cotonete e algodão canelado impresso em 3D em Sinop, MT. Deixa a bancada do banheiro em ordem. Orçamento pelo WhatsApp."
+      "seo": "Porta-cotonete e algodão canelado impresso em 3D em Sinop, MT, por R$ 25. Deixa a bancada do banheiro em ordem. Peça pelo WhatsApp.",
+      "artigo": "o",
+      "pedir": "Quero este porta-cotonete",
+      "material": "PLA branco"
     },
     {
       "slug": "batata-frita-articulada",
       "grupo": "presente",
+      "preco": 25,
       "nome": "Batata frita articulada",
       "curto": "Batata frita",
       "fotos": [
@@ -204,7 +217,10 @@
       ],
       "texto": "Caixinha com batatas que se mexem.",
       "detalhe": "Um presente que diverte quem ganha e quem está por perto.",
-      "seo": "Batata frita articulada impressa em 3D em Sinop, MT. Presente divertido, em duas cores. Orçamento pelo WhatsApp."
+      "seo": "Batata frita articulada impressa em 3D em Sinop, MT, por R$ 25. Presente divertido, em duas cores. Peça pelo WhatsApp.",
+      "artigo": "a",
+      "pedir": "Quero esta batata frita",
+      "material": "PLA vermelho e amarelo"
     },
     {
       "slug": "organizador-de-pia",
@@ -228,6 +244,7 @@
     {
       "slug": "caveira-porta-joias",
       "grupo": "presente",
+      "preco": 35,
       "nome": "Caveira porta-joias",
       "curto": "Caveira",
       "fotos": [
@@ -242,11 +259,15 @@
       ],
       "texto": "Aberta em cima, para guardar anel, brinco ou moeda.",
       "detalhe": "As faces são retas, como se fosse esculpida em papel dobrado.",
-      "seo": "Caveira porta-joias de faces retas impressa em 3D em Sinop, MT. Guarda anel, brinco ou moeda. Orçamento pelo WhatsApp."
+      "seo": "Caveira porta-joias de faces retas impressa em 3D em Sinop, MT, por R$ 35. Guarda anel, brinco ou moeda. Peça pelo WhatsApp.",
+      "artigo": "a",
+      "pedir": "Quero esta caveira",
+      "material": "PLA branco"
     },
     {
       "slug": "porta-escova-de-dente",
       "grupo": "casa",
+      "preco": 45,
       "nome": "Porta-escova de dente",
       "curto": "Porta-escova",
       "fotos": [
@@ -257,11 +278,15 @@
       ],
       "texto": "Um dente sorridente que guarda a escova e a pasta.",
       "detalhe": "Ajuda a criança a lembrar de escovar e alegra a pia de todo mundo.",
-      "seo": "Porta-escova em formato de dente impresso em 3D em Sinop, MT. Guarda escova e pasta. Orçamento pelo WhatsApp."
+      "seo": "Porta-escova em formato de dente impresso em 3D em Sinop, MT, por R$ 45. Guarda escova e pasta. Peça pelo WhatsApp.",
+      "artigo": "o",
+      "pedir": "Quero este porta-escova",
+      "material": "PLA branco"
     },
     {
       "slug": "suporte-para-controle",
       "grupo": "casa",
+      "preco": 35,
       "nome": "Suporte para controle de videogame",
       "curto": "Suporte de controle",
       "fotos": [
@@ -272,7 +297,10 @@
       ],
       "texto": "O controle fica apoiado, à mão e fora da mesa.",
       "detalhe": "Esta saiu em duas cores na mesma impressão. Fazemos nas cores do seu quarto.",
-      "seo": "Suporte para controle de videogame impresso em 3D em Sinop, MT, em duas cores. Orçamento pelo WhatsApp."
+      "seo": "Suporte para 2 controles de videogame impresso em 3D em Sinop, MT, por R$ 35, em duas cores. Peça pelo WhatsApp.",
+      "artigo": "o",
+      "pedir": "Quero este suporte",
+      "material": "PLA preto e bege"
     },
     {
       "slug": "chaveiro-com-logo",

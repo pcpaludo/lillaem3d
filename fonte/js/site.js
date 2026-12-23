@@ -5,10 +5,18 @@
   var temObservador = 'IntersectionObserver' in window;
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Topo: linha embaixo quando a página rola */
+  /* Topo: linha embaixo quando a página rola. Na abertura ele é escuro como o palco; passou o palco,
+     volta ao lilás do resto do site. */
   var topo = doc.querySelector('.topo');
-  function marcarRolagem() { if (topo) topo.classList.toggle('rolou', window.scrollY > 8); }
-  marcarRolagem();
+  var palco = doc.querySelector('.topo--noite') && doc.querySelector('.palco');
+  var fimDoPalco = 0;
+  function medirPalco() { fimDoPalco = palco.offsetTop + palco.offsetHeight - topo.offsetHeight; marcarRolagem(); }
+  function marcarRolagem() {
+    if (!topo) return;
+    topo.classList.toggle('rolou', window.scrollY > 8);
+    if (palco) topo.classList.toggle('topo--noite', window.scrollY < fimDoPalco);
+  }
+  if (palco) { medirPalco(); window.addEventListener('resize', medirPalco); window.addEventListener('load', medirPalco); } else marcarRolagem();
   window.addEventListener('scroll', marcarRolagem, { passive: true });
 
   /* Menu do celular */

@@ -32,6 +32,9 @@
   "_nota_chaveiro": "Tabela da página de brindes: chaveiro com logo, em duas cores, com a argola (R$ 0,27 na compra de 17/12/2026). Gramas e horas por chaveiro, medidos na mesa de teste de 14/12/2026 (chaveiros da Lilla).",
   "chaveiro": {"gramas": [4, 7], "horas": [0.2, 0.33], "argola": 0.27, "quantidades": [10, 25, 50, 100]},
 
+  "_nota_vaso": "Vaso montado no site. Gramas = a × volta × altura + b × raio da base², e horas = altura × (a + b × volta + c × pétalas) + d, em cm. Medido no fatiador em 23/12/2026 com 13 formas de 10 a 25 cm (parede de 3 linhas, camada de 0,20 mm), com 10% de folga nas horas. Veja fonte/ferramentas/vaso/LEIA.md.",
+  "vaso": {"gramas": [0.1577, 0.2881], "horas": [0.0016, 0.0030, 0.0072, 0.55]},
+
   "_nota_materiais": "fator_tempo: PLA Silk e PETG imprimem um pouco mais devagar que o PLA comum.",
   "materiais": {
     "pla":  {"rotulo": "PLA",      "fator_tempo": 1.0},

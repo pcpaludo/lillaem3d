@@ -4,38 +4,35 @@ descricao: Impressão 3D sob encomenda em Sinop, MT: presentes, peças religiosa
 caminho: /
 simulador: sim
 cores: sim
+vaso: sim
+topo: noite
 classe: pagina-inicio
 chamada: nao
 -->
-<section class="hero">
-  <div class="container hero__grade">
-    <div class="hero__texto">
-      <h1 class="hero__titulo"><span class="hero__local">Impressão 3D em Sinop, MT</span> <span class="junto junto--cel">Se dá para imaginar,</span> <span class="junto">a gente imprime.</span></h1>
-      <p class="hero__intro">Escolha uma peça ou mande a sua ideia.<span class="mais-largo"> Você vê o preço e a prévia antes de imprimir.</span></p>
+<section class="palco" data-vaso="{% dados_vaso %}">
+  <div class="container palco__grade">
+    <div class="palco__texto">
+      <h1 class="palco__titulo"><span class="palco__local">Impressão 3D em Sinop, MT</span> <span class="junto junto--cel">Se dá para imaginar,</span> <span class="junto junto--cel">a gente imprime.</span></h1>
+      <p class="palco__intro"><span class="junto">Invente um vaso, veja a prévia e dê o ok.</span> <span class="junto">Com a sua ideia é igual.</span></p>
     </div>
-    <ul class="estante" id="estante" aria-label="A prévia, a peça pronta e outras peças que já fizemos">
-      <li class="nicho nicho--grande">
-        <div class="comparar" data-comparar style="--pos:100%">
-          {% foto previa-foto alt="Foto do porta-objetos de cachorro salsicha já impresso, na cor preta" tam="(min-width: 900px) 420px, 88vw" prioridade=1 classe="comparar__imagem" %}
-          {% foto previa-modelo alt="Prévia em 3D da mesma peça, como o cliente vê antes de aprovar" tam="(min-width: 900px) 420px, 88vw" prioridade=1 classe="comparar__imagem comparar__imagem--previa" %}
-          <span class="comparar__rotulo comparar__rotulo--previa" aria-hidden="true">A prévia</span>
-          <span class="comparar__rotulo comparar__rotulo--pronta" aria-hidden="true">A peça</span>
-          <span class="comparar__linha" aria-hidden="true"><span class="comparar__alca">{% icone setas %}</span></span>
-          <input class="comparar__controle" type="range" min="0" max="100" value="50" step="1" aria-label="Comparar a prévia com a peça pronta">
-        </div>
-        <p class="nicho__etiqueta nicho__etiqueta--linha"><span class="nicho__nome">Do projeto à peça pronta</span><span class="nicho__dica">Arraste e compare</span></p>
-      </li>
+    {% parte vaso titulo_monta=h2 nome_monta="Invente um vaso" %}
+    <div class="palco__acoes">
+      <a class="botao botao--lilas" href="{% wa Olá! Vim pelo site da Lilla em 3D e quero mandar uma ideia. %}">{% icone mensagem %}Mandar minha ideia</a>
+      <a class="botao botao--vazado" href="/pecas/">Ver as peças</a>
+    </div>
+  </div>
+</section>
+
+<section class="prateleira" aria-label="Peças que já fizemos, com preço">
+  <div class="container">
+    <ul class="estante" id="estante">
       {% nicho presepio-minimalista foto=nicho-presepio i=0 %}
       {% nicho organizador-4-divisorias foto=nicho-organizador i=1 %}
-      {% nicho nossa-senhora-aparecida-porta-terco foto=nicho-aparecida i=2 so=largo %}
-      {% nicho dragao-articulado foto=nicho-dragao i=3 so=largo %}
+      {% nicho dragao-articulado foto=nicho-dragao i=2 %}
+      {% nicho nossa-senhora-aparecida-porta-terco foto=nicho-aparecida i=3 %}
+      {% nicho batata-frita-articulada foto=nicho-batata i=4 %}
       <li class="nicho nicho--vazio"><a class="nicho__link" href="#ideia"><span class="nicho__vao"><span class="nicho__mais">{% icone mais %}</span></span><span class="nicho__etiqueta"><span class="nicho__nome">A sua ideia</span><span class="nicho__preco">R$ ?</span></span></a></li>
     </ul>
-    <div class="hero__acoes">
-      <a class="botao botao--primario" href="{% wa Olá! Vim pelo site da Lilla em 3D e quero mandar uma ideia. %}">{% icone mensagem %}Mandar minha ideia</a>
-      <a class="botao botao--contorno" href="/pecas/">Ver as peças</a>
-    </div>
-    <script>(function(){var n=document.querySelectorAll('#estante .nicho');if(!('animate' in Element.prototype)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;n.forEach(function(v){var i=v.querySelector('.nicho__foto img');if(!i)return;v.classList.add('espera');var f=function(){v.classList.add('imprime')};if(i.complete)f();else{i.addEventListener('load',f);i.addEventListener('error',f);setTimeout(f,3000)}})})()</script>
   </div>
 </section>
 
@@ -49,9 +46,34 @@ chamada: nao
       <a class="botao botao--contorno botao--pequeno so-largo" href="/pecas/">Ver as {% total_pecas %} peças</a>
     </div>
     <ul class="grade-pecas">
-      {% pecas escultura-mulher-com-passaro,nossa-senhora-aparecida-porta-terco,jesus-sentado,dragao-articulado,porta-cotonete-e-algodao,cruz-coroa-de-espinhos,batata-frita-articulada,caveira-porta-joias %}
+      {% pecas escultura-mulher-com-passaro,jesus-sentado,porta-escova-de-dente,suporte-para-controle,porta-cotonete-e-algodao,cruz-coroa-de-espinhos,caveira-porta-joias,organizador-de-pia %}
     </ul>
     <p class="secao__mais so-estreito"><a class="botao botao--contorno botao--largo" href="/pecas/">Ver as {% total_pecas %} peças</a></p>
+  </div>
+</section>
+
+<section class="secao secao--lilas" id="como-funciona" aria-labelledby="como-titulo">
+  <div class="container como">
+    <div class="quadro">
+      <div class="comparar" data-comparar style="--pos:100%">
+        {% foto previa-foto alt="Foto do porta-objetos de cachorro salsicha já impresso, na cor preta" tam="(min-width: 900px) 620px, 90vw" classe="comparar__imagem" %}
+        {% foto previa-modelo alt="Prévia em 3D da mesma peça, como o cliente vê antes de aprovar" tam="(min-width: 900px) 620px, 90vw" classe="comparar__imagem comparar__imagem--previa" %}
+        <span class="comparar__rotulo comparar__rotulo--previa" aria-hidden="true">A prévia</span>
+        <span class="comparar__rotulo comparar__rotulo--pronta" aria-hidden="true">A peça</span>
+        <span class="comparar__linha" aria-hidden="true"><span class="comparar__alca">{% icone setas %}</span></span>
+        <input class="comparar__controle" type="range" min="0" max="100" value="50" step="1" aria-label="Comparar a prévia com a peça pronta">
+      </div>
+      <p class="quadro__etiqueta"><span class="nicho__nome">Do projeto à peça pronta</span><span class="nicho__dica">Arraste e compare</span></p>
+    </div>
+    <div>
+      <h2 class="titulo-secao" id="como-titulo">Você vê antes de imprimir</h2>
+      <ol class="etapas etapas--lado">
+        <li class="etapa"><h3>Mande a ideia</h3><p>Foto, desenho, link ou só a explicação, pelo WhatsApp.</p></li>
+        <li class="etapa"><h3>Receba o preço e a prévia</h3><p>Respondemos em minutos.</p></li>
+        <li class="etapa"><h3>Dê o seu ok</h3><p>Sem ele, a impressão não começa.</p></li>
+        <li class="etapa"><h3>Receba ou retire</h3><p>Pix, cartão ou o que for melhor para você.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -70,20 +92,6 @@ chamada: nao
 </section>
 
 {% parte ideia %}
-
-<section class="secao secao--papel" id="como-funciona" aria-labelledby="como-titulo">
-  <div class="container">
-    <div class="cabeca-secao">
-      <h2 class="titulo-secao" id="como-titulo">Você vê antes de imprimir</h2>
-    </div>
-    <ol class="etapas etapas--4">
-      <li class="etapa"><h3>Mande a ideia</h3><p>Foto, desenho, link ou só a explicação, pelo WhatsApp.</p></li>
-      <li class="etapa"><h3>Receba o preço e a prévia</h3><p>Respondemos em minutos.</p></li>
-      <li class="etapa"><h3>Dê o seu ok</h3><p>Sem ele, a impressão não começa.</p></li>
-      <li class="etapa"><h3>Receba ou retire</h3><p>Pix, cartão ou o que for melhor para você.</p></li>
-    </ol>
-  </div>
-</section>
 
 <section class="secao secao--bruma" id="simulador" aria-labelledby="sim-titulo">
   <div class="container">

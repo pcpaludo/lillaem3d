@@ -236,6 +236,46 @@ def tabela_chaveiro():
     return linhas
 
 
+# ---------------------------------------------------------------- vaso montado no site
+
+VASO_PADRAO = "5-90-50-55-20"  # pétalas, torção, barriga, boca, altura
+
+
+def conta_vaso():
+    """Coeficientes do preço do vaso: a conta do simulador, com as gramas e horas medidas no fatiador."""
+    c, v = FAIXAS["custos"], FAIXAS["vaso"]
+    maquina_h = c["consumo_watts"] / 1000 * c["tarifa_kwh"] + c["impressora_reais"] / c["vida_util_horas"] + c["manutencao_por_hora"]
+    k, falhas = 1 + c["lucro_pct"] / 100, 1 + c["falhas_pct"] / 100
+    return {"g": v["gramas"], "h": v["horas"],
+            "r": [round(c["trabalho_pedido_min"] / 60 * c["hora_trabalho"] * k, 3), round(c["kg"]["pla"] / 1000 * falhas * k, 4), round(maquina_h * falhas * k, 4)]}
+
+
+def preco_vaso(n, torcao, barriga, boca, altura):
+    """Mesma conta de fonte/js/vaso.js, para o preço que aparece antes de o desenho ligar."""
+    b, m, r0 = barriga / 100, boca / 100, 4.5 * (altura / 20) ** .85
+    r1, r2 = r0 * (.96 + .8 * b), r0 * (.8 + .24 * b)
+    r3, f, c, k = r2 * (.98 + .7 * m), math.pi / n, math.cos(math.pi / n), .44 - .0275 * n
+    curva = lambda a, ma, z, mz, t: a * (1 - t) ** 2 * (1 + 2 * t) + ma * t * (1 - t) ** 2 + z * t * t * (3 - 2 * t) - mz * t * t * (1 - t)
+    volta = 0
+    for i in range(40):
+        v = (i + .5) / 40
+        r = (curva(r0, 1.25 * (r1 - r0), r1, 0, v / .4) if v < .4 else curva(r1, 0, r2, 0, (v - .4) / .36) if v < .76
+             else curva(r2, 0, r3, 1.25 * (r3 - r2), (v - .76) / .24))
+        q = 1 - k * (.62 + .38 * v * v * (3 - 2 * v))
+        d = (1 - q * q) / (2 * (1 - q * c))
+        volta += 2 * n * (r * (1 - d) - .063) * math.atan2(r * q * math.sin(f), r * q * c - r * d) / 40
+    p = conta_vaso()
+    g = p["g"][0] * volta * altura + p["g"][1] * r0 * r0
+    h = altura * (p["h"][0] + p["h"][1] * volta + p["h"][2] * n) + p["h"][3]
+    arred = FAIXAS["custos"]["arredondar_para"]
+    return math.ceil((p["r"][0] + p["r"][1] * g + p["r"][2] * h) / arred - 1e-9) * arred
+
+
+def dados_vaso(fotos, com_link):
+    """O que o vaso.js precisa saber: a conta, o WhatsApp e a imagem parada. com_link: a forma fica guardada no endereço."""
+    return {"zap": f"https://wa.me/{SITE['whatsapp']}", "conta": conta_vaso(), "parado": fotos.copiar("vaso/parado.webp"), "link": com_link}
+
+
 # ---------------------------------------------------------------- modelos
 
 def msg_peca(p):
@@ -382,6 +422,12 @@ class Montador:
         if nome == "tabela_chaveiro":
             cada = lambda v: f"{v:.2f}".replace(".", ",")
             return "\n".join(f'<tr><th scope="row">{n}</th><td>R$ {a} a {z}</td><td>R$ {cada(a / n)} a {cada(z / n)}</td></tr>' for n, a, z in tabela_chaveiro())
+        if nome == "dados_vaso":
+            return escape(json.dumps(dados_vaso(self.fotos, resto == "link"), ensure_ascii=False, separators=(",", ":")))
+        if nome == "preco_vaso":
+            return reais(preco_vaso(*map(int, (resto or VASO_PADRAO).split("-"))))
+        if nome == "vaso_parado":
+            return self.fotos.copiar("vaso/parado.webp")
         if nome == "dados_simulador":
             js = json.dumps(self.simulador, ensure_ascii=False, separators=(",", ":"))
             return f'<script type="application/json" id="dados-simulador">{js}</script>'
@@ -489,16 +535,19 @@ def principal():
     for arquivo in sorted((FONTE / "icones").glob("*")):
         shutil.copy(arquivo, SAIDA / arquivo.name)
     css = minificar_css(com_fontes(ler(FONTE / "css" / "lilla.css")))
-    js_site = ler(FONTE / "js" / "site.js")
-    js_sim = ler(FONTE / "js" / "simulador.js")
-    js_cores = ler(FONTE / "js" / "cores.js")
-    nomes = {
-        "css": f"/css/lilla.{hash_curto(css)}.css",
-        "js_site": f"/js/site.{hash_curto(js_site)}.js",
-        "js_sim": f"/js/simulador.{hash_curto(js_sim)}.js",
-        "js_cores": f"/js/cores.{hash_curto(js_cores)}.js",
+    # O vaso e o chaveiro usam a mesma base 3D: cada página leva um arquivo só, com as duas partes dentro.
+    base_3d = ler(FONTE / "js" / "palco3d.js")
+    com_base = lambda nome: "(() => {\n'use strict';\n" + base_3d + ler(FONTE / "js" / nome) + "})();\n"
+    arquivos = {
+        "css": ("css/lilla", css, "css"),
+        "js_site": ("js/site", ler(FONTE / "js" / "site.js"), "js"),
+        "js_sim": ("js/simulador", ler(FONTE / "js" / "simulador.js"), "js"),
+        "js_cores": ("js/cores", ler(FONTE / "js" / "cores.js"), "js"),
+        "js_vaso": ("js/vaso", com_base("vaso.js"), "js"),
     }
-    for chave, conteudo in (("css", css), ("js_site", js_site), ("js_sim", js_sim), ("js_cores", js_cores)):
+    nomes = {}
+    for chave, (caminho, conteudo, tipo) in arquivos.items():
+        nomes[chave] = f"/{caminho}.{hash_curto(conteudo)}.{tipo}"
         destino = SAIDA / nomes[chave].lstrip("/")
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(conteudo, encoding="utf-8")
@@ -523,7 +572,9 @@ def principal():
             "wa_padrao": wa(meta.get("mensagem") or SITE["msg_padrao"]),
             "css": nomes["css"],
             "js_site": nomes["js_site"],
-            "js_extra": "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in (("js_sim", "simulador"), ("js_cores", "cores")) if meta.get(campo) == "sim"),
+            "js_extra": "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in (("js_vaso", "vaso"), ("js_sim", "simulador"), ("js_cores", "cores")) if meta.get(campo) == "sim"),
+            "cor_tema": "#2A0A1A" if meta.get("topo") == "noite" else "#CDBADD",
+            "classe_topo": " topo--noite" if meta.get("topo") == "noite" else "",
             "robos": '<meta name="robots" content="noindex">' if meta.get("indexar") == "nao" else "",
             "classe_corpo": meta.get("classe", ""),
             "tipo_og": meta.get("tipo_og", "website"),

@@ -1,0 +1,31 @@
+<div class="palco__vaso" data-vaso-alvo>
+  <canvas class="palco__tela" role="img" aria-label="Vaso em 3D sobre a mesa da impressora, impresso camada por camada. Arraste para girar."></canvas>
+  <noscript><img class="palco__parado" src="{% vaso_parado %}" alt="Vaso lilás com pétalas torcidas, na mesa da impressora" width="760" height="760"></noscript>
+  <span class="cota" data-vaso-cota aria-hidden="true"><b></b></span>
+</div>
+<div class="etiqueta">
+  <p class="etiqueta__texto"><span class="etiqueta__nome">Seu vaso</span> <span class="etiqueta__ficha" data-vaso-ficha>20 cm, lilás</span></p>
+  <p class="etiqueta__preco" data-vaso-preco>{% preco_vaso %}</p>
+  <a class="botao botao--primario etiqueta__pedir" data-vaso-pedir href="{% wa Olá! Vim pelo site da Lilla em 3D e quero um vaso. %}">{% icone mensagem %}<span>Pedir<span class="etiqueta__resto"> este vaso</span></span></a>
+</div>
+<form class="monta" data-vaso-form aria-labelledby="monta-titulo">
+  <div class="monta__cabeca">
+    <{{titulo_monta}} class="monta__titulo" id="monta-titulo">{{nome_monta}}</{{titulo_monta}}>
+    <p class="monta__estado" data-vaso-estado role="status">Imprimindo o seu vaso, camada por camada.</p>
+  </div>
+  <div class="monta__forma">
+    <label class="regua">Pétalas <output>5</output><input type="range" name="n" min="3" max="9" step="1" value="5"></label>
+    <label class="regua">Torção <output>90°</output><input type="range" name="tw" min="0" max="180" step="5" value="90" data-un="°"></label>
+    <label class="regua">Barriga <output>50</output><input type="range" name="b" min="0" max="100" step="1" value="50"></label>
+    <label class="regua">Boca <output>55</output><input type="range" name="m" min="0" max="100" step="1" value="55"></label>
+    <label class="regua regua--larga">Altura <output>20 cm</output><input type="range" name="h" min="10" max="25" step="1" value="20" data-un=" cm"></label>
+  </div>
+  <fieldset class="monta__cores">
+    <legend>Cor <span data-vaso-cor>lilás</span></legend>
+    <div class="monta__tintas">{% paleta Lilás %}</div>
+  </fieldset>
+  <div class="monta__acoes">
+    <button class="botao monta__imprimir" type="button" data-vaso-imprimir>Imprimindo</button>
+    <button class="botao monta__outro" type="button" data-vaso-outro>Inventar outro</button>
+  </div>
+</form>
