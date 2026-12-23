@@ -62,7 +62,7 @@ Usam a mesma conta da calculadora de preços da Lilla (filamento, máquina, falh
 
 ## As partes em 3D
 
-WebGL2 puro, sem biblioteca: 19 KB no vaso e 9 KB no chaveiro. O desenho só roda enquanto aparece na tela e enquanto algo se mexe. Em computador sem placa de vídeo (aceleração desligada, acesso remoto) ou lento demais, a mesma impressão é desenhada num canvas comum, com a mesa e o cabeçote em imagem: muda forma, cor e nome do mesmo jeito. Sem JavaScript fica uma imagem parada. Quem desligou as animações do aparelho vê a peça pronta, e ela imprime se a pessoa apertar o botão. A cena usa medidas reais, e a mesa tem os 25,6 cm da impressora. A política de segurança do site barra script dentro do HTML, então tudo fica em arquivo.
+WebGL2 puro, sem biblioteca: 19 KB no vaso e 9 KB no chaveiro. O desenho só roda enquanto aparece na tela e enquanto algo se mexe. Em computador sem placa de vídeo (aceleração desligada, acesso remoto) ou lento demais, a mesma impressão é desenhada num canvas comum, com a mesa e o cabeçote em imagem: muda forma, cor e nome do mesmo jeito. Se o 3D demorar mais de 3 segundos para ligar, ou ligar e não desenhar nada, o desenho leve entra no lugar. Sem JavaScript fica uma imagem parada. **Antes de publicar mudança em `fonte/js`, rode `python3 fonte/ferramentas/vaso/conferir.py`:** ele abre o site como um cliente e confere se o vaso e o chaveiro aparecem. Quem desligou as animações do aparelho vê a peça pronta, e ela imprime se a pessoa apertar o botão. A cena usa medidas reais, e a mesa tem os 25,6 cm da impressora. A política de segurança do site barra script dentro do HTML, então tudo fica em arquivo.
 
 ## Regras do conteúdo
 

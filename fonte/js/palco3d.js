@@ -15,9 +15,10 @@ const abrirGL = tela => {
   return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : g.RENDERER)) ? null : g;
 };
 
-/* Compila tudo sem parar a página: pede a compilação e só pergunta o resultado quando estiver pronto. */
+/* Compila tudo sem parar a página: pede a compilação e só pergunta o resultado quando estiver pronto.
+   Passou de 3 segundos, desiste, e entra o desenho sem placa. */
 const compilar = (g, fontes) => new Promise((ok, erro) => {
-  const paralelo = g.getExtension('KHR_parallel_shader_compile');
+  const paralelo = g.getExtension('KHR_parallel_shader_compile'), comeco = performance.now();
   const feitos = Object.entries(fontes).map(([nome, [vs, fs]]) => {
     const p = g.createProgram(), partes = [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]].map(([tipo, texto]) => {
       const s = g.createShader(tipo);
@@ -31,7 +32,7 @@ const compilar = (g, fontes) => new Promise((ok, erro) => {
   });
   const espera = () => {
     if (g.isContextLost()) return erro(Error('contexto perdido'));
-    if (paralelo && feitos.some(f => !g.getProgramParameter(f.p, paralelo.COMPLETION_STATUS_KHR))) return setTimeout(espera, 24);
+    if (paralelo && feitos.some(f => !g.getProgramParameter(f.p, paralelo.COMPLETION_STATUS_KHR))) return performance.now() - comeco > 3000 ? erro(Error('demorou para compilar')) : setTimeout(espera, 24);
     const saida = {};
     for (const { nome, p, partes } of feitos) {
       if (!g.getProgramParameter(p, g.LINK_STATUS)) return erro(Error(nome + ': ' + partes.map(s => g.getShaderInfoLog(s)).join(' ') + g.getProgramInfoLog(p)));
@@ -82,11 +83,18 @@ const malhaGL = (g, prog, dados, tam, attrs, indices) => {
   return v;
 };
 
+/* O 3D ligou, mas saiu alguma coisa? Olha uma faixa de cima a baixo, no meio do canvas. */
+const vazio = tela => {
+  const g = tela.getContext('webgl2'), larg = 8, p = new Uint8Array(larg * tela.height * 4);
+  g.readPixels(Math.max(0, (tela.width - larg) >> 1), 0, larg, tela.height, g.RGBA, g.UNSIGNED_BYTE, p);
+  return !p.some(v => v);
+};
+
 /* Desenha só enquanto aparece na tela e enquanto algo se mexe. Se o aparelho não acompanha, baixa a
    resolução um pouco; se baixar não ajudou (celular em economia de bateria), volta para a boa. Se mesmo assim
    passar de 60 ms por quadro, chama troca(), que põe o desenho sem placa no lugar. */
 const animar = (tela, quadro, plano, troca) => {
-  let ve = false, antes = 0, pedido = 0, mudou = true, escala = 1, soma = 0, n = 0, media = 0, travado = !!plano;
+  let ve = false, antes = 0, pedido = 0, mudou = true, escala = 1, soma = 0, n = 0, media = 0, travado = !!plano, feitos = 0;
   const medida = { larg: 0, alt: 0 };
   const passo = t => {
     pedido = 0;
@@ -103,6 +111,7 @@ const animar = (tela, quadro, plano, troca) => {
     }
     if (!medida.larg || !medida.alt) return;
     const segue = quadro(dt, medida);
+    if (troca && (++feitos === 2 || feitos === 30) && vazio(tela)) return troca(); // nunca deixa o lugar vazio
     if (!travado && segue && cru < 900) { // mais que isso é a aba que ficou parada
       soma += Math.min(cru, 400);
       if (++n === 40 || soma > 1500) {
