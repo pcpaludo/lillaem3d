@@ -50,6 +50,12 @@ if (raiz) {
   const codigo = () => CAMPOS.map(c => quer[c]).join('-') + '-' + cor.id;
   const rotulo = (t, resto) => { botao.firstElementChild.textContent = t; botao.lastElementChild.textContent = resto || ''; };
   const diz = t => { if (estado.textContent !== t) estado.textContent = t; };
+  /* O endereço guarda o vaso. Espera a mão parar, porque o Safari bloqueia quem troca o endereço sem parar. */
+  let espera = 0;
+  const guarda = () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => { try { history.replaceState(null, '', '#' + codigo()); } catch (e) { /* fica o endereço de antes */ } }, 250);
+  };
   const mostra = () => {
     CAMPOS.forEach(c => {
       const i = form.elements[c], o = i.parentNode.querySelector('output');
@@ -64,7 +70,7 @@ if (raiz) {
     acha('[data-vaso-cor]').textContent = cor.nome;
     acha('[data-vaso-preco]').textContent = 'R$ ' + preco;
     pedir.href = dados.zap + '?text=' + encodeURIComponent('Olá! Montei este vaso no site da Lilla em 3D e quero um:\n' + link + '\n' + quer.h + ' cm de altura, cor ' + cor.nome + ', R$ ' + preco + '.');
-    if (dados.link && modo) history.replaceState(null, '', '#' + codigo());
+    if (dados.link && modo) guarda();
   };
   const fase = novo => {
     modo = raiz.dataset.modo = novo;

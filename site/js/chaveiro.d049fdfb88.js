@@ -150,7 +150,7 @@ if (raiz) {
 const acha = s => raiz.querySelector(s);
 const tela = acha('canvas'), campo = acha('[data-chaveiro-nome]'), pedir = acha('[data-chaveiro-pedir]');
 const dados = JSON.parse(raiz.dataset.chaveiro);
-const NB = 30, NL = 20, ALT = 20, EB = 3, EL = 2, NOME = 50, TAU = Math.PI * 2;
+const NB = 24, NL = 16, ALT = 20, EB = 3, EL = 2, NOME = 50, TAU = Math.PI * 2;
 const escolha = grupo => { const i = raiz.querySelector('input[name=' + grupo + ']:checked'); return { hex: i.value, nome: i.parentNode.textContent.trim().toLowerCase(), na: i.dataset.na }; };
 const limpo = () => campo.value.replace(/\s+/g, ' ').trim();
 let acorda = () => {}, novoNome = () => {}, desenha = false;
@@ -250,7 +250,7 @@ g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.clearColor(0, 0,
 const quadro = (dt, { larg: W, alt: H }) => {
 const pula = calmo || leve;
 let mexe = false;
-if (ate < NB + NL) { ate = Math.min(NB + NL, ate + dt * 17); mexe = true; }
+if (ate < NB + NL) { ate = Math.min(NB + NL, ate + dt * 14); mexe = true; }
 if (pula || Math.abs(larg - alvoLarg) < .05) alvoLarg = larg; else { alvoLarg += (larg - alvoLarg) * Math.min(1, dt * 9); mexe = true; }
 if (!pula && !solta) { T += dt; folga -= dt; if (folga > 0) mexe = true; }
 const bal = pula || solta ? 0 : Math.sin(T * .75) * .11 * macio(0, 2.5, folga);
