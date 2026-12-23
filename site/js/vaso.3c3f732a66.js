@@ -808,8 +808,6 @@ brilho.className = 'palco__brilho'; // o calor do bico na mesa, nas primeiras ca
 fio.className = 'palco__fio'; // o filamento, na cor do vaso
 cena.append(peca.mesa, peca.barra, brilho, folha, fio, peca.cabecote);
 let forma = '', fitas = 0, frias = 0, ultima = '', subiu = 0, grosso = false;
-CAMPOS.forEach(c => { suave[c] = quer[c]; });
-suave.dobra = 1;
 quadro = (dt, { larg, alt }) => {
 const antes = onda, mexe = avanca(dt), cam = camera(suave.h, sobe, larg, alt, alvo, tela), { q, R, n, k, tw } = ondeEsta(), d = folha.width / larg;
 const agora = [folha.width, larg, alt, cam.px, giro, ...CAMPOS.map(c => suave[c]), suave.dobra].map(v => v.toFixed(3)).join() + (calmo ? cor.id : ''); // sem movimento, a cor troca de uma vez
@@ -884,6 +882,7 @@ montar(g, troca).catch(e => { console.warn(e); troca(); });
 };
 CAMPOS.forEach(c => { quer[c] = +form.elements[c].value; });
 if (!dados.link || !doLink(location.hash)) mostra();
+Object.assign(suave, quer, { dobra: 1 }); // os dois desenhos partem daqui: sem isto a forma sai vazia e nada aparece
 imprime();
 requestAnimationFrame(() => setTimeout(ligar, 0));
 }
