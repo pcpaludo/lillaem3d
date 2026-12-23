@@ -1,4 +1,4 @@
-"""A forma do vaso da Lilla, em centímetros. É a mesma conta de fonte/js/vaso.js (GLSL).
+"""A forma do vaso da Lilla, em centímetros. É a mesma conta de fonte/js/vaso-forma.js e do GLSL em fonte/js/vaso.js.
 
 O corte do vaso é uma flor de pétalas redondas, como a da marca: cada pétala é um arco de
 círculo de verdade, então a parede tem a mesma espessura em volta toda.

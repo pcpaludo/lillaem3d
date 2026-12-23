@@ -35,7 +35,7 @@ Depois de qualquer mudança:
   - `dados/`: peças, cores, dúvidas e simulador.
   - `img/`: fotos em 4:5. `nicho-*.jpg` são as quadradas da estante da página inicial. `previa-foto` e `previa-modelo` são o par da comparação e precisam ter o mesmo enquadramento.
   - `capas/` e `icones/`: gerados por `ferramentas/capas/gerar.py`.
-  - `css/lilla.css`, `js/site.js`, `js/simulador.js`, `js/cores.js` (a peça que muda de cor), `js/vaso.js` e `js/chaveiro.js` (os desenhos em 3D, com a base comum em `js/palco3d.js`) e `fontes/` (Fraunces e DM Sans, com as licenças).
+  - `css/lilla.css`, `js/site.js`, `js/simulador.js`, `js/cores.js` (a peça que muda de cor), `js/vaso.js` e `js/chaveiro.js` (os desenhos em 3D, com a base comum em `js/palco3d.js`; o vaso usa também `js/vaso-forma.js`, a conta da forma, e `js/vaso2d.js`, o desenho para computador sem placa de vídeo) e `fontes/` (Fraunces e DM Sans, com as licenças).
 - `site/`: o site pronto. Não edite aqui, porque é refeito a cada build.
 - `fonte/instagram/`: artes do Instagram, reels e o gerador, no mesmo desenho do site. Tem um `LEIA.md` próprio.
 - `fonte/ferramentas/estudio/`: o estúdio que transforma foto de celular em foto de produto, com os recortes das peças. Tem um `LEIA.md` próprio.
@@ -62,7 +62,7 @@ Usam a mesma conta da calculadora de preços da Lilla (filamento, máquina, falh
 
 ## As partes em 3D
 
-WebGL2 puro, sem biblioteca: 12 KB no vaso e 6 KB no chaveiro. O desenho só roda enquanto aparece na tela e enquanto algo se mexe. Em aparelho sem placa de vídeo, ou sem JavaScript, fica uma imagem parada no mesmo lugar. A cena usa medidas reais, e a mesa tem os 25,6 cm da impressora. A política de segurança do site barra script dentro do HTML, então tudo fica em arquivo.
+WebGL2 puro, sem biblioteca: 19 KB no vaso e 9 KB no chaveiro. O desenho só roda enquanto aparece na tela e enquanto algo se mexe. Em computador sem placa de vídeo (aceleração desligada, acesso remoto) ou lento demais, a mesma impressão é desenhada num canvas comum, com a mesa e o cabeçote em imagem: muda forma, cor e nome do mesmo jeito. Sem JavaScript fica uma imagem parada. Quem desligou as animações do aparelho vê a peça pronta, e ela imprime se a pessoa apertar o botão. A cena usa medidas reais, e a mesa tem os 25,6 cm da impressora. A política de segurança do site barra script dentro do HTML, então tudo fica em arquivo.
 
 ## Regras do conteúdo
 

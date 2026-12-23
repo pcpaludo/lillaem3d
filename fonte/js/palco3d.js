@@ -1,16 +1,16 @@
 /* Lilla em 3D: base dos desenhos em 3D (vaso e chaveiro). WebGL2 puro, sem biblioteca.
-   O build junta este arquivo com vaso.js e com chaveiro.js, dentro de uma função só. */
+   O build junta este arquivo com os do vaso e com o do chaveiro, dentro de uma função só. */
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const linear = hex => [1, 3, 5].map(i => Math.pow(parseInt(hex.slice(i, i + 2), 16) / 255, 2.2));
 const limita = (x, a, b) => Math.min(b, Math.max(a, x));
 const macio = (a, b, x) => { x = limita((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 
-/* Aparelho sem placa de vídeo desenha 3D no processador e trava a página. Nele nada se anima sozinho:
-   fica a imagem parada, e o desenho só liga (aceitaLento) quando a pessoa mexe. */
-const abrirGL = (tela, aceitaLento) => {
-  const g = tela.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, failIfMajorPerformanceCaveat: !aceitaLento });
-  if (!g || aceitaLento) return g;
+/* Só aceita placa de vídeo de verdade. Sem ela, o 3D roda no processador e trava a página, então o desenho
+   é o de Canvas comum. */
+const abrirGL = tela => {
+  const g = tela.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true });
+  if (!g) return null;
   const info = g.getExtension('WEBGL_debug_renderer_info');
   return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : g.RENDERER)) ? null : g;
 };
@@ -83,9 +83,10 @@ const malhaGL = (g, prog, dados, tam, attrs, indices) => {
 };
 
 /* Desenha só enquanto aparece na tela e enquanto algo se mexe. Se o aparelho não acompanha, baixa a
-   resolução um pouco; se baixar não ajudou (celular em economia de bateria), volta para a boa. */
-const animar = (tela, quadro, leve) => {
-  let ve = false, antes = 0, pedido = 0, mudou = true, escala = 1, soma = 0, n = 0, media = 0, travado = leve;
+   resolução um pouco; se baixar não ajudou (celular em economia de bateria), volta para a boa. Se mesmo assim
+   passar de 60 ms por quadro, chama troca(), que põe o desenho sem placa no lugar. */
+const animar = (tela, quadro, plano, troca) => {
+  let ve = false, antes = 0, pedido = 0, mudou = true, escala = 1, soma = 0, n = 0, media = 0, travado = !!plano;
   const medida = { larg: 0, alt: 0 };
   const passo = t => {
     pedido = 0;
@@ -95,20 +96,21 @@ const animar = (tela, quadro, leve) => {
     if (mudou) {
       mudou = false;
       medida.larg = tela.clientWidth; medida.alt = tela.clientHeight;
-      const d = leve ? 1 : limita(devicePixelRatio || 1, 1.5, 2) * escala;
+      const d = plano ? limita(devicePixelRatio || 1, 1, 1.5) : limita(devicePixelRatio || 1, 1.5, 2) * escala;
       const cabe = Math.min(1, Math.sqrt(2.6e6 / Math.max(1, medida.larg * medida.alt * d * d)));
       const w = Math.round(medida.larg * d * cabe), h = Math.round(medida.alt * d * cabe);
       if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; }
     }
     if (!medida.larg || !medida.alt) return;
     const segue = quadro(dt, medida);
-    if (!travado && segue && cru < 250) {
-      soma += cru;
-      if (++n === 40) {
+    if (!travado && segue && cru < 900) { // mais que isso é a aba que ficou parada
+      soma += Math.min(cru, 400);
+      if (++n === 40 || soma > 1500) {
         const agora = soma / n;
         soma = n = 0;
         if (media) { if (agora > media * .88) { escala /= .75; travado = true; mudou = true; } media = 0; }
         else if (agora > 22 && escala > .6) { media = agora; escala *= .75; mudou = true; }
+        if (troca && agora > 60 && (travado || escala < .6)) return troca();
       }
     }
     if (segue) acorda();
@@ -161,3 +163,12 @@ vec3 estudio(vec3 r){
 vec3 tom(vec3 x){return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
 vec3 filme(vec3 x){x*=.92;float m=max(max(x.r,x.g),max(x.b,1e-4));return pow(clamp(mix(tom(x),x*tom(vec3(m)).r/m,.62),0.,1.),vec3(1./2.2));}
 `;
+
+/* A mesma cor de filme(), para os desenhos sem placa de vídeo. O clareado do fim vem de uma tabela, porque isto roda milhares de vezes por quadro. */
+const CLAREIA = Uint8Array.from({ length: 1025 }, (_, i) => Math.round(255 * Math.pow(i / 1024, 1 / 2.2)));
+const tomDe = v => (v * (2.51 * v + .03)) / (v * (2.43 * v + .59) + .14);
+const tinta = (r, g, b) => {
+  r *= .92; g *= .92; b *= .92;
+  const m = Math.max(r, g, b, 1e-4), k = .62 * tomDe(m) / m, f = c => CLAREIA[Math.round(1024 * limita(tomDe(c) * .38 + c * k, 0, 1))];
+  return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')';
+};

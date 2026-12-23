@@ -264,7 +264,7 @@ def conta_vaso():
 
 
 def preco_vaso(n, torcao, barriga, boca, altura):
-    """Mesma conta de fonte/js/vaso.js, para o preço que aparece antes de o desenho ligar."""
+    """Mesma conta de fonte/js/vaso-forma.js, para o preço que aparece antes de o desenho ligar."""
     b, m, r0 = barriga / 100, boca / 100, 4.5 * (altura / 20) ** .85
     r1, r2 = r0 * (.96 + .8 * b), r0 * (.8 + .24 * b)
     r3, f, c, k = r2 * (.98 + .7 * m), math.pi / n, math.cos(math.pi / n), .44 - .0275 * n
@@ -291,8 +291,10 @@ def faixa_vaso():
 
 
 def dados_vaso(fotos, com_link):
-    """O que o vaso.js precisa saber: a conta, o WhatsApp e a imagem parada. com_link: a forma fica guardada no endereço."""
-    return {"zap": f"https://wa.me/{SITE['whatsapp']}", "conta": conta_vaso(), "parado": fotos.copiar("vaso/parado.webp"), "link": com_link}
+    """O que o vaso.js precisa saber: a conta, o WhatsApp e os recortes para quem está sem placa de vídeo. com_link: a forma fica guardada no endereço."""
+    recortes = json.loads((FONTE / "dados" / "vaso2d.json").read_text(encoding="utf-8"))  # feito por ferramentas/vaso/fotos.py
+    return {"zap": f"https://wa.me/{SITE['whatsapp']}", "conta": conta_vaso(), "link": com_link,
+            **{n: {"url": fotos.copiar(f"vaso/{n}.webp"), **recortes[n]} for n in ("mesa", "barra", "cabecote")}}
 
 
 # ---------------------------------------------------------------- modelos
@@ -455,7 +457,7 @@ class Montador:
         if nome == "dados_vaso":
             return escape(json.dumps(dados_vaso(self.fotos, resto == "link"), ensure_ascii=False, separators=(",", ":")))
         if nome == "dados_chaveiro":
-            return escape(json.dumps({"zap": f"https://wa.me/{SITE['whatsapp']}", "parado": self.fotos.copiar("chaveiro/parado.webp")}, separators=(",", ":")))
+            return escape(json.dumps({"zap": f"https://wa.me/{SITE['whatsapp']}"}, separators=(",", ":")))
         if nome == "chaveiro_parado":
             return self.fotos.copiar("chaveiro/parado.webp")
         if nome == "preco_vaso":
@@ -580,13 +582,13 @@ def principal():
     css = minificar_css(com_fontes(ler(FONTE / "css" / "lilla.css")))
     # O vaso e o chaveiro usam a mesma base 3D: cada página leva um arquivo só, com as duas partes dentro.
     base_3d = ler(FONTE / "js" / "palco3d.js")
-    com_base = lambda nome: enxugar_js("(() => {\n'use strict';\n" + base_3d + ler(FONTE / "js" / nome) + "})();\n")
+    com_base = lambda *nomes: enxugar_js("(() => {\n'use strict';\n" + base_3d + "".join(ler(FONTE / "js" / n) for n in nomes) + "})();\n")
     arquivos = {
         "css": ("css/lilla", css, "css"),
         "js_site": ("js/site", ler(FONTE / "js" / "site.js"), "js"),
         "js_sim": ("js/simulador", ler(FONTE / "js" / "simulador.js"), "js"),
         "js_cores": ("js/cores", ler(FONTE / "js" / "cores.js"), "js"),
-        "js_vaso": ("js/vaso", com_base("vaso.js"), "js"),
+        "js_vaso": ("js/vaso", com_base("vaso-forma.js", "vaso2d.js", "vaso.js"), "js"),
         "js_chaveiro": ("js/chaveiro", com_base("chaveiro.js"), "js"),
     }
     nomes = {}

@@ -18,9 +18,9 @@ A página inicial e `/vaso/` deixam a pessoa escolher pétalas, torção, barrig
 
 ## Arquivos
 
-- `forma.py`: a conta da forma, em centímetros. É a mesma de `fonte/js/vaso.js`. Mudou uma, mude a outra e o `preco_vaso` do `fonte/build.py`.
+- `forma.py`: a conta da forma, em centímetros. É a mesma de `fonte/js/vaso-forma.js`. Mudou uma, mude a outra e o `preco_vaso` do `fonte/build.py`.
 - `vaso_stl.py`: do código para o arquivo de impressão. Já desfaz o espelhamento entre a tela e a mesa.
-- `fotos.py`: tira as imagens paradas com o próprio desenho do site (prateleira de `/vaso/`, imagem da vitrine e as reservas para aparelho sem placa de vídeo).
+- `fotos.py`: tira as imagens paradas com o próprio desenho do site (prateleira de `/vaso/`, imagem da vitrine, a reserva para página sem JavaScript e os recortes da mesa e do cabeçote, que o `vaso2d.js` usa em computador sem placa de vídeo). Mudou a mesa, o cabeçote ou a luz no `vaso.js`, rode `fotos.py recortes`.
 
 ## O que já foi conferido (23/12/2026)
 

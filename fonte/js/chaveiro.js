@@ -1,15 +1,18 @@
 /* Lilla em 3D: o chaveiro com nome. A pessoa escreve, escolhe duas cores e vê a peça em camadas de verdade:
-   3 mm de base e 2 mm de letra, como sai da impressora. Medidas em milímetros. */
+   3 mm de base e 2 mm de letra, como sai da impressora. Medidas em milímetros.
+   Com placa de vídeo, o desenho é em 3D (montar). Sem ela, as mesmas camadas saem num canvas comum (semPlaca). */
 
 const raiz = document.querySelector('[data-chaveiro]');
 if (raiz) {
   const acha = s => raiz.querySelector(s);
-  const tela = acha('canvas'), campo = acha('[data-chaveiro-nome]'), pedir = acha('[data-chaveiro-pedir]');
+  let tela = acha('canvas');
+  const campo = acha('[data-chaveiro-nome]'), pedir = acha('[data-chaveiro-pedir]');
   const dados = JSON.parse(raiz.dataset.chaveiro);
   const NB = 24, NL = 16, ALT = 20, EB = 3, EL = 2, NOME = 50, TAU = Math.PI * 2;
   const escolha = grupo => { const i = raiz.querySelector('input[name=' + grupo + ']:checked'); return { hex: i.value, nome: i.parentNode.textContent.trim().toLowerCase(), na: i.dataset.na }; };
   const limpo = () => campo.value.replace(/\s+/g, ' ').trim();
-  let acorda = () => {}, novoNome = () => {}, desenha = false;
+  let acorda = () => {}, novoNome = () => {}, quadro;
+  let larg = 50, alvoLarg = 50, ate = calmo ? NB + NL : 0, ix = -.30, iy = -.60, sx = ix, sy = iy, solta = false, T = 0, folga = 16;
 
   const pede = () => {
     const n = limpo(), b = escolha('base'), l = escolha('letra');
@@ -20,10 +23,45 @@ if (raiz) {
   raiz.addEventListener('submit', e => e.preventDefault());
   raiz.addEventListener('input', e => {
     pede();
-    if (!desenha) ligar(true);
     if (e.target === campo) novoNome(); else acorda();
   });
 
+  /* ---------- igual nos dois desenhos ---------- */
+  const PX = 512, MM = ALT / PX; // a folha onde o nome é escrito
+  const mede = x => {
+    const txt = limpo() || campo.placeholder, letra = t => '600 ' + t + 'px Fraunces, Georgia, serif';
+    x.font = letra(PX * .64);
+    const cheia = x.measureText(txt).width * MM, corpo = PX * .64 * Math.min(1, NOME / cheia), tw = Math.min(NOME, cheia); // nome comprido: a letra diminui
+    larg = Math.max(32, tw + 17.5);
+    if (!calmo) ate = Math.min(ate, NB - 3);
+    folga = 12;
+    return { txt, fonte: letra(corpo), x: 11 / MM + (larg - 17.5 - tw) / 2 / MM, y: PX * .5 + corpo * .335 };
+  };
+  const avanca = dt => {
+    let mexe = false;
+    if (ate < NB + NL) { ate = Math.min(NB + NL, ate + dt * 14); mexe = true; }
+    if (calmo || Math.abs(larg - alvoLarg) < .05) alvoLarg = larg; else { alvoLarg += (larg - alvoLarg) * Math.min(1, dt * 9); mexe = true; }
+    if (!calmo && !solta) { T += dt; folga -= dt; if (folga > 0) mexe = true; }
+    const bal = calmo || solta ? 0 : Math.sin(T * .75) * .11 * macio(0, 2.5, folga), k = calmo ? 1 : Math.min(1, dt * 7);
+    if (Math.abs(ix + bal - sx) + Math.abs(iy - sy) > .0006) mexe = true;
+    sx += (ix + bal - sx) * k; sy += (iy - sy) * k;
+    return mexe || solta;
+  };
+  const olhar = (W, H) => { // tamanho na tela e para onde vão os lados da peça
+    const ca = Math.cos(sx), sa = Math.sin(sx), cb = Math.cos(sy), sb = Math.sin(sy);
+    return { px: Math.min(W / (alvoLarg + 27), H / (ALT + 22)), lado: 2.25 * ca, R: [ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca] };
+  };
+  const ARGOLA = { d: [-.928, .359, .100], e: [.100, -.020, .995], raio: 8.8 };
+  const liga = troca => { // sem troca, já é o desenho sem placa
+    acorda = animar(tela, quadro, !troca, troca);
+    arrastar(tela, (dx, dy) => { ix = limita(ix + dx * .006, -1, 1); iy = limita(iy + dy * .006, -1.1, .05); acorda(); }, p => { solta = p; folga = 8; acorda(); });
+    raiz.pose = (a, b, c) => { ix = sx = a; iy = sy = b; ate = c === undefined ? NB + NL : c; folga = 0; T = 0; alvoLarg = larg; quadro(.0001, { larg: tela.clientWidth, alt: tela.clientHeight }); };
+    raiz.classList.add('viva');
+    novoNome();
+    if (document.fonts) document.fonts.load('600 40px Fraunces').then(() => novoNome(), () => {});
+  };
+
+  /* ---------- em 3D ---------- */
   const CAMADAS_V = `
 in vec2 a;uniform mat4 uM;uniform vec2 uTam;uniform float uSombra;out vec2 vX;flat out float vI;
 void main(){
@@ -77,7 +115,7 @@ void main(){
   o=vec4(filme(c),1.);
 }`;
 
-  const montar = async (g, leve) => {
+  const montar = async (g, troca) => {
     const P = await compilar(g, { camadas: [CAMADAS_V, CAMADAS_F], aro: [ARO_V, ARO_F] });
     const folha = malhaGL(g, P.camadas, [-1, -1, 1, -1, -1, 1, 1, 1], 2, [['a', 2, 0]]);
     const A = 72, B = 14, ap = [], ai = [];
@@ -85,46 +123,28 @@ void main(){
     for (let i = 0; i < A; i++) for (let j = 0; j < B; j++) { const p = i * (B + 1) + j, q = p + B + 1; ai.push(p, q, p + 1, p + 1, q, q + 1); }
     const aro = malhaGL(g, P.aro, ap, 2, [['a', 2, 0]], ai);
     const tex = g.createTexture(), papel = document.createElement('canvas'), x = papel.getContext('2d');
-    let larg = 50, alvoLarg = 50, ate = calmo || leve ? NB + NL : 0, ix = -.30, iy = -.60, sx = ix, sy = iy, solta = false, T = 0, folga = 16;
 
     novoNome = () => {
-      const txt = limpo() || campo.placeholder, px = 512, mm = ALT / px, letra = t => '600 ' + t + 'px Fraunces, Georgia, serif';
-      x.font = letra(px * .64);
-      const cheia = x.measureText(txt).width * mm, corpo = px * .64 * Math.min(1, NOME / cheia), fonte = letra(corpo), tw = Math.min(NOME, cheia); // nome comprido: a letra diminui
-      larg = Math.max(32, tw + 17.5);
-      papel.width = Math.min(3072, Math.round(larg / mm)); papel.height = px;
-      x.fillStyle = '#000'; x.fillRect(0, 0, papel.width, px);
+      const m = mede(x);
+      papel.width = Math.min(3072, Math.round(larg / MM)); papel.height = PX;
+      x.fillStyle = '#000'; x.fillRect(0, 0, papel.width, PX);
       if ('filter' in x) x.filter = 'blur(2.4px)';
-      x.fillStyle = '#fff'; x.font = fonte; x.textBaseline = 'alphabetic';
-      const cabe = papel.width * mm / larg;
-      x.save(); x.scale(cabe, 1);
-      x.fillText(txt, 11 / mm + (larg - 17.5 - tw) / 2 / mm, px * .5 + corpo * .335);
+      x.fillStyle = '#fff'; x.font = m.fonte; x.textBaseline = 'alphabetic';
+      x.save(); x.scale(papel.width * MM / larg, 1);
+      x.fillText(m.txt, m.x, m.y);
       x.restore();
       g.bindTexture(g.TEXTURE_2D, tex);
       g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, papel);
       g.generateMipmap(g.TEXTURE_2D);
       [[g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]].forEach(([k, v]) => g.texParameteri(g.TEXTURE_2D, k, v));
-      if (!calmo && !leve) ate = Math.min(ate, NB - 3);
-      folga = 12;
       acorda();
     };
 
     g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.clearColor(0, 0, 0, 0);
-    const quadro = (dt, { larg: W, alt: H }) => {
-      const pula = calmo || leve;
-      let mexe = false;
-      if (ate < NB + NL) { ate = Math.min(NB + NL, ate + dt * 14); mexe = true; }
-      if (pula || Math.abs(larg - alvoLarg) < .05) alvoLarg = larg; else { alvoLarg += (larg - alvoLarg) * Math.min(1, dt * 9); mexe = true; }
-      if (!pula && !solta) { T += dt; folga -= dt; if (folga > 0) mexe = true; }
-      const bal = pula || solta ? 0 : Math.sin(T * .75) * .11 * macio(0, 2.5, folga);
-      const k = pula ? 1 : Math.min(1, dt * 7);
-      if (Math.abs(ix + bal - sx) + Math.abs(iy - sy) > .0006) mexe = true;
-      sx += (ix + bal - sx) * k; sy += (iy - sy) * k;
-      const D = 260, px = Math.min(W / (alvoLarg + 27), H / (ALT + 22)), f = px * 2 * D / H, prop = W / H;
-      const ca = Math.cos(sx), sa = Math.sin(sx), cb = Math.cos(sy), sb = Math.sin(sy);
-      const R = [ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca], n = 10, F = 800; // colunas x, y e z
+    quadro = (dt, { larg: W, alt: H }) => {
+      const mexe = avanca(dt), { px, lado, R } = olhar(W, H), D = 260, f = px * 2 * D / H, prop = W / H, n = 10, F = 800; // em R, as colunas x, y e z
       const col = (a, b, c, w) => [f / prop * a, f * b, (F + n) / (n - F) * c + (w ? 2 * F * n / (n - F) : 0), -c];
-      const comum = { uM: new Float32Array([...col(R[0], R[1], R[2]), ...col(R[3], R[4], R[5]), ...col(R[6], R[7], R[8]), ...col(5 * ca * .45, 0, -D, 1)]), uTam: [larg, ALT],
+      const comum = { uM: new Float32Array([...col(R[0], R[1], R[2]), ...col(R[3], R[4], R[5]), ...col(R[6], R[7], R[8]), ...col(lado, 0, -D, 1)]), uTam: [larg, ALT],
         uAte: ate >= NB + NL ? 999 : ate, uCB: linear(escolha('base').hex), uCL: linear(escolha('letra').hex), uV: [R[2], R[5], R[8]], uT: 0, uSombra: 0 };
       g.viewport(0, 0, tela.width, tela.height); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
       g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex);
@@ -134,31 +154,86 @@ void main(){
       if (comAro) anel(-1);
       usar(g, P.camadas, comum); g.bindVertexArray(folha); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, NB + NL);
       if (comAro) anel(1);
-      return mexe || solta;
+      return mexe;
     };
-    acorda = animar(tela, quadro, leve);
-    arrastar(tela, (dx, dy) => { ix = limita(ix + dx * .006, -1, 1); iy = limita(iy + dy * .006, -1.1, .05); acorda(); }, p => { solta = p; folga = 8; acorda(); });
-    raiz.pose = (a, b, c) => { ix = sx = a; iy = sy = b; ate = c === undefined ? NB + NL : c; folga = 0; T = 0; alvoLarg = larg; quadro(.0001, { larg: tela.clientWidth, alt: tela.clientHeight }); };
-    raiz.classList.add('viva');
-    novoNome();
-    if (document.fonts) document.fonts.load('600 40px Fraunces').then(() => novoNome(), () => {});
+    liga(troca);
   };
 
-  const parado = () => {
-    if (acha('.chaveiro__parado')) return;
-    const i = new Image();
-    i.className = 'chaveiro__parado'; i.alt = ''; i.decoding = 'async'; i.src = dados.parado;
-    tela.parentNode.appendChild(i);
+  /* ---------- sem placa de vídeo: as mesmas camadas, uma por cima da outra ---------- */
+  const semPlaca = () => {
+    const outra = tela.cloneNode(false), x = outra.getContext('2d'); // canvas que já pediu WebGL não aceita outro desenho
+    if (!x) return;
+    tela.replaceWith(outra);
+    tela = outra;
+    let nome, placa, maiores;
+    const chapa = sobra => { // a base com o furo da argola, com o meio em 0
+      const p = new Path2D(), w = larg / 2 + sobra, h = ALT / 2 + sobra, r = 4.6 + sobra;
+      p.moveTo(-w + r, -h); p.arcTo(w, -h, w, h, r); p.arcTo(w, h, -w, h, r); p.arcTo(-w, h, -w, -h, r); p.arcTo(-w, -h, w, -h, r); p.closePath();
+      if (!sobra) { p.moveTo(-larg / 2 + 8, 0); p.arc(-larg / 2 + 5.6, 0, 2.4, 0, TAU); }
+      return p;
+    };
+    novoNome = () => { nome = mede(x); placa = chapa(0); maiores = Array.from({ length: 20 }, (_, i) => chapa(i * .62 - 3)); acorda(); };
+    quadro = (dt, { larg: W, alt: H }) => {
+      const mexe = avanca(dt), { px, lado, R } = olhar(W, H), d = tela.width / W, k = px * d;
+      const plano = (z, dx = 0, dy = 0) => x.setTransform(k * R[0], -k * R[1], -k * R[3], k * R[4], d * W / 2 + k * (R[6] * z + lado + dx), d * H / 2 - k * (R[7] * z + dy));
+      const tom = (c, f, h = 0) => tinta(...c.map((v, i) => (v * f + .012) * (1 - h) + [1.9, .52, .13][i] * h));
+      const cb = linear(escolha('base').hex), cl = linear(escolha('letra').hex), claro = 1 + 1.6 * Math.max(0, sx);
+      const escreve = () => { x.scale(MM, MM); x.translate(-larg / 2 / MM, -PX / 2); x.font = nome.fonte; x.textBaseline = 'alphabetic'; x.fillText(nome.txt, nome.x, nome.y); };
+      const argola = cima => { // metade passa por baixo da peça, metade por cima
+        const { d: A, e: B, raio } = ARGOLA, C = [-larg / 2 + 5.6 + A[0] * raio, A[1] * raio, 1.6 + A[2] * raio];
+        x.setTransform(d, 0, 0, d, 0, 0); x.beginPath();
+        for (let i = 0, liga = false; i <= 96; i++) {
+          const c = Math.cos(i / 96 * TAU) * raio, s = Math.sin(i / 96 * TAU) * raio, [X, Y, Z] = C.map((v, j) => v + c * A[j] + s * B[j]), ve = (Z - 1.5) * cima >= -.4;
+          if (ve) { const u = W / 2 + px * (R[0] * X + R[3] * Y + R[6] * Z + lado), v = H / 2 - px * (R[1] * X + R[4] * Y + R[7] * Z); if (liga) x.lineTo(u, v); else x.moveTo(u, v); }
+          liga = ve;
+        }
+        x.lineJoin = 'round'; x.lineCap = 'butt';
+        for (const [l, c] of [[1.75, '#544E5B'], [1.4, '#8F8A97'], [.85, '#C9C5D0'], [.3, '#FBFAFE']]) { x.lineWidth = l * px; x.strokeStyle = c; x.stroke(); }
+      };
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, tela.width, tela.height);
+      x.fillStyle = 'rgba(30,8,20,.029)'; plano(-7, 3, -5); for (const p of maiores) x.fill(p);
+      const cheias = Math.floor(ate), parte = ate - cheias;
+      if (ate > NB) argola(-1);
+      for (let i = 0; i <= Math.min(cheias, NB + NL - 1); i++) {
+        const L = i >= NB, z = L ? EB + (i - NB + 1) / NL * EL : (i + 1) / NB * EB, topo = i === NB - 1 || i === NB + NL - 1 || i >= cheias - 1, c = L ? cl : cb;
+        x.save(); plano(z);
+        if (i === cheias) { x.beginPath(); x.rect(-larg / 2 - 1, -ALT, parte * (larg + 2), ALT * 2); x.clip(); }
+        if (ate < NB + NL && i >= cheias - 1) { // o plástico que acabou de sair ainda está quente
+          const g = x.createLinearGradient(-larg / 2 + parte * larg - 16, 0, -larg / 2 + parte * larg + (i === cheias ? 0 : 16), 0);
+          g.addColorStop(0, tom(c, 1.32)); g.addColorStop(i === cheias ? 1 : .5, tom(c, 1.32, i === cheias ? .75 : .3)); if (i < cheias) g.addColorStop(1, tom(c, 1.32));
+          x.fillStyle = g;
+        } else if (topo) {
+          const g = x.createLinearGradient(-larg * .4, -ALT * .8, larg * .4, ALT * .8);
+          g.addColorStop(0, tom(c, 1.48)); g.addColorStop(1, tom(c, 1.22));
+          x.fillStyle = g;
+        } else x.fillStyle = tom(c, (i % 2 ? .27 : .17) * claro);
+        if (L) escreve(); else x.fill(placa, 'evenodd');
+        if (i === NB - 1) { // a beirada da base pega luz, e a letra faz sombra nela
+          x.lineWidth = .3; x.strokeStyle = 'rgba(255,255,255,.30)'; x.stroke(placa);
+          if (ate > NB) { x.clip(placa, 'evenodd'); x.fillStyle = 'rgba(30,8,20,.13)'; const forca = Math.min(1, (ate - NB) / NL); for (let s = 1; s <= 5; s++) { plano(z, .21 * s * forca, -.29 * s * forca); escreve(); } }
+        }
+        x.restore();
+      }
+      if (ate > NB) argola(1);
+      return mexe;
+    };
+    liga();
   };
-  const ligar = aceitaLento => {
-    if (desenha) return;
-    const g = abrirGL(tela, false) || (aceitaLento && abrirGL(tela, true));
-    if (!g) return parado();
-    desenha = true;
-    tela.addEventListener('webglcontextlost', e => e.preventDefault(), { once: true });
-    tela.addEventListener('webglcontextrestored', () => montar(g, !!aceitaLento).catch(parado), { once: true });
-    montar(g, !!aceitaLento).then(() => { const p = acha('.chaveiro__parado'); if (p) p.remove(); }, e => { console.warn(e); parado(); });
+  const ligar = () => {
+    const g = abrirGL(tela);
+    if (!g) return semPlaca();
+    let trocou = false;
+    const troca = () => {
+      if (trocou) return;
+      trocou = true;
+      semPlaca();
+      const solta = g.getExtension('WEBGL_lose_context');
+      if (solta) solta.loseContext(); // libera a memória da placa
+    };
+    tela.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => { if (g.isContextLost()) troca(); }, 3000); });
+    tela.addEventListener('webglcontextrestored', () => { if (!trocou) montar(g, troca).catch(troca); }, { once: true });
+    montar(g, troca).catch(e => { console.warn(e); troca(); });
   };
   pede();
-  requestAnimationFrame(() => setTimeout(() => ligar(false), 0));
+  requestAnimationFrame(() => setTimeout(ligar, 0));
 }

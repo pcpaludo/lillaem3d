@@ -3,7 +3,9 @@
 
 Uso:  python3 fonte/build.py && python3 fonte/ferramentas/vaso/fotos.py [nome ...]
 Precisa de: pip install playwright pillow, e do Chrome. Os vasos prontos estão em fonte/dados/vasos.json.
-Sai em fonte/img/vaso/: parado.webp (aparelho sem placa de vídeo) e um arquivo por vaso pronto.
+Sai em fonte/img/vaso/: parado.webp (página sem JavaScript e capas) e um arquivo por vaso pronto.
+"recortes" faz mesa.webp, barra.webp e cabecote.webp, que o vaso2d.js usa em computador sem placa de vídeo, e
+fonte/dados/vaso2d.json, com o ponto e a escala de cada um.
 "chaveiro" faz fonte/img/chaveiro/parado.webp.
 "conjunto" faz fonte/img/vaso-conjunto.jpg (4:5), a imagem da vitrine de peças, com três vasos na mesma escala.
 """
@@ -42,6 +44,18 @@ TIRA = """async ([codigo, larg, alt, modo, giro, sobe, so, alvoL, alvoA]) => {
 }"""
 
 
+# Mesa, barra e cabeçote, cada um sozinho, com o ponto que serve de referência e quantos pontos de tela tem um decímetro ali
+RECORTE = """async ([oQue, larg, alt, cima]) => {
+  const v = document.querySelector('[data-vaso]'), a = v.querySelector('[data-vaso-alvo]'), t = v.querySelector('canvas');
+  a.style.cssText = 'position:fixed;left:0;top:0;width:800px;height:760px;min-height:0;margin:0';
+  t.style.cssText = `top:${-cima}px;left:${(800 - larg) / 2}px;width:${larg}px;height:${alt}px;-webkit-mask:none;mask:none`;
+  if (location.hash !== '#5-90-50-55-20-lilas') { location.hash = '5-90-50-55-20-lilas'; await new Promise(r => setTimeout(r, 300)); }
+  let onde;
+  for (let i = 0; i < 2; i++) { t.width = larg * 2; t.height = alt * 2; onde = v.pose('imprimindo', .001, -1.5708, .245, oQue)[oQue]; }
+  return [t.toDataURL('image/png'), onde];
+}"""
+
+
 class Quieto(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -76,7 +90,7 @@ async def principal(quais):
         pg = await nav.new_page(viewport={"width": 1300, "height": 1100}, reduced_motion="reduce")
         await pg.add_init_script(FORCA)
         await pg.goto(f"http://127.0.0.1:{srv.server_port}/vaso/")
-        await pg.wait_for_function("() => !!document.querySelector('[data-vaso]').pose", timeout=60000)
+        await pg.wait_for_function("() => document.querySelector('[data-vaso]').classList.contains('viva')", timeout=60000)
         await pg.wait_for_timeout(500)
         for nome, codigo, larg, alt, modo, giro, sobe, so, final, alvo_l, alvo_a in lista:
             if quais and nome not in quais:
@@ -85,6 +99,25 @@ async def principal(quais):
             im = Image.open(io.BytesIO(base64.b64decode(url.split(",")[1])))
             im.resize((final, round(final * alt / larg)), Image.LANCZOS).save(SAIDA / f"{nome}.webp", quality=74 if nome == "parado" else 82, method=6)
             print(nome, codigo, (SAIDA / f"{nome}.webp").stat().st_size // 1024, "KB", flush=True)
+        if not quais or "recortes" in quais:
+            medidas = {}
+            for nome, larg, alt, cima, lado in (("mesa", 1040, 860, 0, 1000), ("barra", 1300, 860, 60, 640), ("cabecote", 400, 1010, 250, 0)):
+                url, onde = await pg.evaluate(RECORTE, [nome, larg, alt, cima])
+                im = Image.open(io.BytesIO(base64.b64decode(url.split(",")[1])))
+                x0, y0, x1, y1 = im.getbbox()
+                if nome == "cabecote":  # sem o fio, que a página desenha na cor do vaso
+                    alfa = im.getchannel("A")
+                    y0 = next(y for y in range(im.height) if (c := alfa.crop((0, y, im.width, y + 1)).getbbox()) and c[2] - c[0] > 100)
+                im = im.crop((x0, y0, x1, y1))
+                r = min(1, lado / im.width) if lado else .8  # quanto encolhe
+                im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+                im.save(SAIDA / f"{nome}.webp", quality=80, alpha_quality=80, method=6)
+                k = 2 * r
+                medidas[nome] = {"x": round(onde[0] * k - x0 * r, 1), "y": round(onde[1] * k - y0 * r, 1), "px": round(onde[2] * k, 2)}
+                if len(onde) > 3:
+                    medidas[nome]["alto"] = round(onde[3] * k, 1)
+                print(nome, im.size, medidas[nome], (SAIDA / f"{nome}.webp").stat().st_size // 1024, "KB", flush=True)
+            (FONTE / "dados" / "vaso2d.json").write_text(json.dumps(medidas, indent=2) + "\n", encoding="utf-8")
         if not quais or "conjunto" in quais:
             W, H, L, A = 1200, 1500, 900, 1300
             fundo = papel(W, H).convert("RGBA")
@@ -102,7 +135,7 @@ async def principal(quais):
             print("conjunto")
         if not quais or "chaveiro" in quais:
             await pg.goto(f"http://127.0.0.1:{srv.server_port}/brindes/")
-            await pg.wait_for_function("() => !!document.querySelector('[data-chaveiro]').pose", timeout=60000)
+            await pg.wait_for_function("() => document.querySelector('[data-chaveiro]').classList.contains('viva')", timeout=60000)
             await pg.wait_for_timeout(600)
             url = await pg.evaluate("""() => { const v = document.querySelector('[data-chaveiro]'), t = v.querySelector('canvas');
               t.style.cssText = 'position:fixed;left:0;top:0;width:900px;height:562px;z-index:99'; t.width = 1800; t.height = 1124;

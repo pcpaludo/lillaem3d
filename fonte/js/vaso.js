@@ -1,14 +1,14 @@
 /* Lilla em 3D: o vaso que a pessoa monta. Ela mexe na forma, vê a prévia, dá o ok e ele se imprime.
-   A forma é a mesma conta de fonte/ferramentas/vaso/forma.py, que faz o arquivo para a impressora.
-   Medidas em decímetros: 20 cm de altura são 2.0, e a mesa tem os 25,6 cm da impressora. */
+   Com placa de vídeo, o desenho é em 3D (montar). Sem ela, é o de vaso2d.js, que imprime do mesmo jeito. */
 
 const raiz = document.querySelector('[data-vaso]');
 if (raiz) {
   const acha = s => raiz.querySelector(s);
-  const tela = acha('canvas'), alvo = acha('[data-vaso-alvo]'), cota = acha('[data-vaso-cota]'), form = acha('[data-vaso-form]');
+  let tela = acha('canvas');
+  const alvo = acha('[data-vaso-alvo]'), cota = acha('[data-vaso-cota]'), form = acha('[data-vaso-form]');
   const botao = acha('[data-vaso-imprimir]'), estado = acha('[data-vaso-estado]'), pedir = acha('[data-vaso-pedir]');
   const dados = JSON.parse(raiz.dataset.vaso);
-  const CAMPOS = ['n', 'tw', 'b', 'm', 'h'], VOLTAS = 36, PASSO = 1 / VOLTAS, TAU = Math.PI * 2, MESA = 1.28;
+  const CAMPOS = ['n', 'tw', 'b', 'm', 'h'];
   const cores = [...form.querySelectorAll('input[name=cor]')].map(i => ({
     campo: i, hex: i.value, nome: i.parentNode.textContent.trim().toLowerCase(),
     id: i.parentNode.textContent.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -17,19 +17,6 @@ if (raiz) {
   /* ---------- a forma, em números ---------- */
   const quer = {}, suave = {};
   let cor = cores.find(c => c.campo.checked) || cores[0];
-  const raios = s => {
-    const b = s.b / 100, m = s.m / 100, r0 = .45 * Math.pow(s.h / 20, .85), r2 = r0 * (.8 + .24 * b);
-    return [r0, r0 * (.96 + .8 * b), r2, r2 * (.98 + .7 * m)];
-  };
-  const curva = (a, ma, b, mb, t) => { const u = 1 - t; return a * u * u * (1 + 2 * t) + ma * t * u * u + b * t * t * (3 - 2 * t) - mb * t * t * u; };
-  const raio = (R, v) => v < .4 ? curva(R[0], 1.25 * (R[1] - R[0]), R[1], 0, v / .4) : v < .76 ? curva(R[1], 0, R[2], 0, (v - .4) / .36)
-    : curva(R[2], 0, R[3], 1.25 * (R[3] - R[2]), (v - .76) / .24);
-  const fundura = n => .44 - .0275 * n;
-  const folha = (R, n, k, v) => { // distância do centro da pétala ao eixo, raio da pétala e raio do vinco
-    const c = Math.cos(Math.PI / n), q = 1 - k * (.62 + .38 * v * v * (3 - 2 * v)), d = (1 - q * q) / (2 * (1 - q * c)), r = raio(R, v);
-    return [r * d, r * (1 - d), r * q];
-  };
-  const borda = (f, a) => { const s = f[0] * Math.sin(a); return f[0] * Math.cos(a) + Math.sqrt(Math.max(f[1] * f[1] - s * s, 0)); };
 
   /* Gramas e horas do vaso, conferidas no fatiador, e o preço pela mesma conta do simulador */
   const conta = s => {
@@ -45,7 +32,10 @@ if (raiz) {
   };
 
   /* ---------- o que muda na página ---------- */
-  let modo = '', prog = 0, tempo = 10, acorda = () => {}, desenha = false, lento = calmo, pressa = 1;
+  let modo = '', prog = 0, tempo = 10, acorda = () => {}, plano = false, pressa = 1;
+  let giro = -.5, sobe = .245, solta = false, so = '', cabeca = 0, cheio = 1, folga = 12, luz = calmo ? 1 : 0;
+  const bico = [0, 3, 0];
+  let quadro; // o desenho de um quadro, em 3D ou sem placa
   const camadas = () => quer.h * 50; // 0,2 mm por camada
   const codigo = () => CAMPOS.map(c => quer[c]).join('-') + '-' + cor.id;
   const rotulo = (t, resto) => { botao.firstElementChild.textContent = t; botao.lastElementChild.textContent = resto || ''; };
@@ -81,18 +71,19 @@ if (raiz) {
       : novo === 'pronto' ? 'Pronto. Na impressora são algumas horas.' : 'Imprimindo o seu vaso, camada por camada.');
     acorda();
   };
-  const imprime = () => { prog = lento ? 2 : 0; pressa = 1; fase(lento ? 'pronto' : 'imprimindo'); };
+  /* Quem pediu menos movimento no aparelho vê o vaso já pronto. Se apertar o botão, ele imprime. */
+  const imprime = pediu => { const pronto = calmo && !pediu; prog = pronto ? 2 : 0; pressa = 1; fase(pronto ? 'pronto' : 'imprimindo'); };
   const muda = (novo, corNova) => {
     const antes = quer.n;
     Object.assign(quer, novo);
-    if (antes && antes !== quer.n) suave.dobra = lento ? 1 : 0; // as pétalas nascem de novo
+    if (antes && antes !== quer.n) suave.dobra = calmo ? 1 : 0; // as pétalas nascem de novo
     if (corNova && corNova !== cor) troca(corNova);
     mostra();
   };
 
   /* A cor nova sobe pela peça, como na seção "Escolha a cor" */
   let corA = linear(cor.hex), corB = corA, onda = 2;
-  const troca = nova => { corA = corB; cor = nova; corB = linear(nova.hex); onda = lento ? 2 : -.02; };
+  const troca = nova => { corA = corB; cor = nova; corB = linear(nova.hex); onda = calmo ? 2 : -.02; };
 
   const doLink = texto => {
     const m = /#(\d+)-(\d+)-(\d+)-(\d+)-(\d+)(?:-([a-z-]+))?$/.exec(texto);
@@ -114,7 +105,7 @@ if (raiz) {
     });
     muda(novo, cores[(cores.indexOf(cor) + 1 + Math.floor(Math.random() * (cores.length - 1))) % cores.length]);
     corA = corB; onda = 2; tempo = 6;
-    if (lento) return imprime();
+    if (calmo) return imprime();
     fase('previa');
     clearTimeout(inventa.t);
     inventa.t = setTimeout(() => { if (modo === 'previa') imprime(); }, 900);
@@ -124,7 +115,6 @@ if (raiz) {
   form.addEventListener('input', e => {
     clearTimeout(inventa.t);
     if (e.target.name === 'cor') { muda({}, cores.find(c => c.campo === e.target)); acorda(); } else { muda({ [e.target.name]: +e.target.value }); tempo = 6; fase('previa'); }
-    if (!desenha) ligar(true);
   });
   /* No iPhone o controle só responde em cima da bolinha. Aqui ele responde na linha inteira. */
   if (window.CSS && CSS.supports('-webkit-touch-callout', 'none')) form.querySelectorAll('input[type=range]').forEach(i => {
@@ -143,8 +133,8 @@ if (raiz) {
     i.addEventListener('pointermove', e => { if (puxa) poe(e); });
     ['pointerup', 'pointercancel'].forEach(n => i.addEventListener(n, () => { puxa = false; }));
   });
-  botao.addEventListener('click', () => { if (modo === 'imprimindo') pressa = 5; else imprime(); });
-  acha('[data-vaso-outro]').addEventListener('click', () => { if (!desenha) ligar(true); inventa(); });
+  botao.addEventListener('click', () => { if (modo === 'imprimindo') pressa = 5; else imprime(true); });
+  acha('[data-vaso-outro]').addEventListener('click', inventa);
   const mandar = acha('[data-vaso-mandar]');
   if (mandar) mandar.addEventListener('click', async () => {
     const url = location.origin + '/vaso/#' + codigo(), texto = mandar.querySelector('span'), antes = texto.dataset.antes || (texto.dataset.antes = texto.textContent);
@@ -160,12 +150,70 @@ if (raiz) {
     if (!doLink(a.hash)) return;
     e.preventDefault();
     corA = corB; onda = 2; tempo = 6;
-    if (!desenha) ligar(true);
     imprime();
     raiz.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
   }));
 
-  /* ---------- o desenho ---------- */
+  /* ---------- o andamento, igual nos dois desenhos ---------- */
+  const avanca = dt => {
+    let mexe = false;
+    for (const k in suave) { // a forma vai macia até o valor escolhido
+      const fim = k === 'dobra' ? 1 : quer[k], d = fim - suave[k];
+      if (k === 'n' || calmo || Math.abs(d) < .002) suave[k] = fim; else { suave[k] += d * (1 - Math.exp(-dt * (k === 'dobra' ? 7 : 11))); mexe = true; }
+    }
+    if (modo === 'imprimindo') {
+      prog += dt / tempo * (1 + PASSO) * pressa;
+      const n = Math.min(camadas(), Math.max(1, Math.ceil(prog * camadas())));
+      botao.style.setProperty('--p', limita(prog, 0, 1).toFixed(3));
+      rotulo('Camada ' + n.toLocaleString('pt-BR'), ' de ' + camadas().toLocaleString('pt-BR'));
+      if (prog >= 1 + PASSO) { prog = 2; folga = 14; fase('pronto'); }
+      mexe = true;
+    }
+    if (onda < 1.04) { onda += dt * .9; mexe = true; } else onda = 2;
+    if (luz < 1) { luz = Math.min(1, luz + dt * 1.8); mexe = true; }
+    if (!calmo && !solta && !plano) {
+      if (modo !== 'imprimindo') folga -= dt;
+      const v = modo === 'imprimindo' ? .10 : .34 * macio(0, 3, folga);
+      giro += v * dt;
+      if (v > .001) mexe = true;
+    }
+    const alvoCab = modo === 'imprimindo' ? 1 : 0, alvoCheio = modo === 'previa' ? 0 : 1;
+    if (Math.abs(alvoCab - cabeca) > .004) { cabeca += (alvoCab - cabeca) * (1 - Math.exp(-dt * (alvoCab ? 9 : 2.4))); mexe = true; } else cabeca = alvoCab;
+    if (calmo) cheio = alvoCheio; else if (Math.abs(alvoCheio - cheio) > .004) { cheio += (alvoCheio - cheio) * (1 - Math.exp(-dt * 9)); mexe = true; } else cheio = alvoCheio;
+    return mexe;
+  };
+  /* A volta em que a impressão está e a posição do bico, em cima da parede */
+  const ondeEsta = () => {
+    const q = prog / PASSO, t = q - Math.floor(q), v = Math.min(prog, 1), tw = suave.tw * TAU / 360, n = suave.n, R = raios(suave), k = fundura(n) * suave.dobra;
+    const ph = t * TAU + tw * v, lado = TAU / n, rb = borda(folha(R, n, k, v), ph - lado * Math.round(ph / lado)) - .006, an = t * TAU + giro, c = cabeca;
+    bico[0] = rb * Math.cos(an) * c + .5 * (1 - c); bico[1] = v * suave.h / 10 + (1 - c) * 2.4; bico[2] = rb * Math.sin(an) * c;
+    return { q, t, R, n, k, tw };
+  };
+  /* A medida da altura, ao lado da prévia */
+  const medida = (cam, R) => {
+    if (modo !== 'previa') return;
+    let l = 0;
+    for (let i = 0; i <= 20; i++) l = Math.max(l, raio(R, i / 20));
+    const cima = cam.ponto(l + .16, cam.H, 0), baixo = cam.ponto(l + .16, 0, 0);
+    cota.style.transform = 'translate(' + (cima[0] + tela.offsetLeft).toFixed(1) + 'px,' + (cima[1] + tela.offsetTop).toFixed(1) + 'px)';
+    cota.style.height = (baixo[1] - cima[1]).toFixed(1) + 'px';
+    cota.firstElementChild.textContent = quer.h + ' cm';
+  };
+  const girar = () => arrastar(tela, (dx, dy) => { giro -= dx * .009; if (!plano) sobe = limita(sobe + dy * .004, .05, .8); folga = 6; acorda(); }, p => { solta = p; acorda(); });
+
+  /* Usado por fonte/ferramentas/vaso/fotos.py e nos testes: para o vaso num ponto certo. oQue: 'vaso', 'mesa', 'barra' ou 'cabecote' */
+  raiz.pose = (novoModo, p, novoGiro, novoSobe, oQue) => {
+    if (!quadro) return null;
+    fase(novoModo); so = oQue === true ? 'vaso' : oQue || ''; Object.assign(suave, quer); suave.dobra = 1;
+    if (p !== undefined) prog = p;
+    if (novoGiro !== undefined) giro = novoGiro; if (novoSobe !== undefined) sobe = novoSobe;
+    cabeca = novoModo === 'imprimindo' ? 1 : 0; cheio = novoModo === 'previa' ? 0 : 1; onda = 2; luz = 1; folga = 0;
+    quadro(.0001, { larg: tela.clientWidth, alt: tela.clientHeight });
+    const cam = camera(suave.h, sobe, tela.clientWidth, tela.clientHeight, alvo, tela), onde = (...q) => [...cam.ponto(...q), cam.escala(...q)];
+    return { mesa: [...onde(0, 0, 0), cam.mesa], barra: onde(0, bico[1], bico[2]), cabecote: onde(...bico) };
+  };
+
+  /* ---------- o desenho em 3D ---------- */
   const FORMA = `
 const float TAU=6.2831853;
 uniform vec4 uF,uG;uniform vec2 uK,uQ;
@@ -279,7 +327,7 @@ void main(){
   o=vec4(filme(c)*some,some);
 }`;
 
-  const montar = async (g, leve) => {
+  const montar = async (g, troca) => {
     const P = await compilar(g, { vaso: [CORPO, PLASTICO], fan: [CORPO, FANTASMA], chao: [CHAO_V, CHAO_F], metal: [METAL_V, METAL_F] });
 
     /* uma pétala: parede de fora, de dentro, borda e fundo. A placa de vídeo repete n vezes. */
@@ -373,65 +421,26 @@ void main(){
     if (document.fonts) document.fonts.load('600 40px Fraunces').then(() => { adesivo(); acorda(); }, () => {});
 
     g.enable(g.DEPTH_TEST); g.enable(g.BLEND); g.enable(g.CULL_FACE); g.clearColor(0, 0, 0, 0);
-    CAMPOS.forEach(c => { suave[c] = quer[c]; });
-    suave.dobra = 1;
-    let giro = -.5, sobe = .245, solta = false, so = false, cabeca = 0, cheio = 1, folga = 12, luz = lento ? 1 : 0;
-    const bico = [0, 3, 0], CLARO = [g.ONE, g.ONE], NORMAL = [g.ONE, g.ONE_MINUS_SRC_ALPHA];
+    const CLARO = [g.ONE, g.ONE], NORMAL = [g.ONE, g.ONE_MINUS_SRC_ALPHA];
 
-    const quadro = (dt, { larg, alt }) => {
-      const pula = lento;
-      let mexe = false;
-      for (const k in suave) { // a forma vai macia até o valor escolhido
-        const fim = k === 'dobra' ? 1 : quer[k], d = fim - suave[k];
-        if (k === 'n' || pula || Math.abs(d) < .002) suave[k] = fim; else { suave[k] += d * (1 - Math.exp(-dt * (k === 'dobra' ? 7 : 11))); mexe = true; }
-      }
-      if (modo === 'imprimindo') {
-        prog += dt / tempo * (1 + PASSO) * pressa;
-        const n = Math.min(camadas(), Math.max(1, Math.ceil(prog * camadas())));
-        botao.style.setProperty('--p', limita(prog, 0, 1).toFixed(3));
-        rotulo('Camada ' + n.toLocaleString('pt-BR'), ' de ' + camadas().toLocaleString('pt-BR'));
-        if (prog >= 1 + PASSO) { prog = 2; folga = 14; fase('pronto'); }
-        mexe = true;
-      }
-      if (onda < 1.04) { onda += dt * .9; mexe = true; } else onda = 2;
-      if (luz < 1) { luz = Math.min(1, luz + dt * 1.8); mexe = true; }
-      if (!pula && !solta) {
-        if (modo !== 'imprimindo') folga -= dt;
-        const v = modo === 'imprimindo' ? .10 : .34 * macio(0, 3, folga);
-        giro += v * dt;
-        if (v > .001) mexe = true;
-      }
-      const alvoCab = modo === 'imprimindo' ? 1 : 0;
-      if (Math.abs(alvoCab - cabeca) > .004) { cabeca += (alvoCab - cabeca) * (1 - Math.exp(-dt * (alvoCab ? 9 : 2.4))); mexe = true; } else cabeca = alvoCab;
-      const alvoCheio = modo === 'previa' ? 0 : 1;
-      if (pula) cheio = alvoCheio; else if (Math.abs(alvoCheio - cheio) > .004) { cheio += (alvoCheio - cheio) * (1 - Math.exp(-dt * 9)); mexe = true; } else cheio = alvoCheio;
-
-      /* câmera: lente longa, um pouco de cima, com a base do vaso sempre no mesmo lugar */
-      const H = suave.h / 10, D = 9.5, A = alvo.clientHeight, perto = 1 / (1 + (suave.h - 20) * (suave.h > 20 ? .044 : .029));
-      const px = Math.min(A * .415, alvo.clientWidth * (larg > 700 ? .40 : .375)) * perto, f = px * 2 * D / alt, prop = larg / alt, meio = H * .5;
-      const cs = Math.cos(sobe), sn = Math.sin(sobe), olho = [0, meio + D * sn, D * cs], perto0 = 2, longe = 40;
-      const ver = (x, y, z) => { const Y = y - olho[1], Z = z - olho[2]; return [x, cs * Y - sn * Z, sn * Y + cs * Z]; };
-      const o0 = ver(0, 0, 0), oy = 1 - (A * .825 - tela.offsetTop) / alt * 2 - f * o0[1] / -o0[2];
-      const col = (e, w) => [f / prop * e[0], f * e[1] - oy * e[2], (longe + perto0) / (perto0 - longe) * e[2] + (w ? 2 * longe * perto0 / (perto0 - longe) : 0), -e[2]];
+    quadro = (dt, { larg, alt }) => {
+      const mexe = avanca(dt), cam = camera(suave.h, sobe, larg, alt, alvo, tela), { H, f, prop, oy, cs, sn, olho, ver } = cam, perto = 2, longe = 40;
+      const col = (e, w) => [f / prop * e[0], f * e[1] - oy * e[2], (longe + perto) / (perto - longe) * e[2] + (w ? 2 * longe * perto / (perto - longe) : 0), -e[2]];
       const VP = new Float32Array([...col([1, 0, 0]), ...col([0, cs, sn]), ...col([0, -sn, cs]), ...col(ver(0, 0, 0), 1)]);
-
-      const q = prog / PASSO, t = q - Math.floor(q), v = Math.min(prog, 1), tw = suave.tw * TAU / 360, n = suave.n, R = raios(suave);
-      const k = fundura(n) * suave.dobra, ph = t * TAU + tw * v, lado = TAU / n, rb = borda(folha(R, n, k, v), ph - lado * Math.round(ph / lado)) - .006;
-      const an = t * TAU + giro, c = cabeca;
-      bico[0] = rb * Math.cos(an) * c + .5 * (1 - c); bico[1] = v * H + (1 - c) * 2.4; bico[2] = rb * Math.sin(an) * c;
-      const comum = { uVP: VP, uF: R, uG: [n, tw, H, .0126], uK: [k, giro], uQ: [modo === 'previa' ? 0 : q, PASSO], uOlho: olho, uBico: bico, uCalor: modo === 'imprimindo' ? c : c * c * .6,
-        uCorA: corA, uCorB: corB, uOnda: onda, uCheio: cheio, uT: 0, uE: 1, uFan: 0, uSo: so ? 1 : 0, uLinhas: so ? 66 : 42, uCorte: [-1, 0], uPos: [0, 0, 0], uVis: 1, uForca: 1 };
+      const { q, R, n, k, tw } = ondeEsta(), c = cabeca;
+      const comum = { uVP: VP, uF: R, uG: [n, tw, H, .0126], uK: [k, giro], uQ: [modo === 'previa' ? 0 : q, PASSO], uOlho: olho, uBico: bico, uCalor: so === 'mesa' ? 0 : modo === 'imprimindo' ? c : c * c * .6,
+        uCorA: corA, uCorB: corB, uOnda: onda, uCheio: so === 'mesa' ? 0 : cheio, uT: 0, uE: 1, uFan: 0, uSo: so === 'vaso' ? 1 : 0, uLinhas: so ? 66 : 42, uCorte: [-1, 0], uPos: [0, 0, 0], uVis: 1, uForca: 1 };
 
       g.viewport(0, 0, tela.width, tela.height);
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
       g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex);
       g.blendFunc(...NORMAL); g.disable(g.CULL_FACE);
-      if (!so) { usar(g, P.metal, comum, { uCalor: 0 }); g.bindVertexArray(mBei); g.drawArrays(g.TRIANGLES, 0, beira.length / 7); }
+      const mesa = !so || so === 'mesa', solido = modo !== 'previa' && (!so || so === 'vaso');
+      if (mesa) { usar(g, P.metal, comum, { uCalor: 0 }); g.bindVertexArray(mBei); g.drawArrays(g.TRIANGLES, 0, beira.length / 7); }
       g.depthMask(false);
-      usar(g, P.chao, comum); g.bindVertexArray(chao); g.drawElements(g.TRIANGLES, mi.length, g.UNSIGNED_SHORT, 0);
-      const solido = modo !== 'previa';
+      if (mesa || so === 'vaso') { usar(g, P.chao, comum); g.bindVertexArray(chao); g.drawElements(g.TRIANGLES, mi.length, g.UNSIGNED_SHORT, 0); }
       g.enable(g.CULL_FACE);
-      if (solido && !leve && !so) {
+      if (solido && !so) {
         g.disable(g.DEPTH_TEST); g.blendFunc(...CLARO); g.frontFace(g.CW);
         usar(g, P.vaso, comum, { uE: -1 }); g.bindVertexArray(vaso); g.drawElementsInstanced(g.TRIANGLES, soParede, g.UNSIGNED_SHORT, 0, n);
         g.blendFunc(...NORMAL); g.enable(g.DEPTH_TEST);
@@ -439,60 +448,129 @@ void main(){
       g.depthMask(true); g.frontFace(g.CCW);
       const vis = Math.min(1, c * 1.5);
       g.disable(g.CULL_FACE);
-      if (c > .01) { usar(g, P.metal, comum, { uPos: [0, bico[1], bico[2]], uVis: vis, uCorte: [1.95, .7] }); g.bindVertexArray(mBar); g.drawArrays(g.TRIANGLES, 0, barra.length / 7); }
+      if (c > .01 && (!so || so === 'barra')) { usar(g, P.metal, comum, { uPos: [0, bico[1], bico[2]], uVis: vis, uCorte: [1.95, .7] }); g.bindVertexArray(mBar); g.drawArrays(g.TRIANGLES, 0, barra.length / 7); }
       g.enable(g.CULL_FACE);
       if (solido) { usar(g, P.vaso, comum); g.bindVertexArray(vaso); g.drawElementsInstanced(g.TRIANGLES, idx.length, g.UNSIGNED_SHORT, 0, n); }
       g.disable(g.CULL_FACE);
-      if (modo !== 'pronto') {
+      if (modo !== 'pronto' && !so) {
         g.depthMask(false); g.blendFunc(...CLARO);
         usar(g, P.fan, comum, { uFan: 1, uForca: (modo === 'previa' ? .78 : .30) * luz }); g.bindVertexArray(fan); g.drawElementsInstanced(g.TRIANGLES, soParede, g.UNSIGNED_SHORT, 0, n);
         g.depthMask(true);
       }
       g.blendFunc(...NORMAL);
-      if (c > .01) { usar(g, P.metal, comum, { uPos: bico, uVis: vis }); g.bindVertexArray(mCab); g.drawArrays(g.TRIANGLES, 0, cab.length / 7); }
+      if (c > .01 && (!so || so === 'cabecote')) { usar(g, P.metal, comum, { uPos: bico, uVis: vis }); g.bindVertexArray(mCab); g.drawArrays(g.TRIANGLES, 0, cab.length / 7); }
 
-      if (modo === 'previa') { // a medida da altura, ao lado da prévia
-        let l = 0;
-        for (let i = 0; i <= 20; i++) l = Math.max(l, raio(R, i / 20));
-        const lugar = y => { const e = ver(l + .16, y, 0); return [(f / prop * e[0] / -e[2] * .5 + .5) * larg + tela.offsetLeft, (.5 - (f * e[1] / -e[2] + oy) * .5) * alt + tela.offsetTop]; };
-        const cima = lugar(H), baixo = lugar(0);
-        cota.style.transform = 'translate(' + cima[0].toFixed(1) + 'px,' + cima[1].toFixed(1) + 'px)';
-        cota.style.height = (baixo[1] - cima[1]).toFixed(1) + 'px';
-        cota.firstElementChild.textContent = quer.h + ' cm';
-      }
+      medida(cam, R);
       return mexe || solta;
     };
 
-    acorda = animar(tela, quadro, leve);
-    arrastar(tela, (dx, dy) => { giro -= dx * .009; sobe = limita(sobe + dy * .004, .05, .8); folga = 6; acorda(); }, p => { solta = p; acorda(); });
-    /* usado por fonte/ferramentas/vaso/fotos.py para fazer as imagens paradas */
-    raiz.pose = (novoModo, p, g2, s2, soVaso) => { fase(novoModo); so = !!soVaso; Object.assign(suave, quer); prog = p; giro = g2; sobe = s2 === undefined ? sobe : s2; cabeca = novoModo === 'imprimindo' ? 1 : 0; cheio = novoModo === 'previa' ? 0 : 1; onda = 2; luz = 1; folga = 0; suave.dobra = 1; quadro(.0001, { larg: tela.clientWidth, alt: tela.clientHeight }); };
+    acorda = animar(tela, quadro, false, troca);
+    girar();
     raiz.classList.add('viva');
     acorda();
   };
 
-  /* Sem placa de vídeo: fica a foto parada do vaso, e o desenho só liga se a pessoa mexer */
-  const parado = () => {
-    lento = true;
-    imprime();
-    if (acha('.palco__parado')) return;
-    const i = new Image();
-    i.className = 'palco__parado'; i.alt = ''; i.decoding = 'async'; i.src = dados.parado;
-    alvo.appendChild(i);
+  /* ---------- sem placa de vídeo: o vaso é desenhado por vaso2d.js, entre as imagens da mesa e do cabeçote ---------- */
+  const semPlaca = () => {
+    const folha = tela.cloneNode(false), x = folha.getContext('2d'), cena = document.createElement('div'); // canvas que já pediu WebGL não aceita outro desenho
+    if (!x) return;
+    cena.className = tela.className; // a cena fica no lugar do canvas, com o mesmo tamanho e o mesmo recorte
+    folha.className = 'palco__folha';
+    tela.replaceWith(cena);
+    tela = cena;
+    plano = true; sobe = .245;
+    const peca = {};
+    ['mesa', 'barra', 'cabecote'].forEach(n => {
+      const i = peca[n] = new Image();
+      i.className = 'palco__peca'; i.alt = ''; i.decoding = 'async'; i.src = dados[n].url;
+    });
+    const poe = (n, cam, onde, alto) => {
+      const d = dados[n], e = cam.escala(...onde) / d.px, p = cam.ponto(...onde), y = alto ? alto / d.alto : e;
+      peca[n].style.transform = 'translate(' + (p[0] - d.x * e).toFixed(1) + 'px,' + (p[1] - d.y * y).toFixed(1) + 'px) scale(' + e.toFixed(4) + ',' + y.toFixed(4) + ')';
+    };
+    const brilho = document.createElement('i'), fio = document.createElement('i'), p = pintor(), guardado = document.createElement('canvas'), y = guardado.getContext('2d');
+    brilho.className = 'palco__brilho'; // o calor do bico na mesa, nas primeiras camadas
+    fio.className = 'palco__fio'; // o filamento, na cor do vaso
+    cena.append(peca.mesa, peca.barra, brilho, folha, fio, peca.cabecote);
+    let forma = '', fitas = 0, frias = 0, ultima = '', subiu = 0, grosso = false;
+    CAMPOS.forEach(c => { suave[c] = quer[c]; });
+    suave.dobra = 1;
+    quadro = (dt, { larg, alt }) => {
+      const antes = onda, mexe = avanca(dt), cam = camera(suave.h, sobe, larg, alt, alvo, tela), { q, R, n, k, tw } = ondeEsta(), d = folha.width / larg;
+      const agora = [folha.width, larg, alt, cam.px, giro, ...CAMPOS.map(c => suave[c]), suave.dobra].map(v => v.toFixed(3)).join() + (calmo ? cor.id : ''); // sem movimento, a cor troca de uma vez
+      const nova = agora !== forma, trocou = modo !== ultima, passo = solta && nova ? 2 : 1, cores = v => v < onda ? corB : corA;
+      if (nova) { p.prepara(n, k, tw, R, giro, cam); forma = agora; }
+      if (antes < 0) subiu = 0; // a cor nova começa a subir
+      const limpa = c => { c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, larg, alt); p.em(c); };
+      if (modo === 'previa') {
+        if (nova || trocou || luz < 1) { limpa(x); p.fantasma(.95 * luz); }
+      } else if (modo === 'imprimindo') {
+        /* O que já esfriou fica guardado num canvas à parte. A cada quadro só se refaz a faixa ainda quente. */
+        const volta = Math.min(VOLTAS - 1, Math.floor(q)), frio = Math.max(0, volta - 4), recomeca = nova || trocou || volta < fitas - 1 || (grosso && !solta);
+        let tudo = recomeca;
+        if (recomeca) {
+          if (guardado.width !== folha.width || guardado.height !== folha.height) { guardado.width = folha.width; guardado.height = folha.height; }
+          limpa(y); p.fantasma(.42); fitas = frias = 0;
+        }
+        p.em(y);
+        if (frio && !frias) p.fundoDoVaso(cores(0), q);
+        if (volta + 1 > fitas) { p.sombra(fitas, volta + 1); fitas = volta + 1; tudo = true; }
+        if (frio > frias) { p.camadas(frias * 2, frio * 2, cores, q, passo); frias = frio; }
+        const sobeCor = Math.min(frias * 2, Math.floor(onda * p.C));
+        if (onda < 1.1 && sobeCor > subiu) { p.camadas(subiu, sobeCor, () => corB, undefined, 1, true); subiu = sobeCor; tudo = true; }
+        p.em(x);
+        const [cima, baixo] = tudo ? [0, alt] : p.faixa(frio * 2, volta * 2 + 2), h = Math.min(guardado.height, Math.ceil(baixo * d)), c0 = Math.max(0, Math.floor(cima * d));
+        x.setTransform(1, 0, 0, 1, 0, 0);
+        x.clearRect(0, c0, folha.width, h - c0);
+        x.drawImage(guardado, 0, c0, folha.width, h - c0, 0, c0, folha.width, h - c0);
+        x.setTransform(d, 0, 0, d, 0, 0);
+        if (!frio) p.fundoDoVaso(cores(0), q);
+        p.camadas(frio * 2, volta * 2 + 2, cores, q, passo);
+        p.beirada(cores(q * PASSO), q);
+      } else if (nova || trocou || (antes < 1.1 && onda > 1.1) || (grosso && !solta)) {
+        limpa(x); p.sombra(0, VOLTAS); p.fundoDoVaso(corB); p.camadas(0, p.C, cores, undefined, passo); p.beirada(cores(1));
+      } else if (onda < 1.1) { // a cor nova sobe pela frente do vaso pronto
+        const ate = Math.min(p.C, Math.floor(onda * p.C));
+        if (ate > subiu) { p.camadas(subiu, ate, () => corB, undefined, 1, true); subiu = ate; }
+      }
+      if (nova || trocou || !solta) grosso = passo > 1; // enquanto gira, desenha mais grosso; ao soltar, refaz fino
+      ultima = modo;
+      poe('mesa', cam, [0, 0, 0], cam.mesa);
+      peca.mesa.style.opacity = 1;
+      const vis = Math.min(1, cabeca * 1.5).toFixed(2);
+      peca.cabecote.style.opacity = peca.barra.style.opacity = fio.style.opacity = vis;
+      const calor = modo === 'imprimindo' ? cabeca / (1 + 100 * bico[1] * bico[1]) : 0;
+      brilho.style.opacity = calor.toFixed(2);
+      if (calor > .01) { const a = cam.ponto(bico[0], 0, bico[2]), e = cam.px / 100; brilho.style.transform = 'translate(' + (a[0] - 60).toFixed(1) + 'px,' + (a[1] - 60).toFixed(1) + 'px) scale(' + e.toFixed(3) + ',' + (e * cam.mesa / cam.px / 2.56).toFixed(3) + ')'; }
+      if (vis > 0) {
+        poe('barra', cam, [0, bico[1], bico[2]]); poe('cabecote', cam, bico);
+        const a = cam.ponto(bico[0], bico[1] + .75, bico[2]);
+        fio.style.transform = 'translate(' + a[0].toFixed(1) + 'px,' + a[1].toFixed(1) + 'px) scale(' + (cam.escala(...bico) / 200).toFixed(3) + ')';
+      }
+      medida(cam, R);
+      return mexe || solta;
+    };
+    acorda = animar(folha, quadro, true);
+    girar();
+    raiz.classList.add('viva');
+    acorda();
   };
-  const ligar = aceitaLento => {
-    if (desenha) return;
-    const g = abrirGL(tela, false) || (aceitaLento && abrirGL(tela, true));
-    if (!g) return parado();
-    const leve = !!acha('.palco__parado');
-    desenha = true;
-    tela.addEventListener('webglcontextlost', e => e.preventDefault(), { once: true });
-    tela.addEventListener('webglcontextrestored', () => montar(g, leve).catch(parado), { once: true });
-    montar(g, leve).then(() => { const p = acha('.palco__parado'); if (p) p.remove(); }, e => { console.warn(e); parado(); });
+  const ligar = () => {
+    const g = abrirGL(tela);
+    if (!g) return semPlaca();
+    const troca = () => {
+      if (plano) return;
+      semPlaca();
+      const solta = g.getExtension('WEBGL_lose_context');
+      if (solta) solta.loseContext(); // libera a memória da placa
+    };
+    tela.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => { if (g.isContextLost()) troca(); }, 3000); });
+    tela.addEventListener('webglcontextrestored', () => { if (!plano) montar(g, troca).catch(troca); }, { once: true });
+    montar(g, troca).catch(e => { console.warn(e); troca(); });
   };
 
   CAMPOS.forEach(c => { quer[c] = +form.elements[c].value; });
   if (!dados.link || !doLink(location.hash)) mostra();
   imprime();
-  requestAnimationFrame(() => setTimeout(() => ligar(false), 0));
+  requestAnimationFrame(() => setTimeout(ligar, 0));
 }

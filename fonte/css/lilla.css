@@ -163,6 +163,11 @@ main:focus { outline: none; box-shadow: none; }
 .palco__tela { position: absolute; top: -16px; bottom: -30px; left: calc(50% - var(--tela) / 2); display: block; width: var(--tela); height: calc(100% + 46px); touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .7s; -webkit-mask-image: linear-gradient(transparent, #000 44px); mask-image: linear-gradient(transparent, #000 44px); }
 .viva .palco__tela { opacity: 1; }
 .palco__tela.pega { cursor: grabbing; }
+.palco__folha { position: absolute; inset: 0; width: 100%; height: 100%; }
+.palco__peca { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; opacity: 0; pointer-events: none; }
+.palco__fio { position: absolute; top: -700px; left: -3.6px; width: 7.2px; height: 700px; background: linear-gradient(90deg, #0003, #fff6 35%, #fff2 60%, #0006), var(--tinta); transform-origin: 50% 100%; opacity: 0; pointer-events: none; }
+.palco__fio::after { position: absolute; bottom: 0; left: -2.4px; width: 12px; height: 9px; border-radius: 2px; background: inherit; content: ""; }
+.palco__brilho { position: absolute; top: 0; left: 0; width: 120px; height: 120px; background: radial-gradient(closest-side, #FFB07AD9, #F07A4A8C 22%, #E0603A40 50%, #E0603A00); opacity: 0; pointer-events: none; }
 .palco__parado { position: absolute; top: 0; left: 50%; width: auto; max-width: none; height: 110%; transform: translateX(-50%); }
 .cota { position: absolute; top: 0; left: 0; width: 11px; border: solid var(--no-vinho); border-width: 1.5px 0; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .cota::before { content: ""; position: absolute; top: 0; bottom: 0; left: 4.5px; border-left: 1.5px solid var(--no-vinho); }
