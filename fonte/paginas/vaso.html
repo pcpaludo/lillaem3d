@@ -1,0 +1,55 @@
+<!--
+titulo: Monte o seu vaso em impressão 3D | Lilla em 3D
+descricao: Escolha as pétalas, a torção, a altura e a cor, veja o seu vaso em 3D e o preço na hora. De 10 a 25 cm, feito em Sinop, MT. Peça pelo WhatsApp.
+caminho: /vaso/
+migalha: Vaso
+capa: vaso
+vaso: sim
+topo: noite
+mensagem: Olá! Vim pelo site da Lilla em 3D e quero um vaso.
+-->
+<section class="palco" data-vaso="{% dados_vaso link %}">
+  <div class="container palco__grade">
+    <div class="palco__texto">
+      <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Vaso</li></ol></nav>
+      <h1 class="palco__titulo"><span class="junto junto--cel">Monte o</span> <span class="junto junto--cel">seu vaso</span></h1>
+      <p class="palco__intro">Mude a forma e a cor e veja o preço na hora. O link guarda o vaso do seu jeito.</p>
+    </div>
+    {% parte vaso titulo_monta=h2 nome_monta="Forma e cor" %}
+    <div class="palco__acoes">
+      <button class="botao botao--lilas" type="button" data-vaso-mandar>{% icone link %}<span>Mandar para alguém</span></button>
+      <a class="botao botao--vazado" href="/pecas/">Ver as peças</a>
+    </div>
+  </div>
+</section>
+
+<section class="prateleira prateleira--vasos" id="prontos" aria-labelledby="prontos-titulo">
+  <div class="container">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao titulo-secao--menor" id="prontos-titulo">Comece por um destes</h2>
+      <p class="intro">Toque num vaso para abrir e mudar o que quiser.</p>
+    </div>
+    <ul class="estante">
+      {% vasos_prontos %}
+    </ul>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="vaso-duvidas">
+  <div class="container duvidas">
+    <div class="duvidas__cabeca">
+      <h2 class="titulo-secao" id="vaso-duvidas">Como é o vaso</h2>
+      <p class="intro">Quer outro formato? Mande a foto e fazemos o seu.</p>
+      <a class="botao botao--contorno" href="{% wa Olá! Vim pelo site da Lilla em 3D e quero um vaso em outro formato. %}">Mandar uma foto</a>
+    </div>
+    <dl class="antes">
+      <div><dt>Tamanho</dt><dd>De 10 a 25 cm de altura. A largura acompanha.</dd></div>
+      <div><dt>Material</dt><dd>PLA, em uma cor. De perto, as linhas das camadas aparecem.</dd></div>
+      <div><dt>Flores</dt><dd>Secas e artificiais vão direto no vaso. Para flor com água, ponha um copo dentro.</dd></div>
+      <div><dt>Lugar</dt><dd>Dentro de casa, longe do sol forte e do fogão.</dd></div>
+      <div><dt>Prazo</dt><dd>Vai junto com o pedido, antes de você fechar.</dd></div>
+      <div><dt>Entrega</dt><dd>Entregamos em Sinop ou você retira. É de outra cidade? Combinamos o envio.</dd></div>
+      <div><dt>Pagamento</dt><dd>Pix, cartão ou o que for melhor para você.</dd></div>
+    </dl>
+  </div>
+</section>

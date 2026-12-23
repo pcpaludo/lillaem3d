@@ -1,0 +1,12 @@
+<form class="quadro chaveiro" id="nome" data-chaveiro="{% dados_chaveiro %}" aria-label="Monte um chaveiro com nome">
+  <div class="chaveiro__vao">
+    <canvas class="chaveiro__tela" role="img" aria-label="Chaveiro em 3D com o nome escrito em relevo e uma argola. Arraste para inclinar."></canvas>
+    <noscript><img class="chaveiro__parado" src="{% chaveiro_parado %}" alt="Chaveiro amarelo com Seu nome em relevo roxo" width="720" height="450"></noscript>
+  </div>
+  <div class="chaveiro__campos">
+    <label class="chaveiro__nome"><span>Escreva o nome</span><input type="text" data-chaveiro-nome maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Seu nome"></label>
+    <fieldset class="chaveiro__cores"><legend>Base <span data-chaveiro-base>amarelo</span></legend><div class="tintas">{% tintas base Amarelo %}</div></fieldset>
+    <fieldset class="chaveiro__cores"><legend>Letras <span data-chaveiro-letra>roxo</span></legend><div class="tintas">{% tintas letra Roxo %}</div></fieldset>
+    <a class="botao botao--primario botao--largo" data-chaveiro-pedir href="{% wa Olá! Vim pelo site da Lilla em 3D e quero chaveiro com nome. Quanto fica? %}">{% icone mensagem %}Quero este chaveiro</a>
+  </div>
+</form>

@@ -4,10 +4,11 @@ descricao: Chaveiro com logo, display de Pix, plaquinha e troféu em impressão 
 caminho: /brindes/
 migalha: Brindes
 capa: chaveiro-com-logo
+chaveiro: sim
 mensagem: Olá! Vim pelo site da Lilla em 3D e quero um orçamento de brindes.
 -->
 <section class="cabeca-pagina">
-  <div class="container cabeca-pagina__grade">
+  <div class="container cabeca-pagina__grade cabeca-pagina__grade--foto">
     <div>
       <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Brindes</li></ol></nav>
       <h1>Brinde com a sua logo</h1>
@@ -17,10 +18,7 @@ mensagem: Olá! Vim pelo site da Lilla em 3D e quero um orçamento de brindes.
         <a class="botao botao--contorno" href="#precos">Ver os preços</a>
       </div>
     </div>
-    <figure class="cabeca-pagina__foto">
-      {% foto chaveiros-logo alt="Três chaveiros em duas cores, um amarelo, um vinho e um vermelho, com desenho e a frase Sua logo" tam="(min-width: 900px) 420px, 92vw" prioridade=1 %}
-      <figcaption>Em duas cores, com a sua logo. <small>Imagem ilustrativa</small></figcaption>
-    </figure>
+    {% parte chaveiro %}
   </div>
 </section>
 

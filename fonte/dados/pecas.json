@@ -1,5 +1,5 @@
 {
-  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. ilustrativa: true quando a imagem não é foto de uma peça nossa (a página avisa). mensagem: texto próprio do WhatsApp. antigo: endereço velho, que passa a levar para o novo. grupo: casa, presente, fe ou medida.",
+  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. ilustrativa: true quando a imagem não é foto de uma peça nossa (a página avisa). mensagem: texto próprio do WhatsApp. antigo: endereço velho, que passa a levar para o novo. pagina: endereço próprio, quando a peça não usa o modelo de página das outras (o vaso, que a pessoa monta em /vaso/); a etiqueta mostra o preço do menor. grupo: casa, presente, fe ou medida.",
   "grupos": {
     "casa": {
       "nome": "Casa",
@@ -19,6 +19,23 @@
     }
   },
   "itens": [
+    {
+      "slug": "vaso",
+      "grupo": "presente",
+      "pagina": "/vaso/",
+      "nome": "Vaso do seu jeito",
+      "curto": "Vaso",
+      "fotos": [
+        {
+          "arquivo": "vaso-conjunto",
+          "alt": "Prévia em 3D de três vasos com pétalas torcidas, um branco, um roxo e um laranja"
+        }
+      ],
+      "texto": "Você escolhe as pétalas, a torção, a altura e a cor.",
+      "detalhe": "O preço muda na hora e a prévia aparece em 3D.",
+      "seo": "",
+      "ilustrativa": true
+    },
     {
       "slug": "presepio-minimalista",
       "grupo": "fe",

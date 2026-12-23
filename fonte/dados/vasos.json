@@ -1,0 +1,11 @@
+{
+  "_leia": "Vasos prontos da página /vaso/. codigo: pétalas-torção-barriga-boca-altura-cor, igual ao fim do link do pedido. fundo: cor do vão. giro: ângulo da foto. Mudou alguma coisa? Rode fonte/build.py, fonte/ferramentas/vaso/fotos.py e fonte/build.py de novo.",
+  "prontos": [
+    {"id": "trevo", "nome": "Trevo", "codigo": "4-100-50-55-20-lilas", "fundo": "#4E1A33", "giro": 0},
+    {"id": "moringa", "nome": "Moringa", "codigo": "5-0-90-20-16-rosa", "fundo": "#B9A2CF", "giro": 0},
+    {"id": "ipe", "nome": "Ipê", "codigo": "3-150-45-60-22-amarelo", "fundo": "#76559A", "giro": 0},
+    {"id": "tulipa", "nome": "Tulipa", "codigo": "7-170-25-85-23-verde", "fundo": "#EADFD5", "giro": 0},
+    {"id": "lirio", "nome": "Lírio", "codigo": "4-180-15-95-24-roxo", "fundo": "#D3C3E2", "giro": 0},
+    {"id": "saia", "nome": "Saia", "codigo": "9-120-60-90-19-laranja", "fundo": "#4E1A33", "giro": 0}
+  ]
+}

@@ -1,6 +1,6 @@
 <div class="palco__vaso" data-vaso-alvo>
   <canvas class="palco__tela" role="img" aria-label="Vaso em 3D sobre a mesa da impressora, impresso camada por camada. Arraste para girar."></canvas>
-  <noscript><img class="palco__parado" src="{% vaso_parado %}" alt="Vaso lilás com pétalas torcidas, na mesa da impressora" width="760" height="760"></noscript>
+  <noscript><img class="palco__parado" src="{% vaso_parado %}" alt="Vaso lilás com pétalas torcidas, na mesa da impressora" width="800" height="669"></noscript>
   <span class="cota" data-vaso-cota aria-hidden="true"><b></b></span>
 </div>
 <div class="etiqueta">
@@ -25,7 +25,7 @@
     <div class="monta__tintas">{% paleta Lilás %}</div>
   </fieldset>
   <div class="monta__acoes">
-    <button class="botao monta__imprimir" type="button" data-vaso-imprimir>Imprimindo</button>
+    <button class="botao monta__imprimir" type="button" data-vaso-imprimir><span>Imprimindo</span><span class="monta__total"></span></button>
     <button class="botao monta__outro" type="button" data-vaso-outro>Inventar outro</button>
   </div>
 </form>

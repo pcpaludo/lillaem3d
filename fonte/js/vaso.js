@@ -45,9 +45,10 @@ if (raiz) {
   };
 
   /* ---------- o que muda na página ---------- */
-  let modo = '', prog = 0, tempo = 10, acorda = () => {}, desenha = null, pressa = 1;
+  let modo = '', prog = 0, tempo = 10, acorda = () => {}, desenha = false, lento = calmo, pressa = 1;
   const camadas = () => quer.h * 50; // 0,2 mm por camada
   const codigo = () => CAMPOS.map(c => quer[c]).join('-') + '-' + cor.id;
+  const rotulo = (t, resto) => { botao.firstElementChild.textContent = t; botao.lastElementChild.textContent = resto || ''; };
   const diz = t => { if (estado.textContent !== t) estado.textContent = t; };
   const mostra = () => {
     CAMPOS.forEach(c => {
@@ -69,29 +70,29 @@ if (raiz) {
     modo = raiz.dataset.modo = novo;
     botao.setAttribute('aria-disabled', novo === 'imprimindo');
     botao.style.setProperty('--p', 0);
-    botao.textContent = novo === 'previa' ? 'Dar o ok e imprimir' : novo === 'pronto' ? 'Imprimir de novo' : 'Imprimindo';
+    rotulo(novo === 'previa' ? 'Dar o ok e imprimir' : novo === 'pronto' ? 'Imprimir de novo' : 'Imprimindo');
     diz(novo === 'previa' ? 'Esta é a prévia. Gostou? Dê o ok e ela imprime.'
-      : novo === 'pronto' ? 'Pronto. Aqui foram segundos, na impressora são algumas horas.' : 'Imprimindo o seu vaso, camada por camada.');
+      : novo === 'pronto' ? 'Pronto. Na impressora são algumas horas.' : 'Imprimindo o seu vaso, camada por camada.');
     acorda();
   };
-  const imprime = () => { prog = calmo ? 2 : 0; pressa = 1; fase(calmo ? 'pronto' : 'imprimindo'); };
+  const imprime = () => { prog = lento ? 2 : 0; pressa = 1; fase(lento ? 'pronto' : 'imprimindo'); };
   const muda = (novo, corNova) => {
     const antes = quer.n;
     Object.assign(quer, novo);
-    if (antes && antes !== quer.n) suave.dobra = calmo ? 1 : 0; // as pétalas nascem de novo
+    if (antes && antes !== quer.n) suave.dobra = lento ? 1 : 0; // as pétalas nascem de novo
     if (corNova && corNova !== cor) troca(corNova);
     mostra();
   };
 
   /* A cor nova sobe pela peça, como na seção "Escolha a cor" */
   let corA = linear(cor.hex), corB = corA, onda = 2;
-  const troca = nova => { corA = corB; cor = nova; corB = linear(nova.hex); onda = calmo ? 2 : -.02; };
+  const troca = nova => { corA = corB; cor = nova; corB = linear(nova.hex); onda = lento ? 2 : -.02; };
 
-  const doLink = () => {
-    const m = /^#(\d+)-(\d+)-(\d+)-(\d+)-(\d+)(?:-([a-z-]+))?$/.exec(location.hash);
+  const doLink = texto => {
+    const m = /#(\d+)-(\d+)-(\d+)-(\d+)-(\d+)(?:-([a-z-]+))?$/.exec(texto);
     if (!m) return false;
     const novo = {};
-    for (let i = 0; i < 5; i++) { const c = form.elements[CAMPOS[i]]; novo[CAMPOS[i]] = limita(Math.round(+m[i + 1]), +c.min, +c.max); }
+    CAMPOS.forEach((c, i) => { const e = form.elements[c]; novo[c] = limita(Math.round(+m[i + 1]), +e.min, +e.max); });
     muda(novo, cores.find(c => c.id === m[6]));
     return true;
   };
@@ -107,7 +108,7 @@ if (raiz) {
     });
     muda(novo, cores[(cores.indexOf(cor) + 1 + Math.floor(Math.random() * (cores.length - 1))) % cores.length]);
     corA = corB; onda = 2; tempo = 6;
-    if (calmo || !desenha) return imprime();
+    if (lento) return imprime();
     fase('previa');
     clearTimeout(inventa.t);
     inventa.t = setTimeout(() => { if (modo === 'previa') imprime(); }, 900);
@@ -121,7 +122,25 @@ if (raiz) {
   });
   botao.addEventListener('click', () => { if (modo === 'imprimindo') pressa = 5; else imprime(); });
   acha('[data-vaso-outro]').addEventListener('click', () => { if (!desenha) ligar(true); inventa(); });
-  addEventListener('hashchange', () => { if (dados.link && doLink()) imprime(); });
+  const mandar = acha('[data-vaso-mandar]');
+  if (mandar) mandar.addEventListener('click', async () => {
+    const url = location.origin + '/vaso/#' + codigo(), texto = mandar.querySelector('span'), antes = texto.dataset.antes || (texto.dataset.antes = texto.textContent);
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title: 'Olha o vaso que eu montei', url });
+      await navigator.clipboard.writeText(url);
+      texto.textContent = 'Link copiado';
+    } catch (e) { if (e && e.name === 'AbortError') return; texto.textContent = 'Copie o endereço da página'; }
+    setTimeout(() => { texto.textContent = antes; }, 2600);
+  });
+  addEventListener('hashchange', () => { if (dados.link && doLink(location.hash)) imprime(); });
+  document.querySelectorAll('[data-vaso-pronto]').forEach(a => a.addEventListener('click', e => { // um vaso pronto da prateleira vira ponto de partida
+    if (!doLink(a.hash)) return;
+    e.preventDefault();
+    corA = corB; onda = 2; tempo = 6;
+    if (!desenha) ligar(true);
+    imprime();
+    raiz.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
+  }));
 
   /* ---------- o desenho ---------- */
   const FORMA = `
@@ -152,12 +171,12 @@ void main(){
 
   const PLASTICO = LUZ + `
 in vec3 vP,vN;in vec4 vD;flat in float vT;out vec4 o;
-uniform vec4 uG;uniform vec2 uK,uQ;uniform vec3 uOlho,uCorA,uCorB,uBico;uniform float uOnda,uCalor,uE;
+uniform vec4 uG;uniform vec2 uK,uQ;uniform vec3 uOlho,uCorA,uCorB,uBico;uniform float uOnda,uCalor,uE,uLinhas;
 void main(){
   vec3 olho=vec3(uOlho.x,uOlho.y*uE,uOlho.z),V=normalize(olho-vP),N=normalize(vN);
   float sai=1.;
   if(uE<0.){vec2 i=olho.xz+(vP.xz-olho.xz)*(olho.y/(olho.y-vP.y));if(max(abs(i.x),abs(i.y))>${MESA})discard;sai=.30*exp(-vP.y*3.6);if(sai<.01)discard;}
-  float parede=step(vT,.5),dentro=vD.z,f=vP.y*42.,w=fwidth(f),x=fract(f)-.5,k=parede*clamp(1.45-w*2.1,0.,1.);
+  float parede=step(vT,.5),dentro=vD.z,f=vP.y*uLinhas,w=fwidth(f),x=fract(f)-.5,k=parede*clamp(1.45-w*2.1,0.,1.);
   N=normalize(N+vec3(0,x*1.05*k*sv(.5,.5-w,abs(x)),0));
   float sulco=1.-k*.30*sv(.5-max(.2,w*1.2),.5,abs(x));
   float junta=sv(uOnda-.007,uOnda+.007,vD.x);
@@ -202,7 +221,7 @@ void main(){
   vS=s;gl_Position=uVP*vec4(vX.x,0.,vX.y,1.);
 }`;
   const CHAO_F = FORMA + `
-in vec2 vX;in float vS;out vec4 o;uniform vec3 uBico;uniform float uCalor,uCheio;uniform sampler2D uT;
+in vec2 vX;in float vS;out vec4 o;uniform vec3 uBico;uniform float uCalor,uCheio,uSo;uniform sampler2D uT;
 float ln(float x){float f=abs(fract(x-.5)-.5)/fwidth(x);return 1.-sv(.1,1.1,f);}
 void main(){
   vec2 d=abs(vX)-${MESA}+.11;float sd=length(max(d,0.))+min(max(d.x,d.y),0.)-.11,w=fwidth(sd),r=length(vX);
@@ -211,6 +230,7 @@ void main(){
   c+=vec3(.50,.32,.52)*sv(w*1.6,0.,abs(sd+.045))*.22;
   float an=atan(vX.y,vX.x)-uK.y,t=TAU/uG.x,b=borda(folha(0.),an-t*floor(an/t+.5));
   float som=max(vS*.80,sv(b+.20,b-.03,r)*.88)*uCheio;
+  if(uSo>.5){som=max(vS*.62,sv(b+.16,b-.02,r)*.80)*sv(.02,-.35,sd);o=vec4(vec3(.055,.012,.035)*som,som);return;}
   c*=1.-som;
   vec2 q=vX-uBico.xz;c+=vec3(1.,.34,.10)*uCalor*.040/(.05+dot(q,q)*2.6+uBico.y*uBico.y*5.);
   vec2 e=(vX-vec2(-1.17,.985))/vec2(.90,.225);
@@ -332,11 +352,11 @@ void main(){
     g.enable(g.DEPTH_TEST); g.enable(g.BLEND); g.enable(g.CULL_FACE); g.clearColor(0, 0, 0, 0);
     CAMPOS.forEach(c => { suave[c] = quer[c]; });
     suave.dobra = 1;
-    let giro = -.5, sobe = .245, solta = false, cabeca = 0, cheio = 1, folga = 12, luz = leve || calmo ? 1 : 0;
+    let giro = -.5, sobe = .245, solta = false, so = false, cabeca = 0, cheio = 1, folga = 12, luz = lento ? 1 : 0;
     const bico = [0, 3, 0], CLARO = [g.ONE, g.ONE], NORMAL = [g.ONE, g.ONE_MINUS_SRC_ALPHA];
 
     const quadro = (dt, { larg, alt }) => {
-      const pula = calmo || leve;
+      const pula = lento;
       let mexe = false;
       for (const k in suave) { // a forma vai macia até o valor escolhido
         const fim = k === 'dobra' ? 1 : quer[k], d = fim - suave[k];
@@ -346,7 +366,7 @@ void main(){
         prog += dt / tempo * (1 + PASSO) * pressa;
         const n = Math.min(camadas(), Math.max(1, Math.ceil(prog * camadas())));
         botao.style.setProperty('--p', limita(prog, 0, 1).toFixed(3));
-        botao.textContent = 'Camada ' + n.toLocaleString('pt-BR') + ' de ' + camadas().toLocaleString('pt-BR');
+        rotulo('Camada ' + n.toLocaleString('pt-BR'), ' de ' + camadas().toLocaleString('pt-BR'));
         if (prog >= 1 + PASSO) { prog = 2; folga = 14; fase('pronto'); }
         mexe = true;
       }
@@ -364,11 +384,11 @@ void main(){
       if (pula) cheio = alvoCheio; else if (Math.abs(alvoCheio - cheio) > .004) { cheio += (alvoCheio - cheio) * (1 - Math.exp(-dt * 9)); mexe = true; } else cheio = alvoCheio;
 
       /* câmera: lente longa, um pouco de cima, com a base do vaso sempre no mesmo lugar */
-      const H = suave.h / 10, D = 9.5, A = alvo.clientHeight, perto = 1 / (.55 + .0225 * suave.h);
-      const px = Math.min(A * .415, alvo.clientWidth * .40) * perto, f = px * 2 * D / alt, prop = larg / alt, meio = H * .5;
+      const H = suave.h / 10, D = 9.5, A = alvo.clientHeight, perto = 1 / (1 + (suave.h - 20) * (suave.h > 20 ? .044 : .029));
+      const px = Math.min(A * .415, alvo.clientWidth * (larg > 700 ? .40 : .375)) * perto, f = px * 2 * D / alt, prop = larg / alt, meio = H * .5;
       const cs = Math.cos(sobe), sn = Math.sin(sobe), olho = [0, meio + D * sn, D * cs], perto0 = 2, longe = 40;
       const ver = (x, y, z) => { const Y = y - olho[1], Z = z - olho[2]; return [x, cs * Y - sn * Z, sn * Y + cs * Z]; };
-      const o0 = ver(0, 0, 0), oy = 1 - (alvo.clientHeight * .815 - tela.offsetTop) / alt * 2 - f * o0[1] / -o0[2];
+      const o0 = ver(0, 0, 0), oy = 1 - (A * .825 - tela.offsetTop) / alt * 2 - f * o0[1] / -o0[2];
       const col = (e, w) => [f / prop * e[0], f * e[1] - oy * e[2], (longe + perto0) / (perto0 - longe) * e[2] + (w ? 2 * longe * perto0 / (perto0 - longe) : 0), -e[2]];
       const VP = new Float32Array([...col([1, 0, 0]), ...col([0, cs, sn]), ...col([0, -sn, cs]), ...col(ver(0, 0, 0), 1)]);
 
@@ -377,18 +397,18 @@ void main(){
       const an = t * TAU + giro, c = cabeca;
       bico[0] = rb * Math.cos(an) * c + .5 * (1 - c); bico[1] = v * H + (1 - c) * 2.4; bico[2] = rb * Math.sin(an) * c;
       const comum = { uVP: VP, uF: R, uG: [n, tw, H, .0126], uK: [k, giro], uQ: [modo === 'previa' ? 0 : q, PASSO], uOlho: olho, uBico: bico, uCalor: modo === 'imprimindo' ? c : c * c * .6,
-        uCorA: corA, uCorB: corB, uOnda: onda, uCheio: cheio, uT: 0, uE: 1, uFan: 0, uCorte: [-1, 0], uPos: [0, 0, 0], uVis: 1, uForca: 1 };
+        uCorA: corA, uCorB: corB, uOnda: onda, uCheio: cheio, uT: 0, uE: 1, uFan: 0, uSo: so ? 1 : 0, uLinhas: so ? 66 : 42, uCorte: [-1, 0], uPos: [0, 0, 0], uVis: 1, uForca: 1 };
 
       g.viewport(0, 0, tela.width, tela.height);
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
       g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex);
       g.blendFunc(...NORMAL); g.disable(g.CULL_FACE);
-      usar(g, P.metal, comum, { uCalor: 0 }); g.bindVertexArray(mBei); g.drawArrays(g.TRIANGLES, 0, beira.length / 7);
+      if (!so) { usar(g, P.metal, comum, { uCalor: 0 }); g.bindVertexArray(mBei); g.drawArrays(g.TRIANGLES, 0, beira.length / 7); }
       g.depthMask(false);
       usar(g, P.chao, comum); g.bindVertexArray(chao); g.drawElements(g.TRIANGLES, mi.length, g.UNSIGNED_SHORT, 0);
       const solido = modo !== 'previa';
       g.enable(g.CULL_FACE);
-      if (solido && !leve) {
+      if (solido && !leve && !so) {
         g.disable(g.DEPTH_TEST); g.blendFunc(...CLARO); g.frontFace(g.CW);
         usar(g, P.vaso, comum, { uE: -1 }); g.bindVertexArray(vaso); g.drawElementsInstanced(g.TRIANGLES, soParede, g.UNSIGNED_SHORT, 0, n);
         g.blendFunc(...NORMAL); g.enable(g.DEPTH_TEST);
@@ -423,13 +443,15 @@ void main(){
     acorda = animar(tela, quadro, leve);
     arrastar(tela, (dx, dy) => { giro -= dx * .009; sobe = limita(sobe + dy * .004, .05, .8); folga = 6; acorda(); }, p => { solta = p; acorda(); });
     /* usado por fonte/ferramentas/vaso/fotos.py para fazer as imagens paradas */
-    raiz.pose = (novoModo, p, g2, s2) => { fase(novoModo); prog = p; giro = g2; sobe = s2 === undefined ? sobe : s2; cabeca = novoModo === 'imprimindo' ? 1 : 0; cheio = novoModo === 'previa' ? 0 : 1; onda = 2; luz = 1; folga = 0; suave.dobra = 1; quadro(.0001, { larg: tela.clientWidth, alt: tela.clientHeight }); };
+    raiz.pose = (novoModo, p, g2, s2, soVaso) => { fase(novoModo); so = !!soVaso; Object.assign(suave, quer); prog = p; giro = g2; sobe = s2 === undefined ? sobe : s2; cabeca = novoModo === 'imprimindo' ? 1 : 0; cheio = novoModo === 'previa' ? 0 : 1; onda = 2; luz = 1; folga = 0; suave.dobra = 1; quadro(.0001, { larg: tela.clientWidth, alt: tela.clientHeight }); };
     raiz.classList.add('viva');
     acorda();
   };
 
   /* Sem placa de vídeo: fica a foto parada do vaso, e o desenho só liga se a pessoa mexer */
   const parado = () => {
+    lento = true;
+    imprime();
     if (acha('.palco__parado')) return;
     const i = new Image();
     i.className = 'palco__parado'; i.alt = ''; i.decoding = 'async'; i.src = dados.parado;
@@ -439,7 +461,7 @@ void main(){
     if (desenha) return;
     const g = abrirGL(tela, false) || (aceitaLento && abrirGL(tela, true));
     if (!g) return parado();
-    const leve = !!aceitaLento;
+    const leve = !!acha('.palco__parado');
     desenha = true;
     tela.addEventListener('webglcontextlost', e => e.preventDefault(), { once: true });
     tela.addEventListener('webglcontextrestored', () => montar(g, leve).catch(parado), { once: true });
@@ -447,7 +469,7 @@ void main(){
   };
 
   CAMPOS.forEach(c => { quer[c] = +form.elements[c].value; });
-  if (!dados.link || !doLink()) mostra();
+  if (!dados.link || !doLink(location.hash)) mostra();
   imprime();
   requestAnimationFrame(() => setTimeout(() => ligar(false), 0));
 }

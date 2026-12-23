@@ -47,7 +47,10 @@ def malha(f, parede=PAREDE, fundo=FUNDO, por_petala=48, passo=0.8):
         tri += [np.c_[a + i, a + j, b + j], np.c_[a + i, b + j, b + i]]
     u, c0, c1 = (len(aneis) - 1) * N, len(pts) - 2, len(pts) - 1
     tri += [np.c_[np.full(N, c0), j, i], np.c_[np.full(N, c1), u + i, u + j]]
-    return pts, np.concatenate(tri)
+    # Na tela o eixo de profundidade aponta para quem olha; na impressora, para longe. Sem virar,
+    # o vaso sairia espelhado, torcendo para o lado contrário do que o cliente viu.
+    pts[:, 1] *= -1
+    return pts, np.concatenate(tri)[:, ::-1]
 
 
 def salvar_stl(caminho, pts, tri):
@@ -79,5 +82,7 @@ if __name__ == "__main__":
     salvar_stl(nome, pts, tri)
     ang, _ = inclinacao(*f.values())
     larg = np.ptp(pts[:, :2], axis=0).max() / 10
+    if volume(pts, tri) <= 0:
+        sys.exit("O modelo saiu do avesso. Não imprima.")
     print(f"{nome}: {f['altura']} cm de altura, {larg:.1f} cm de largura, cor {cor or 'a combinar'}")
     print(f"Plástico no modelo: {volume(pts, tri) / 1000 * 1.24:.0f} g. Inclinação maior: {ang:.0f} graus (sem suporte até 55).")

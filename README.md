@@ -2,7 +2,7 @@
 
 Site da Lilla em 3D, impressão 3D sob encomenda em Sinop, MT. Publicado em https://lillaem3d.com.br pelo Cloudflare Pages: cada envio para a branch `main` publica sozinho, em 1 a 2 minutos.
 
-A ideia do site é uma estante: cada peça num vão colorido, com etiqueta de preço, e um vão vazio para a ideia de quem visita. O feed do Instagram usa o mesmo desenho.
+A ideia do site é uma estante: cada peça num vão colorido, com etiqueta de preço, e um vão vazio para a ideia de quem visita. Em cima dela fica o palco, onde a pessoa monta um vaso em 3D, vê a prévia, dá o ok e ele se imprime. O feed do Instagram usa o desenho da estante.
 
 ## O dia a dia
 
@@ -14,6 +14,9 @@ A ideia do site é uma estante: cada peça num vão colorido, com etiqueta de pr
 | Trocar as peças da página inicial | `fonte/paginas/inicio.html`: linhas `{% nicho ... %}` (estante) e `{% pecas ... %}` (grade) |
 | Incluir ou tirar uma cor | `fonte/dados/cores.json`. A seção "Escolha a cor" muda sozinha |
 | Pôr outra peça no "Escolha a cor" | Uma linha em `fonte/ferramentas/estudio/tons.py`, rodar `python3 tons.py nome` e acrescentar em `vitrine`, no `cores.json` |
+| Chegou pedido do vaso montado no site | `fonte/ferramentas/vaso/LEIA.md`: do link do pedido ao arquivo de impressão |
+| Chegou pedido de chaveiro com nome | `fonte/ferramentas/chaveiro/LEIA.md` |
+| Trocar os vasos prontos de `/vaso/` | `fonte/dados/vasos.json` |
 | Mudar uma resposta | `fonte/dados/duvidas.json` |
 | Ajustar o simulador ou a tabela de chaveiros | `fonte/dados/faixas.json` |
 
@@ -27,12 +30,12 @@ Depois de qualquer mudança:
 
 - `fonte/`: tudo o que se edita.
   - `site.json`: nome, WhatsApp, Instagram, link do Google e endereços curtos: `/whatsapp`, `/zap`, `/cartao`, `/insta` e `/avaliar` (abre a avaliação no Google).
-  - `paginas/`: `inicio`, `pecas`, `religiosos`, `presentes`, `reposicao`, `brindes`, `materiais`, `como-pedir` e `404`. O bloco no topo de cada arquivo tem o título e a descrição do Google, a imagem de compartilhamento (`capa`) e a mensagem padrão do WhatsApp daquela página.
-  - `partes/`: pedaços que se repetem. `peca.html` é o modelo da página de cada peça, `ideia.html` é o vão vazio.
+  - `paginas/`: `inicio`, `pecas`, `vaso`, `religiosos`, `presentes`, `reposicao`, `brindes`, `materiais`, `como-pedir` e `404`. O bloco no topo de cada arquivo tem o título e a descrição do Google, a imagem de compartilhamento (`capa`) e a mensagem padrão do WhatsApp daquela página.
+  - `partes/`: pedaços que se repetem. `peca.html` é o modelo da página de cada peça, `ideia.html` é o vão vazio, `vaso.html` é o palco e `chaveiro.html` é o chaveiro com nome.
   - `dados/`: peças, cores, dúvidas e simulador.
   - `img/`: fotos em 4:5. `nicho-*.jpg` são as quadradas da estante da página inicial, com o fundo vazio em `nicho-*-vazio.jpg`. `previa-foto` e `previa-modelo` são o par da comparação e precisam ter o mesmo enquadramento.
   - `capas/` e `icones/`: gerados por `ferramentas/capas/gerar.py`.
-  - `css/lilla.css`, `js/site.js`, `js/simulador.js`, `js/cores.js` (a peça que muda de cor) e `fontes/` (Fraunces e DM Sans, com as licenças).
+  - `css/lilla.css`, `js/site.js`, `js/simulador.js`, `js/cores.js` (a peça que muda de cor), `js/vaso.js` e `js/chaveiro.js` (os desenhos em 3D, com a base comum em `js/palco3d.js`) e `fontes/` (Fraunces e DM Sans, com as licenças).
 - `site/`: o site pronto. Não edite aqui, porque é refeito a cada build.
 - `fonte/instagram/`: artes do Instagram, reels e o gerador, no mesmo desenho do site. Tem um `LEIA.md` próprio.
 - `fonte/ferramentas/estudio/`: o estúdio que transforma foto de celular em foto de produto, com os recortes das peças. Tem um `LEIA.md` próprio.
@@ -50,11 +53,16 @@ O build cria uma página por peça em `/pecas/<slug>/`, o `sitemap.xml`, os dado
 - `{% foto nome alt="..." tam="..." %}`: foto de `fonte/img/nome.jpg` em vários tamanhos.
 - `{% nicho slug foto=nicho-nome i=0 %}`: vão da estante que se imprime de baixo para cima. `so=largo` mostra só no computador.
 - `{% pecas todas %}`, `{% pecas fe %}` ou `{% pecas slug-1,slug-2 %}`: cartões de peça.
+- `{% dados_vaso %}`, `{% preco_vaso 5-90-50-55-20 %}`, `{% vasos_prontos %}`, `{% dados_chaveiro %}` e `{% tintas base Amarelo %}`: as partes em 3D. A página que usa precisa de `vaso: sim` ou `chaveiro: sim` no topo, e de `topo: noite` para o cabeçalho escuro.
 - `{% duvidas todas %}`, `{% paleta Preto %}`, `{% vitrine %}`, `{% icone nome %}`, `{% bolinhas 2 %}`, `{% total_pecas %}`, `{% ate_cm media %}`, `{% tabela_chaveiro %}`, `{% faixa ... %}` e `{% dados_simulador %}`.
 
 ## Simulador e tabela de chaveiros
 
 Usam a mesma conta da calculadora de preços da Lilla (filamento, máquina, falhas, trabalho e lucro, arredondado de R$ 5 em R$ 5; a partir de 10 peças iguais entra o lucro de brinde). As faixas foram conferidas com as peças que já têm preço, para o simulador não desmentir a vitrine. Ao rodar o build, ele mostra a tabela para 1 peça. Só os preços finais vão para a página, nunca os custos.
+
+## As partes em 3D
+
+WebGL2 puro, sem biblioteca: 12 KB no vaso e 6 KB no chaveiro. O desenho só roda enquanto aparece na tela e enquanto algo se mexe. Em aparelho sem placa de vídeo, ou sem JavaScript, fica uma imagem parada no mesmo lugar. A cena usa medidas reais, e a mesa tem os 25,6 cm da impressora. A política de segurança do site barra script dentro do HTML, então tudo fica em arquivo.
 
 ## Regras do conteúdo
 
@@ -64,7 +72,7 @@ Usam a mesma conta da calculadora de preços da Lilla (filamento, máquina, falh
 - Só fotos reais de peças feitas pela Lilla. Pode trocar o fundo e a luz, não a peça. Montagem precisa ser avisada.
 - Peça de modelo que não permite venda entra como `"exemplo": true`: sem preço e com o botão "Quero algo parecido".
 - Peça que só existe na medida do cliente entra como `"sob_medida": true`. O chaveiro usa `"tabela": "chaveiro"`: a etiqueta mostra o preço do lote de 10, tirado da mesma tabela da página de brindes.
-- Imagem que não é foto de peça nossa entra com `"ilustrativa": true`, e a página avisa "Imagem ilustrativa". As duas que existem (chaveiros e engrenagem) foram feitas em `fonte/ferramentas/imagens3d/`.
+- Imagem que não é foto de peça nossa entra com `"ilustrativa": true`, e a página avisa "Imagem ilustrativa". As que existem são chaveiros e engrenagem, feitas em `fonte/ferramentas/imagens3d/`, e o vaso, tirada do próprio desenho em 3D. Quando sair o primeiro vaso da impressora, trocar pela foto.
 - Falar direto: "fazemos", "entregamos", "respondemos". Nada de "dá para fazer", "a gente vê se dá" ou "costuma".
 - Sinop aparece uma vez na abertura, uma na entrega e uma no rodapé. Não repetir em títulos e parágrafos.
 - Não citar o nome de quem atende nem de ninguém da equipe.

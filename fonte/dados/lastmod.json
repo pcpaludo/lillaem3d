@@ -1,11 +1,11 @@
 {
  "/": {
-  "marca": "1db8ce2098",
+  "marca": "75a799d2f2",
   "data": "2026-12-23"
  },
  "/brindes/": {
-  "marca": "dcd92d3844",
-  "data": "2026-12-22"
+  "marca": "2a47312eff",
+  "data": "2026-12-23"
  },
  "/como-pedir/": {
   "marca": "96e37fe9bd",
@@ -16,43 +16,43 @@
   "data": "2026-12-23"
  },
  "/pecas/": {
-  "marca": "1e706eb438",
+  "marca": "e121d5f50a",
   "data": "2026-12-23"
  },
  "/pecas/batata-frita-articulada/": {
-  "marca": "e55471b545",
+  "marca": "9d1a466861",
   "data": "2026-12-23"
  },
  "/pecas/cachorro-salsicha-porta-objetos/": {
-  "marca": "a15267aabc",
+  "marca": "141fb157ee",
   "data": "2026-12-23"
  },
  "/pecas/caveira-porta-joias/": {
-  "marca": "db6180e058",
+  "marca": "ac136f6c01",
   "data": "2026-12-23"
  },
  "/pecas/chaveiro-com-logo/": {
-  "marca": "167bd3d9d1",
+  "marca": "8748b2a005",
   "data": "2026-12-23"
  },
  "/pecas/cruz-coroa-de-espinhos/": {
-  "marca": "f404fc0798",
+  "marca": "16178f4576",
   "data": "2026-12-23"
  },
  "/pecas/dragao-articulado/": {
-  "marca": "a502437036",
+  "marca": "f8fdfc153e",
   "data": "2026-12-23"
  },
  "/pecas/escultura-mulher-com-passaro/": {
-  "marca": "fe843d53ad",
+  "marca": "9e59f9df58",
   "data": "2026-12-23"
  },
  "/pecas/jesus-sentado/": {
-  "marca": "5357074af9",
+  "marca": "2bf56821bc",
   "data": "2026-12-23"
  },
  "/pecas/nossa-senhora-aparecida-porta-terco/": {
-  "marca": "738aeaf3c1",
+  "marca": "c0232632c2",
   "data": "2026-12-23"
  },
  "/pecas/organizador-4-divisorias/": {
@@ -60,7 +60,7 @@
   "data": "2026-12-23"
  },
  "/pecas/organizador-de-controles-de-parede/": {
-  "marca": "e5dbeb1847",
+  "marca": "e6f6712bb4",
   "data": "2026-12-23"
  },
  "/pecas/organizador-de-pia/": {
@@ -68,7 +68,7 @@
   "data": "2026-12-23"
  },
  "/pecas/peca-de-reposicao/": {
-  "marca": "ce2915c2fc",
+  "marca": "7c2c686e55",
   "data": "2026-12-23"
  },
  "/pecas/porta-cotonete-e-algodao/": {
@@ -80,7 +80,7 @@
   "data": "2026-12-23"
  },
  "/pecas/presepio-minimalista/": {
-  "marca": "3ebc9cf878",
+  "marca": "1aed353a6b",
   "data": "2026-12-23"
  },
  "/pecas/suporte-para-controle/": {
@@ -88,11 +88,11 @@
   "data": "2026-12-23"
  },
  "/pecas/vila-na-montanha/": {
-  "marca": "e6d8287acf",
+  "marca": "a4197a4ae1",
   "data": "2026-12-23"
  },
  "/presentes/": {
-  "marca": "16944e7ec9",
+  "marca": "da46bbaec1",
   "data": "2026-12-23"
  },
  "/religiosos/": {
@@ -102,5 +102,9 @@
  "/reposicao/": {
   "marca": "8bd956652c",
   "data": "2026-12-22"
+ },
+ "/vaso/": {
+  "marca": "98ad028014",
+  "data": "2026-12-23"
  }
 }

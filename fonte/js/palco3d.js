@@ -6,10 +6,14 @@ const linear = hex => [1, 3, 5].map(i => Math.pow(parseInt(hex.slice(i, i + 2), 
 const limita = (x, a, b) => Math.min(b, Math.max(a, x));
 const macio = (a, b, x) => { x = limita((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 
-/* leve: aparelho sem placa de vídeo. Aí nada se anima sozinho, só redesenha quando a pessoa mexe. */
-const abrirGL = (tela, aceitaLento) => tela.getContext('webgl2', {
-  alpha: true, antialias: true, premultipliedAlpha: true, failIfMajorPerformanceCaveat: !aceitaLento
-});
+/* Aparelho sem placa de vídeo desenha 3D no processador e trava a página. Nele nada se anima sozinho:
+   fica a imagem parada, e o desenho só liga (aceitaLento) quando a pessoa mexe. */
+const abrirGL = (tela, aceitaLento) => {
+  const g = tela.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, failIfMajorPerformanceCaveat: !aceitaLento });
+  if (!g || aceitaLento) return g;
+  const info = g.getExtension('WEBGL_debug_renderer_info');
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : g.RENDERER)) ? null : g;
+};
 
 /* Compila tudo sem parar a página: pede a compilação e só pergunta o resultado quando estiver pronto. */
 const compilar = (g, fontes) => new Promise((ok, erro) => {

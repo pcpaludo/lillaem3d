@@ -14,6 +14,7 @@ import re
 import shlex
 import shutil
 import sys
+import unicodedata
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -26,6 +27,7 @@ CACHE = RAIZ / ".cache" / "img"
 SITE = json.loads((FONTE / "site.json").read_text(encoding="utf-8"))
 FAIXAS = json.loads((FONTE / "dados" / "faixas.json").read_text(encoding="utf-8"))
 CORES = json.loads((FONTE / "dados" / "cores.json").read_text(encoding="utf-8"))
+VASOS = json.loads((FONTE / "dados" / "vasos.json").read_text(encoding="utf-8"))["prontos"]
 DUVIDAS = json.loads((FONTE / "dados" / "duvidas.json").read_text(encoding="utf-8"))["itens"]
 _p = json.loads((FONTE / "dados" / "pecas.json").read_text(encoding="utf-8"))
 PECAS, GRUPOS = _p["itens"], _p["grupos"]
@@ -54,11 +56,22 @@ def hash_curto(dados):
     return hashlib.sha256(dados).hexdigest()[:10]
 
 
+def sem_acento(texto):
+    """Como a cor aparece no código do vaso: "Azul-claro" vira "azul-claro", "Lilás" vira "lilas"."""
+    return "".join(c for c in unicodedata.normalize("NFD", texto.lower()) if not unicodedata.combining(c))
+
+
 def reais(valor):
     return f"R$ {valor}"
 
 
+def endereco(p):
+    return p.get("pagina") or f'/pecas/{p["slug"]}/'
+
+
 def preco_html(p, longo=False):
+    if p["slug"] == "vaso":
+        return f'<span class="preco">A partir de {reais(faixa_vaso()[0])}</span>'
     if p.get("exemplo"):
         return '<span class="preco preco--orcar">Exemplo</span>'
     if p.get("preco"):
@@ -271,6 +284,12 @@ def preco_vaso(n, torcao, barriga, boca, altura):
     return math.ceil((p["r"][0] + p["r"][1] * g + p["r"][2] * h) / arred - 1e-9) * arred
 
 
+def faixa_vaso():
+    """Do vaso mais barato ao mais caro que a página deixa montar."""
+    todos = [preco_vaso(n, 0, b, m, h) for n in (3, 9) for b in (0, 100) for m in (0, 100) for h in (10, 25)]
+    return min(todos), max(todos)
+
+
 def dados_vaso(fotos, com_link):
     """O que o vaso.js precisa saber: a conta, o WhatsApp e a imagem parada. com_link: a forma fica guardada no endereço."""
     return {"zap": f"https://wa.me/{SITE['whatsapp']}", "conta": conta_vaso(), "parado": fotos.copiar("vaso/parado.webp"), "link": com_link}
@@ -329,16 +348,29 @@ class Montador:
         foto = op.get("foto", f["arquivo"])
         vazio = self.fotos.pegar(f"{foto}-vazio")["avif"][0][1]
         largo = op.get("so") == "largo"
-        return (f'<li class="nicho{" nicho--largo" if largo else ""}" style="--i:{op.get("i", "0")}"><a class="nicho__link" href="/pecas/{p["slug"]}/">'
+        return (f'<li class="nicho{" nicho--largo" if largo else ""}" style="--i:{op.get("i", "0")}"><a class="nicho__link" href="{endereco(p)}">'
                 f'<span class="nicho__vao"><img class="nicho__fundo" src="{vazio}" alt="" width="240" height="240">'
                 + self.fotos.tag(foto, op.get("alt", f["alt"]), "(min-width: 900px) 200px, 30vw", "nicho__foto", not largo, 540)
                 + f'</span><span class="nicho__etiqueta"><span class="nicho__nome">{p["curto"]}</span>'
                 + (f'<span class="nicho__preco">{reais(p["preco"])}</span>' if p.get("preco") else '<span class="nicho__preco nicho__preco--orcar">Pergunte o preço</span>')
                 + '</span></a></li>')
 
+    def vasos_prontos(self):
+        """A prateleira de vasos da página /vaso/: cada um abre no palco, para a pessoa mudar o que quiser."""
+        saida = []
+        for v in VASOS:
+            *forma, altura, cor = re.match(r"(\d+)-(\d+)-(\d+)-(\d+)-(\d+)-([a-z-]+)$", v["codigo"]).groups()
+            nome_cor = next(c["nome"] for c in CORES["pla"] if sem_acento(c["nome"]) == cor).lower()
+            saida.append(
+                f'<li class="nicho nicho--vaso" style="--fundo:{v["fundo"]}"><a class="nicho__link" href="#{v["codigo"]}" data-vaso-pronto><span class="nicho__vao">'
+                f'<img src="{self.fotos.copiar("vaso/" + v["id"] + ".webp")}" alt="Prévia do vaso {v["nome"]}, na cor {nome_cor}" width="400" height="400" loading="lazy" decoding="async"></span>'
+                f'<span class="nicho__etiqueta"><span class="nicho__nome">{v["nome"]}</span><span class="nicho__linha">{altura} cm, {nome_cor}</span>'
+                f'<span class="nicho__preco">{reais(preco_vaso(*map(int, forma), int(altura)))}</span></span></a></li>')
+        return "\n".join(saida)
+
     def cartao(self, p, tam="(min-width: 1100px) 280px, (min-width: 700px) 30vw, 45vw", titulo="h3"):
         f = p["fotos"][0]
-        return (f'<li class="peca" data-grupo="{p["grupo"]}"><a class="peca__link" href="/pecas/{p["slug"]}/">'
+        return (f'<li class="peca" data-grupo="{p["grupo"]}"><a class="peca__link" href="{endereco(p)}">'
                 + self.fotos.tag(f["arquivo"], f["alt"], tam, "peca__foto", False, 1080)
                 + f'<div class="peca__etiqueta"><{titulo} class="peca__nome">{p["nome"]}</{titulo}>{preco_html(p)}</div></a></li>')
 
@@ -362,10 +394,10 @@ class Montador:
             f'<span class="sanfona__icone" aria-hidden="true"></span></summary>'
             f'<div class="sanfona__resposta"><p>{d["resposta"]}</p></div></details>' for d in itens)
 
-    def paleta(self, marcada):
-        """As cores como botões de escolha, na seção "Escolha a cor"."""
+    def paleta(self, marcada, grupo="cor"):
+        """As cores como botões de escolha: na seção "Escolha a cor", no vaso e no chaveiro."""
         return "\n".join(
-            f'<label class="tinta"><input type="radio" name="cor" value="{c["hex"]}" data-na="{c.get("na", c["nome"].lower())}"{" checked" if c["nome"] == marcada else ""}>'
+            f'<label class="tinta"><input type="radio" name="{grupo}" value="{c["hex"]}" data-na="{c.get("na", c["nome"].lower())}"{" checked" if c["nome"] == marcada else ""}>'
             f'<span class="tinta__bola" style="--tinta:{c["hex"]}"></span><span class="tinta__nome">{c["nome"]}</span></label>'
             for c in CORES["pla"])
 
@@ -405,6 +437,9 @@ class Montador:
             return self.duvidas(resto or "inicio")
         if nome == "paleta":
             return self.paleta(resto)
+        if nome == "tintas":
+            grupo, marcada = resto.split(" ", 1)
+            return self.paleta(marcada, grupo)
         if nome == "vitrine":
             return self.vitrine()
         if nome == "total_pecas":
@@ -424,8 +459,14 @@ class Montador:
             return "\n".join(f'<tr><th scope="row">{n}</th><td>R$ {a} a {z}</td><td>R$ {cada(a / n)} a {cada(z / n)}</td></tr>' for n, a, z in tabela_chaveiro())
         if nome == "dados_vaso":
             return escape(json.dumps(dados_vaso(self.fotos, resto == "link"), ensure_ascii=False, separators=(",", ":")))
+        if nome == "dados_chaveiro":
+            return escape(json.dumps({"zap": f"https://wa.me/{SITE['whatsapp']}", "parado": self.fotos.copiar("chaveiro/parado.webp")}, separators=(",", ":")))
+        if nome == "chaveiro_parado":
+            return self.fotos.copiar("chaveiro/parado.webp")
         if nome == "preco_vaso":
             return reais(preco_vaso(*map(int, (resto or VASO_PADRAO).split("-"))))
+        if nome == "vasos_prontos":
+            return self.vasos_prontos()
         if nome == "vaso_parado":
             return self.fotos.copiar("vaso/parado.webp")
         if nome == "dados_simulador":
@@ -509,6 +550,13 @@ def minificar_css(css):
     return css.replace(";}", "}").strip() + "\n"
 
 
+def enxugar_js(js):
+    """Tira recuo e comentário que ocupa a linha inteira. Não mexe no resto, para não quebrar texto nem endereço."""
+    js = re.sub(r"(?ms)^[ \t]*/\*.*?\*/[ \t]*\n", "", js)
+    js = re.sub(r"(?m)^[ \t]*//.*\n", "", js)
+    return re.sub(r"(?m)^[ \t]+", "", re.sub(r"\n{2,}", "\n", js))
+
+
 # ---------------------------------------------------------------- montagem
 
 def principal():
@@ -537,13 +585,14 @@ def principal():
     css = minificar_css(com_fontes(ler(FONTE / "css" / "lilla.css")))
     # O vaso e o chaveiro usam a mesma base 3D: cada página leva um arquivo só, com as duas partes dentro.
     base_3d = ler(FONTE / "js" / "palco3d.js")
-    com_base = lambda nome: "(() => {\n'use strict';\n" + base_3d + ler(FONTE / "js" / nome) + "})();\n"
+    com_base = lambda nome: enxugar_js("(() => {\n'use strict';\n" + base_3d + ler(FONTE / "js" / nome) + "})();\n")
     arquivos = {
         "css": ("css/lilla", css, "css"),
         "js_site": ("js/site", ler(FONTE / "js" / "site.js"), "js"),
         "js_sim": ("js/simulador", ler(FONTE / "js" / "simulador.js"), "js"),
         "js_cores": ("js/cores", ler(FONTE / "js" / "cores.js"), "js"),
         "js_vaso": ("js/vaso", com_base("vaso.js"), "js"),
+        "js_chaveiro": ("js/chaveiro", com_base("chaveiro.js"), "js"),
     }
     nomes = {}
     for chave, (caminho, conteudo, tipo) in arquivos.items():
@@ -572,7 +621,7 @@ def principal():
             "wa_padrao": wa(meta.get("mensagem") or SITE["msg_padrao"]),
             "css": nomes["css"],
             "js_site": nomes["js_site"],
-            "js_extra": "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in (("js_vaso", "vaso"), ("js_sim", "simulador"), ("js_cores", "cores")) if meta.get(campo) == "sim"),
+            "js_extra": "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in (("js_vaso", "vaso"), ("js_chaveiro", "chaveiro"), ("js_sim", "simulador"), ("js_cores", "cores")) if meta.get(campo) == "sim"),
             "cor_tema": "#2A0A1A" if meta.get("topo") == "noite" else "#CDBADD",
             "classe_topo": " topo--noite" if meta.get("topo") == "noite" else "",
             "robos": '<meta name="robots" content="noindex">' if meta.get("indexar") == "nao" else "",
@@ -580,7 +629,7 @@ def principal():
             "tipo_og": meta.get("tipo_og", "website"),
             "preco_og": meta.get("preco_og", ""),
         })
-        for item in ("inicio", "pecas", "religiosos", "presentes", "materiais", "reposicao", "brindes", "como-pedir"):
+        for item in ("inicio", "pecas", "vaso", "religiosos", "presentes", "materiais", "reposicao", "brindes", "como-pedir"):
             ctx["atual_" + item.replace("-", "_")] = ' aria-current="page"' if id_pagina == item else ""
         ctx["conteudo"] = montador.montar(corpo, ctx)
         ctx["chamada"] = "" if meta.get("chamada") == "nao" else montador.montar(ler(FONTE / "partes" / "chamada.html"), ctx)
@@ -610,16 +659,24 @@ def principal():
                            "publisher": {"@id": SITE["url"] + "/#negocio"}})
         elif meta.get("migalha"):
             blocos.append(ld_migalhas([("Início", "/"), (meta["migalha"], meta["caminho"])]))
+        if meta["caminho"] == "/vaso/":
+            de, ate = faixa_vaso()
+            blocos.append({"@type": "Product", "@id": SITE["url"] + "/vaso/#peca", "name": "Vaso do seu jeito", "description": meta["descricao"], "url": SITE["url"] + "/vaso/",
+                           "image": [SITE["url"] + fotos.pegar("vaso-conjunto")["jpg"][-1][1]], "brand": {"@type": "Brand", "name": SITE["nome"]}, "category": GRUPOS["presente"]["titulo"],
+                           "offers": {"@type": "AggregateOffer", "lowPrice": f"{de}.00", "highPrice": f"{ate}.00", "offerCount": len(CORES["pla"]), "priceCurrency": "BRL",
+                                      "availability": "https://schema.org/InStock", "url": SITE["url"] + "/vaso/"}})
         if meta.get("faq") == "sim":
             blocos.append(ld_faq(DUVIDAS))
         if arquivo.stem == "pecas":
             blocos.append({"@type": "ItemList", "name": "Peças da Lilla em 3D", "itemListElement": [
-                {"@type": "ListItem", "position": i + 1, "url": f'{SITE["url"]}/pecas/{p["slug"]}/', "name": p["nome"]} for i, p in enumerate(PECAS)]})
+                {"@type": "ListItem", "position": i + 1, "url": SITE["url"] + endereco(p), "name": p["nome"]} for i, p in enumerate(PECAS)]})
         publicar(meta, corpo, arquivo.stem, blocos)
 
     # Uma página por peça
     modelo = ler(FONTE / "partes" / "peca.html")
     for n, p in enumerate(PECAS):
+        if p.get("pagina"):
+            continue
         g = GRUPOS[p["grupo"]]
         caminho = f'/pecas/{p["slug"]}/'
         galeria = "\n".join(
