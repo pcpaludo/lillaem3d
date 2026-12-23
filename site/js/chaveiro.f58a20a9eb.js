@@ -171,7 +171,7 @@ in vec2 a;uniform mat4 uM;uniform vec2 uTam;uniform float uSombra;out vec2 vX;fl
 void main(){
 float i=float(gl_InstanceID);vI=i;
 float z=i<${NB}.?(i+1.)/${NB}.*${EB}.:${EB}.+(i-${NB}.+1.)/${NL}.*${EL}.;
-vX=a*(uTam*.5+vec2(uSombra>.5?22.:1.));gl_Position=uM*vec4(vX+(uSombra>.5?vec2(3.,-5.):vec2(0)),uSombra>.5?-7.:z,1.);
+vX=a*(uSombra>.5?uTam*.5+22.:i<${NB}.?uTam*.5+1.:uTam*vec2(.5,.40));gl_Position=uM*vec4(vX+(uSombra>.5?vec2(3.,-5.):vec2(0)),uSombra>.5?-7.:z,1.);
 }`;
 const CAMADAS_F = LUZ + `
 in vec2 vX;flat in float vI;out vec4 o;
@@ -183,11 +183,12 @@ void main(){
 if(uSombra>.5){float s=sv(13.,-9.,cx(vX))*.46;o=vec4(vec3(.09,.015,.055)*s,s);return;}
 float inteira=floor(uAte),i=vI;
 if(i>inteira||(i==inteira&&vX.x/uTam.x+.5>fract(uAte)))discard;
-bool L=i>=${NB}.;float d,e=L?.10:.12;vec2 gr;
-if(L){d=.5-tx(vX);gr=-vec2(tx(vX+vec2(e,0))-tx(vX-vec2(e,0)),tx(vX+vec2(0,e))-tx(vX-vec2(0,e)));}
-else{d=sb(vX);gr=vec2(sb(vX+vec2(e,0))-sb(vX-vec2(e,0)),sb(vX+vec2(0,e))-sb(vX-vec2(0,e)));}
+bool L=i>=${NB}.,topo=i==${NB - 1}.||i==${NB + NL - 1}.||i>=inteira-1.;float d,e=L?.10:.12;vec2 gr;
+if(L){d=.5-tx(vX);if(d>.49||(!topo&&d<-.494))discard;}
+else{d=sb(vX);if(d>.6||(!topo&&d<-1.))discard;}
+if(L){gr=-vec2(tx(vX+vec2(e,0))-tx(vX-vec2(e,0)),tx(vX+vec2(0,e))-tx(vX-vec2(0,e)));}
+else{gr=vec2(sb(vX+vec2(e,0))-sb(vX-vec2(e,0)),sb(vX+vec2(0,e))-sb(vX-vec2(0,e)));}
 float al=clamp(.5-d/max(fwidth(d),1e-4),0.,1.);if(al<.01)discard;
-bool topo=i==${NB - 1}.||i==${NB + NL - 1}.||i>=inteira-1.;
 vec3 cor=L?uCL:uCB,N;
 if(topo){float r=(vX.x+(L?-1.:1.)*vX.y)*2.1,q=fwidth(r);N=normalize(vec3(vec2(1.,L?-1.:1.)*sin(r*6.2831853)*.11*clamp(1.-q*1.5,0.,1.),1.));
 float bq=L?0.:sv(-.55,0.,d);N=normalize(N+vec3(gr/max(length(gr),1e-4)*bq*.9,0.));}

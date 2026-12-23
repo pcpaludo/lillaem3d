@@ -33,7 +33,7 @@ Depois de qualquer mudança:
   - `paginas/`: `inicio`, `pecas`, `vaso`, `religiosos`, `presentes`, `reposicao`, `brindes`, `materiais`, `como-pedir` e `404`. O bloco no topo de cada arquivo tem o título e a descrição do Google, a imagem de compartilhamento (`capa`) e a mensagem padrão do WhatsApp daquela página.
   - `partes/`: pedaços que se repetem. `peca.html` é o modelo da página de cada peça, `ideia.html` é o vão vazio, `vaso.html` é o palco e `chaveiro.html` é o chaveiro com nome.
   - `dados/`: peças, cores, dúvidas e simulador.
-  - `img/`: fotos em 4:5. `nicho-*.jpg` são as quadradas da estante da página inicial, com o fundo vazio em `nicho-*-vazio.jpg`. `previa-foto` e `previa-modelo` são o par da comparação e precisam ter o mesmo enquadramento.
+  - `img/`: fotos em 4:5. `nicho-*.jpg` são as quadradas da estante da página inicial. `previa-foto` e `previa-modelo` são o par da comparação e precisam ter o mesmo enquadramento.
   - `capas/` e `icones/`: gerados por `ferramentas/capas/gerar.py`.
   - `css/lilla.css`, `js/site.js`, `js/simulador.js`, `js/cores.js` (a peça que muda de cor), `js/vaso.js` e `js/chaveiro.js` (os desenhos em 3D, com a base comum em `js/palco3d.js`) e `fontes/` (Fraunces e DM Sans, com as licenças).
 - `site/`: o site pronto. Não edite aqui, porque é refeito a cada build.
@@ -51,7 +51,7 @@ O build cria uma página por peça em `/pecas/<slug>/`, o `sitemap.xml`, os dado
 - `{% parte nome chave=valor %}`: insere `fonte/partes/nome.html`.
 - `{% wa Mensagem %}`: link do WhatsApp com a mensagem pronta.
 - `{% foto nome alt="..." tam="..." %}`: foto de `fonte/img/nome.jpg` em vários tamanhos.
-- `{% nicho slug foto=nicho-nome i=0 %}`: vão da estante que se imprime de baixo para cima. `so=largo` mostra só no computador.
+- `{% nicho slug foto=nicho-nome %}`: vão da estante, com o preço embaixo.
 - `{% pecas todas %}`, `{% pecas fe %}` ou `{% pecas slug-1,slug-2 %}`: cartões de peça.
 - `{% dados_vaso %}`, `{% preco_vaso 5-90-50-55-20 %}`, `{% vasos_prontos %}`, `{% dados_chaveiro %}` e `{% tintas base Amarelo %}`: as partes em 3D. A página que usa precisa de `vaso: sim` ou `chaveiro: sim` no topo, e de `topo: noite` para o cabeçalho escuro.
 - `{% duvidas todas %}`, `{% paleta Preto %}`, `{% vitrine %}`, `{% icone nome %}`, `{% bolinhas 2 %}`, `{% total_pecas %}`, `{% ate_cm media %}`, `{% tabela_chaveiro %}`, `{% faixa ... %}` e `{% dados_simulador %}`.

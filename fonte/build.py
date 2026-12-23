@@ -341,19 +341,14 @@ class Montador:
                               op.get("classe", ""), op.get("prioridade") == "1", int(op["ate"]) if op.get("ate") else None)
 
     def nicho(self, args):
-        """Um vão da estante da página inicial: fundo vazio + foto que 'imprime' de baixo para cima."""
+        """Um vão da estante da página inicial, com a etiqueta de preço embaixo."""
         p = POR_SLUG[args[0]]
         op = dict(a.split("=", 1) for a in args[1:] if "=" in a)
         f = p["fotos"][0]
-        foto = op.get("foto", f["arquivo"])
-        vazio = self.fotos.pegar(f"{foto}-vazio")["avif"][0][1]
-        largo = op.get("so") == "largo"
-        return (f'<li class="nicho{" nicho--largo" if largo else ""}" style="--i:{op.get("i", "0")}"><a class="nicho__link" href="{endereco(p)}">'
-                f'<span class="nicho__vao"><img class="nicho__fundo" src="{vazio}" alt="" width="240" height="240">'
-                + self.fotos.tag(foto, op.get("alt", f["alt"]), "(min-width: 900px) 200px, 30vw", "nicho__foto", not largo, 540)
-                + f'</span><span class="nicho__etiqueta"><span class="nicho__nome">{p["curto"]}</span>'
-                + (f'<span class="nicho__preco">{reais(p["preco"])}</span>' if p.get("preco") else '<span class="nicho__preco nicho__preco--orcar">Pergunte o preço</span>')
-                + '</span></a></li>')
+        preco = f'<span class="nicho__preco">{reais(p["preco"])}</span>' if p.get("preco") else '<span class="nicho__preco nicho__preco--orcar">Pergunte o preço</span>'
+        return (f'<li class="nicho"><a class="nicho__link" href="{endereco(p)}"><span class="nicho__vao">'
+                + self.fotos.tag(op.get("foto", f["arquivo"]), op.get("alt", f["alt"]), "(min-width: 700px) 190px, 30vw", "nicho__foto", False, 540)
+                + f'</span><span class="nicho__etiqueta"><span class="nicho__nome">{p["curto"]}</span>{preco}</span></a></li>')
 
     def vasos_prontos(self):
         """A prateleira de vasos da página /vaso/: cada um abre no palco, para a pessoa mudar o que quiser."""

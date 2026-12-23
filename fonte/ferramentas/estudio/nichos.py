@@ -1,4 +1,4 @@
-"""Fotos quadradas dos vaos da estante da pagina inicial, com o fundo vazio de cada uma."""
+"""Fotos quadradas dos vaos da estante da pagina inicial."""
 from finais import *
 N=800
 Q={
@@ -11,4 +11,4 @@ Q={
 so=sys.argv[1:] # python3 nichos.py nicho-batata refaz só esse
 for n,(pc,cor,k) in Q.items():
     if so and n not in so: continue
-    f,m=pega(pc); salva(monta(f,m,cor,N,N,**dict(k)),IMG+n+'.jpg',90); salva(vazio(cor,320,320,k),IMG+n+'-vazio.jpg',88)
+    f,m=pega(pc); salva(monta(f,m,cor,N,N,**dict(k)),IMG+n+'.jpg',90)

@@ -120,6 +120,23 @@ if (raiz) {
     if (e.target.name === 'cor') { muda({}, cores.find(c => c.campo === e.target)); acorda(); } else { muda({ [e.target.name]: +e.target.value }); tempo = 6; fase('previa'); }
     if (!desenha) ligar(true);
   });
+  /* No iPhone o controle só responde em cima da bolinha. Aqui ele responde na linha inteira. */
+  if (window.CSS && CSS.supports('-webkit-touch-callout', 'none')) form.querySelectorAll('input[type=range]').forEach(i => {
+    let puxa = false;
+    const poe = e => {
+      const r = i.getBoundingClientRect(), passo = +i.step, f = limita((e.clientX - r.left - 14) / (r.width - 28), 0, 1), v = +i.min + Math.round(f * (i.max - i.min) / passo) * passo;
+      if (+i.value === v) return;
+      i.value = v;
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    i.addEventListener('pointerdown', e => {
+      const r = i.getBoundingClientRect(), bola = r.left + 14 + (r.width - 28) * (i.value - i.min) / (i.max - i.min);
+      puxa = e.pointerType === 'touch' && Math.abs(e.clientX - bola) > 20; // em cima da bolinha o próprio iPhone cuida
+      if (puxa) { i.setPointerCapture(e.pointerId); poe(e); }
+    });
+    i.addEventListener('pointermove', e => { if (puxa) poe(e); });
+    ['pointerup', 'pointercancel'].forEach(n => i.addEventListener(n, () => { puxa = false; }));
+  });
   botao.addEventListener('click', () => { if (modo === 'imprimindo') pressa = 5; else imprime(); });
   acha('[data-vaso-outro]').addEventListener('click', () => { if (!desenha) ligar(true); inventa(); });
   const mandar = acha('[data-vaso-mandar]');
