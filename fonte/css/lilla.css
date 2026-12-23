@@ -175,9 +175,9 @@ main:focus { outline: none; box-shadow: none; }
 .etiqueta__ficha { display: block; color: var(--suave); font-size: .9375rem; white-space: nowrap; }
 .etiqueta__preco { font-family: var(--serif); font-size: 1.75rem; font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums; white-space: nowrap; }
 .etiqueta__pedir { padding-inline: 18px; }
-@container (max-width: 390px) {
-  .etiqueta__resto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
+/* o rótulo curto é o padrão: navegador antigo, que não mede a etiqueta, fica com ele */
+.etiqueta__resto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container (min-width: 391px) { .etiqueta__resto { position: static; width: auto; height: auto; overflow: visible; clip: auto; } }
 @container (max-width: 262px) { .etiqueta__pedir svg { display: none; } .etiqueta__preco { font-size: 1.5rem; } }
 
 .monta { position: relative; z-index: 2; display: grid; gap: 16px; padding-block: 24px 22px; }
@@ -233,7 +233,7 @@ main:focus { outline: none; box-shadow: none; }
   .etiqueta__pedir { gap: 8px; padding-inline: 14px; font-size: 1rem; }
   .etiqueta { grid-area: 1 / 2 / -1; }
   .monta { grid-area: 1 / 3 / -1; }
-  .palco__titulo { font-size: clamp(2.6rem, 17.6cqi, 5.2rem); line-height: .98; }
+  .palco__titulo { font-size: 4.2rem; font-size: clamp(2.6rem, 17.6cqi, 5.2rem); line-height: .98; }
   .palco__titulo .junto--cel { display: inline; }
   .palco__local { margin-bottom: 12px; }
   .palco__intro { margin-top: 20px; }
