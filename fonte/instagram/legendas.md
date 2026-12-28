@@ -260,3 +260,17 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio. Entrega em Sinop ou r
 ## Respostas
 
 **Quem mandou elogio no direct** (quatro mensagens paradas em solicitações): Oi! Obrigada pelo carinho com o nosso trabalho. Se um dia quiser uma peça, em qualquer cor, é só chamar por aqui ou no WhatsApp (66) 99209-6109.
+
+## Suporte Onda (28/12/2026)
+
+Arquivos: `pronto/feed/15-suporte-onda/`. Pedido pelo Paulo em 28/12. Publicado: ver claude/instagram.md do projeto.
+
+```
+Suporte de controle Onda, com o seu nome na frente. R$ 35.
+
+Segura o controle de PS5 na curva da onda. O nome vai numa plaquinha de encaixe, com até 13 letras, já no preço. Fazemos na cor que você quiser.
+Entregamos em Sinop.
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
+
+#impressao3d #ps5 #setupgamer #sinopmt
+```

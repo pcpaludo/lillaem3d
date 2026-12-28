@@ -29,6 +29,7 @@ post('11-caveira', peca('caveira','Caveira porta-joias','Para anel, brinco e moe
 post('12-dentinho', peca('dente','Porta-escova de dente','Guarda a escova e a pasta'))
 post('13-suporte-de-controle', peca('suporte-controle','Suporte de controle','Duas cores na mesma impressão'))
 post('14-organizador-de-pia', peca('organizador-pia','Organizador de pia','Para a esponja e o detergente',seta=True), peca('organizador-pia-tras','Cesto vazado','A água escorre e a bancada fica seca'))
+post('15-suporte-onda', peca('onda-lado-com-controle','Suporte Onda','Para o seu controle de PS5',35), peca('onda-frente-com-controle','Com o seu nome','Até 13 letras, já no preço'), peca('onda-perfil-vazia','Uma peça só','Sem parafuso e sem cola'), peca('onda-frente-vazia','A plaquinha encaixa','Troque o nome quando quiser'))
 if __name__=='__main__':
     pass
     import importlib.util
