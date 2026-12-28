@@ -696,7 +696,7 @@ def principal():
                            else "Mande a foto e as medidas. Respondemos em minutos." if p.get("sob_medida")
                            else "Diga a cor, o tamanho e a quantidade. Respondemos em minutos."),
             "outra_versao": "" if p.get("exemplo") or p.get("sob_medida") else f'<p class="ficha-peca__outra"><a class="link-forte" href="{wa(msg_outra(p))}">Quero em outra cor ou tamanho</a></p>',
-            "nota_foto": ("Imagem ilustrativa." if p.get("ilustrativa") else "Fotos reais da peça, com o fundo trocado. A das quatro juntas é uma montagem, na mesma escala."
+            "nota_foto": p.get("nota_foto") or ("Imagem ilustrativa." if p.get("ilustrativa") else "Fotos reais da peça, com o fundo trocado. A das quatro juntas é uma montagem, na mesma escala."
                           if any(f["arquivo"] == "religiosos-grupo" for f in p["fotos"]) else "Foto real da peça. Só o fundo foi trocado."),
             "barra_texto": preco_html(p) if p.get("preco") or p.get("tabela") else f'<span class="preco--orcar">{p["curto"]}</span>',
             "galeria": galeria, "qtd_fotos": str(len(p["fotos"])),

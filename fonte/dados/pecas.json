@@ -1,5 +1,5 @@
 {
-  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. ilustrativa: true quando a imagem não é foto de uma peça nossa (a página avisa). mensagem: texto próprio do WhatsApp. antigo: endereço velho, que passa a levar para o novo. pagina: endereço próprio, quando a peça não usa o modelo de página das outras (o vaso, que a pessoa monta em /vaso/); a etiqueta mostra o preço do menor. grupo: casa, presente, fe ou medida.",
+  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. ilustrativa: true quando a imagem não é foto de uma peça nossa (a página avisa). nota_foto: texto próprio do aviso sobre a foto. mensagem: texto próprio do WhatsApp. antigo: endereço velho, que passa a levar para o novo. pagina: endereço próprio, quando a peça não usa o modelo de página das outras (o vaso, que a pessoa monta em /vaso/); a etiqueta mostra o preço do menor. grupo: casa, presente, fe ou medida.",
   "grupos": {
     "casa": {
       "nome": "Casa",
@@ -82,6 +82,42 @@
       "artigo": "a",
       "pedir": "Quero esta escultura",
       "material": "PLA preto"
+    },
+    {
+      "slug": "suporte-de-controle-onda",
+      "grupo": "casa",
+      "preco": 35,
+      "nome": "Suporte de controle Onda com nome",
+      "curto": "Suporte Onda",
+      "fotos": [
+        {
+          "arquivo": "onda-lado-com-controle",
+          "alt": "Suporte azul em forma de onda segurando um controle branco de PS5, visto de lado"
+        },
+        {
+          "arquivo": "onda-frente-com-controle",
+          "alt": "Suporte Onda de frente, com o controle apoiado e a plaquinha com o nome Lilla"
+        },
+        {
+          "arquivo": "onda-frente-vazia",
+          "alt": "Suporte Onda vazio, com a plaquinha de nome na frente"
+        },
+        {
+          "arquivo": "onda-perfil-vazia",
+          "alt": "Perfil do suporte Onda, com a crista curvada para a frente"
+        },
+        {
+          "arquivo": "onda-tras-vazia",
+          "alt": "Costas do suporte Onda, com linhas que imitam a água"
+        }
+      ],
+      "texto": "Uma onda que segura o seu controle de PS5, com o seu nome na frente.",
+      "detalhe": "O nome vai numa plaquinha de encaixe, com até 13 letras, já no preço. Mudou de dono, troca só a plaquinha. Fazemos na cor que você quiser.",
+      "seo": "Suporte de controle de PS5 em forma de onda, com o seu nome na plaquinha, impresso em 3D em Sinop, MT, por R$ 35. Peça pelo WhatsApp.",
+      "artigo": "o",
+      "pedir": "Quero o suporte Onda",
+      "material": "PLA azul, letras brancas",
+      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem."
     },
     {
       "slug": "organizador-4-divisorias",
