@@ -120,6 +120,49 @@
       "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem."
     },
     {
+      "slug": "porta-controle-de-parede",
+      "grupo": "casa",
+      "preco": 30,
+      "nome": "Porta-controle de parede, 3 lugares",
+      "curto": "Porta-controle",
+      "medida": "19,5 cm de largura",
+      "fotos": [
+        { "arquivo": "porta-controle-uso", "alt": "Porta-controle branco com os controles do ar, do som e da TV guardados, cada um no seu lugar" },
+        { "arquivo": "porta-controle-frente", "alt": "Porta-controle branco de 3 lugares, com borda em onda e selos roxos de ar-condicionado, som e TV" },
+        { "arquivo": "porta-controle-cima", "alt": "O mesmo porta-controle visto mais de cima, com os três selos roxos na frente" },
+        { "arquivo": "porta-controle-lado", "alt": "Porta-controle visto de lado, com os três lugares um atrás do outro" },
+        { "arquivo": "porta-controle-costas", "alt": "Costas do porta-controle, com os furos para parafuso e as travas roxas que juntam os módulos" }
+      ],
+      "texto": "Um lugar certo para o controle da TV, do ar e do som.",
+      "detalhe": "Vai na parede com parafuso ou fica em cima do móvel. Cada lugar tem 6 cm por 3 cm por dentro. Os selos mostram de quem é cada lugar, e você escolhe os três: TV, ar, som ou luz. Os controles e os parafusos não acompanham.",
+      "seo": "Porta-controle remoto de parede com 3 lugares e selos de TV, ar e som, impresso em 3D em Sinop, MT, por R$ 30. Peça pelo WhatsApp.",
+      "artigo": "o",
+      "pedir": "Quero o porta-controle",
+      "material": "PLA branco, selos roxos",
+      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem."
+    },
+    {
+      "slug": "estojo-com-nome",
+      "grupo": "presente",
+      "preco": 30,
+      "nome": "Estojo com o seu nome",
+      "curto": "Estojo com nome",
+      "medida": "21 cm de comprimento",
+      "fotos": [
+        { "arquivo": "estojo", "alt": "Estojo lilás com tampa branca deslizando, nome Lilla em roxo e pincéis dentro" },
+        { "arquivo": "estojo-aberto", "alt": "Estojo lilás aberto com três pincéis dentro, e a tampa branca com o nome ao lado" },
+        { "arquivo": "estojo-fechado", "alt": "Estojo fechado visto de cima, com o nome Lilla em roxo na tampa branca" },
+        { "arquivo": "estojo-frente", "alt": "Estojo fechado visto pela ponta, com os frisos do corpo lilás" }
+      ],
+      "texto": "Um estojo rígido com o seu nome na tampa, que abre deslizando.",
+      "detalhe": "Cabe caneta, pincel, maquiagem e agulha de crochê de até 19 cm. O nome já está no preço, com até 13 letras. Os pincéis das fotos não acompanham. Não é brinquedo.",
+      "seo": "Estojo rígido com o seu nome na tampa, para canetas, pincéis e maquiagem, impresso em 3D em Sinop, MT, por R$ 30. Peça pelo WhatsApp.",
+      "artigo": "o",
+      "pedir": "Quero o estojo",
+      "material": "PLA lilás, tampa branca, nome roxo",
+      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem."
+    },
+    {
       "slug": "organizador-4-divisorias",
       "grupo": "casa",
       "preco": 30,

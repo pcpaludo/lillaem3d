@@ -28,6 +28,15 @@ C={
 'puxador':('puxador','preto',dict(pts=((2,.06),(40,.16),(80,.30),(98.5,.62)),rd=0,mask=dict(encolhe=0)),'creme',N,dict(alt=.46,larg=.54,base=.74,pitch=22,horizonte=.42,parede='lilas-claro',prof=.06,zen=40,forca=.5)),
 'organizador':('organizador','cinza',dict(pts=((2,.10),(40,.36),(80,.58),(98.5,.84)),sat=1.0),'creme',G,dict(alt=.80,larg=.93,cx=.535,base=.86,pitch=55,prof=.10,zen=32,forca=.45)),
 'organizador-controles':('organizador-controles','preto',dict(giro=-5),'lilas-claro',N,dict(alt=.5,larg=.90,base=.62,pitch=10,deitado=True,forca=.45,contato=.4)),
+'porta-controle-uso':('porta-controle-uso','branco',{},'creme',N,dict(alt=.80,larg=.82,cx=.515,base=.875,pitch=24,horizonte=.56,parede='lilas-claro',prof=.05,zen=40,forca=.5)),
+'porta-controle-frente':('porta-controle-frente','branco',{},'creme',N,dict(alt=.5,larg=.90,base=.66,pitch=24,horizonte=.47,parede='lilas-claro',prof=.05,zen=40,forca=.5)),
+'porta-controle-cima':('porta-controle-cima','branco',{},'creme',N,dict(alt=.5,larg=.90,base=.62,pitch=52,prof=.05,zen=34,forca=.45)),
+'porta-controle-lado':('porta-controle-lado','branco',{},'creme',N,dict(alt=.72,larg=.7,cx=.47,base=.86,pitch=26,horizonte=.40,parede='lilas-claro',prof=.08,zen=34,forca=.45)),
+'porta-controle-costas':('porta-controle-costas','branco',{},'creme',N,dict(alt=.5,larg=.90,base=.64,pitch=24,horizonte=.45,parede='lilas-claro',prof=.05,zen=40,forca=.5)),
+'estojo':('estojo-correndo','cor',{},'creme',N,dict(alt=.84,larg=.88,base=.90,pitch=80,deitado=True,forca=.45,contato=.45)),
+'estojo-aberto':('estojo-aberto','cor',{},'creme',N,dict(alt=.80,larg=.88,base=.72,pitch=80,deitado=True,forca=.45,contato=.45)),
+'estojo-fechado':('estojo-fechado','cor',{},'lilas-claro',N,dict(alt=.80,larg=.84,base=.88,pitch=80,deitado=True,forca=.45,contato=.45)),
+'estojo-frente':('estojo-frente','cor',{},'creme',N,dict(alt=.78,larg=.60,base=.88,pitch=62,prof=.05,zen=34,forca=.5)),
 }
 def vazio(cor,W,H,k):
     par=k.get('parede'); f=papel(W,H,CORES[cor],k.get('horizonte'),(.28,.18),parede=CORES[par] if par else None)

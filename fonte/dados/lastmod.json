@@ -1,6 +1,6 @@
 {
  "/": {
-  "marca": "869bf1c36d",
+  "marca": "ee6bdbc356",
   "data": "2026-12-28"
  },
  "/brindes/": {
@@ -16,20 +16,20 @@
   "data": "2026-12-23"
  },
  "/pecas/": {
-  "marca": "ed3f921203",
+  "marca": "9987199f2a",
   "data": "2026-12-28"
  },
  "/pecas/batata-frita-articulada/": {
-  "marca": "9d1a466861",
-  "data": "2026-12-23"
+  "marca": "653f04688e",
+  "data": "2026-12-28"
  },
  "/pecas/cachorro-salsicha-porta-objetos/": {
-  "marca": "141fb157ee",
-  "data": "2026-12-23"
+  "marca": "c69dc5ce21",
+  "data": "2026-12-28"
  },
  "/pecas/caveira-porta-joias/": {
-  "marca": "ac136f6c01",
-  "data": "2026-12-23"
+  "marca": "075330048f",
+  "data": "2026-12-28"
  },
  "/pecas/chaveiro-com-logo/": {
   "marca": "8748b2a005",
@@ -40,12 +40,16 @@
   "data": "2026-12-23"
  },
  "/pecas/dragao-articulado/": {
-  "marca": "f8fdfc153e",
-  "data": "2026-12-23"
+  "marca": "e42187893b",
+  "data": "2026-12-28"
  },
  "/pecas/escultura-mulher-com-passaro/": {
-  "marca": "9e59f9df58",
-  "data": "2026-12-23"
+  "marca": "0980deabae",
+  "data": "2026-12-28"
+ },
+ "/pecas/estojo-com-nome/": {
+  "marca": "077300e7d2",
+  "data": "2026-12-28"
  },
  "/pecas/jesus-sentado/": {
   "marca": "2bf56821bc",
@@ -56,7 +60,7 @@
   "data": "2026-12-23"
  },
  "/pecas/organizador-4-divisorias/": {
-  "marca": "11e27968a4",
+  "marca": "27da0eab90",
   "data": "2026-12-28"
  },
  "/pecas/organizador-de-controles-de-parede/": {
@@ -64,19 +68,23 @@
   "data": "2026-12-23"
  },
  "/pecas/organizador-de-pia/": {
-  "marca": "3836368553",
+  "marca": "cfc3b8ae99",
   "data": "2026-12-28"
  },
  "/pecas/peca-de-reposicao/": {
   "marca": "7c2c686e55",
   "data": "2026-12-23"
  },
+ "/pecas/porta-controle-de-parede/": {
+  "marca": "6923c3fa5d",
+  "data": "2026-12-28"
+ },
  "/pecas/porta-cotonete-e-algodao/": {
-  "marca": "489dea0ac1",
+  "marca": "7db4c7e614",
   "data": "2026-12-28"
  },
  "/pecas/porta-escova-de-dente/": {
-  "marca": "60065f2ad4",
+  "marca": "f713d34ec0",
   "data": "2026-12-28"
  },
  "/pecas/presepio-minimalista/": {
@@ -84,16 +92,16 @@
   "data": "2026-12-23"
  },
  "/pecas/suporte-de-controle-onda/": {
-  "marca": "0e3098afd7",
+  "marca": "a363f46e41",
   "data": "2026-12-28"
  },
  "/pecas/suporte-para-controle/": {
-  "marca": "a55f1ca2ed",
+  "marca": "24f464b0e2",
   "data": "2026-12-28"
  },
  "/pecas/vila-na-montanha/": {
-  "marca": "a4197a4ae1",
-  "data": "2026-12-23"
+  "marca": "20314d0f69",
+  "data": "2026-12-28"
  },
  "/presentes/": {
   "marca": "da46bbaec1",
