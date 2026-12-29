@@ -281,7 +281,7 @@ Ritmo: um post dia sim, dia não, às 18h. O Paulo pediu para o perfil não fica
 
 ### 16. Mini Jesus com ovelhinha
 
-Arquivos: `pronto/feed/16-mini-jesus/`. Publicado: não.
+Arquivos: `pronto/feed/16-mini-jesus/`. Publicado: 29/12/2026, 19h20, https://www.instagram.com/lillaem3d/p/DhjPo4VGTVz/
 
 ```
 Mini Jesus com ovelhinha, kit com 3 por R$ 34,90.
