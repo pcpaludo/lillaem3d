@@ -11,6 +11,8 @@ K={
 'organizador-pia':dict(alt=.80,larg=.92,base=.91),'chaveiro-logo':dict(alt=.5,larg=.86,base=.655),'puxador':dict(alt=.46,larg=.54,base=.745),
 'caveira':dict(alt=.80,larg=.86,base=.91),'dente':dict(alt=.76,larg=.82,base=.90),'suporte-controle':dict(alt=.68,larg=.88,base=.82),
 'caveira-lado':dict(alt=.74,larg=.90,base=.875),'organizador-pia-tras':dict(alt=.70,larg=.92,base=.83),
+'porta-controle-uso':dict(alt=.86,larg=.86,base=.92),'porta-controle-frente':dict(alt=.56,larg=.92,base=.70),'porta-controle-cima':dict(alt=.56,larg=.92,base=.66),'porta-controle-lado':dict(alt=.78,larg=.74,base=.90),
+'estojo':dict(alt=.90,larg=.92,base=.94),'estojo-aberto':dict(alt=.86,larg=.92,base=.76),'estojo-frente':dict(alt=.86,larg=.66,base=.93),
 }
 if __name__=='__main__':
     so=sys.argv[1:]

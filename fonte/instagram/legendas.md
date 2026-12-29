@@ -274,3 +274,53 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 #impressao3d #ps5 #setupgamer #sinopmt
 ```
+
+## Primeira leva de 2026/2027 (montada em 29/12/2026)
+
+Ritmo: um post dia sim, dia não, às 18h. O Paulo pediu para o perfil não ficar parado e quer dar um ok só por semana. Nada sai sem esse ok.
+
+### 16. Mini Jesus com ovelhinha
+
+Arquivos: `pronto/feed/16-mini-jesus/`. Publicado: não.
+
+```
+Mini Jesus com ovelhinha, kit com 3 por R$ 34,90.
+
+Ele senta na beirada: da prateleira, do monitor ou da mesa de trabalho. Tem 6 cm, túnica branca e a ovelhinha no colo.
+É lembrancinha de batizado, catequese e primeira comunhão. O kit com 5 sai por R$ 49,90.
+
+Quem você presentearia com um? Marque aqui.
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio. Entrega em Sinop ou retirada.
+
+#jesus #lembrancinhadebatizado #catequese #impressao3d
+```
+
+### 17. Porta-controle de parede
+
+Arquivos: `pronto/feed/17-porta-controle/`. Publicado: não.
+
+```
+Porta-controle de 3 lugares, R$ 30.
+
+TV, ar e som, cada um no seu lugar. Vai na parede com parafuso ou fica em cima do móvel, e você escolhe os três selos.
+
+Quem perde o controle na sua casa? Marque aqui.
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
+
+#organizacao #casaorganizada #impressao3d #sinopmt
+```
+
+### 18. Estojo com nome
+
+Arquivos: `pronto/feed/18-estojo/`. Publicado: não. Não escrever "escolar", "volta às aulas" nem "infantil".
+
+```
+Estojo com o seu nome na tampa, R$ 30.
+
+Tem 21 cm e abre deslizando. Cabe caneta, pincel, maquiagem e agulha de crochê de até 19 cm. O nome já está no preço, com até 13 letras.
+
+O que você guardaria no seu?
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
+
+#estojo #presentepersonalizado #artesanato #sinopmt
+```

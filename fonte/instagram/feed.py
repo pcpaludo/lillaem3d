@@ -30,6 +30,10 @@ post('12-dentinho', peca('dente','Porta-escova de dente','Guarda a escova e a pa
 post('13-suporte-de-controle', peca('suporte-controle','Suporte de controle','Duas cores na mesma impressão'))
 post('14-organizador-de-pia', peca('organizador-pia','Organizador de pia','Para a esponja e o detergente',seta=True), peca('organizador-pia-tras','Cesto vazado','A água escorre e a bancada fica seca'))
 post('15-suporte-onda', peca('onda-lado-com-controle','Suporte Onda','Para o seu controle de PS5',35), peca('onda-frente-com-controle','Com o seu nome','Até 13 letras, já no preço'), peca('onda-perfil-vazia','Uma peça só','Sem parafuso e sem cola'), peca('onda-frente-vazia','A plaquinha encaixa','Troque o nome quando quiser'))
+post('16-mini-jesus', peca('mini-jesus','Mini Jesus','Com ovelhinha no colo. Kit com 3.','34,90'), peca('mini-jesus-perto','De olhos fechados','6 cm, túnica branca e cabelo marrom'), peca('mini-jesus-lado','Senta na beirada','Da prateleira, do monitor ou da mesa'),
+  papel('lilas','<h2>Para quem vai o seu?</h2><ul class="lista"><li>'+icone('presente' if 'presente' in ic else 'check')+'Lembrancinha de batizado e catequese</li><li>'+icone('check')+'Cantinho de oração</li><li>'+icone('check')+'Mesa de trabalho</li></ul>'+ZAP.replace('class="zap"','class="zap" style="margin-top:44px"'),'Kit com 5: R$ 49,90','Entrega em Sinop ou retirada'))
+post('17-porta-controle', peca('porta-controle-uso','Porta-controle','TV, ar e som, cada um no seu lugar',30), peca('porta-controle-frente','Os selos são seus','Você escolhe os três'), peca('porta-controle-cima','Cada lugar: 6 por 3 cm','Medida por dentro'), peca('porta-controle-lado','Na parede ou no móvel','Com parafuso ou só apoiado'))
+post('18-estojo', peca('estojo','Estojo com nome','21 cm. A tampa abre deslizando.',30), peca('estojo-aberto','Cabe até 19 cm','Caneta, pincel, maquiagem'), peca('estojo-frente','O nome na tampa','Até 13 letras, já no preço'))
 if __name__=='__main__':
     pass
     import importlib.util

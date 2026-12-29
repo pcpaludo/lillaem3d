@@ -59,7 +59,21 @@ def grupo_retrato(W,H,k,yb):
       dict(peca='cruz',alt=1.27*k,cx=.775*W,base=yb*H-1.02*k,pitch=45,prof=.03),
       dict(peca='aparecida',alt=1.52*k,cx=.48*W,base=yb*H-.12*k,pitch=52,prof=.05),
       dict(peca='jesus',alt=.98*k,cx=.815*W,assento=.715)],W,H,yb*H,tampo='lilas-claro',frente='lilas')
+def mini_tres(W,H,tampo='uva',frente='vinho',alt=.52,yb=.70,xs=(.19,.50,.81)):
+    """os tres Mini Jesus com ovelhinha na beirada"""
+    return estante([dict(peca=p,alt=alt*H,cx=x*W,assento=.712,rebate=.10) for p,x in zip(('minijesus-1','minijesus-2','minijesus-3'),xs)],W,H,yb*H,tampo=tampo,frente=frente)
+def mini_um(W,H,tampo='lilas-claro',frente='lilas',alt=.72,yb=.70):
+    return estante([dict(peca='minijesus-frente',alt=alt*H,cx=.5*W,assento=.715,rebate=.10)],W,H,yb*H,tampo=tampo,frente=frente)
+def mini_lados(W,H,tampo='lilas',frente='uva',alt=.54,yb=.70,xs=(.27,.73)):
+    return estante([dict(peca=p,alt=alt*H,cx=x*W,assento=.735,rebate=.10) for p,x in zip(('minijesus-dir','minijesus-esq'),xs)],W,H,yb*H,tampo=tampo,frente=frente)
 if __name__=='__main__':
+    import sys
+    if 'mini' in sys.argv:   # python3 borda.py mini: site, estante do inicio e Instagram
+        N=(1200,1500); V=(1518,1770); D=os.path.join(B,'..','..','instagram','fotos','')
+        salva(mini_tres(*N),IMG+'mini-jesus.jpg',90); salva(mini_um(*N),IMG+'mini-jesus-perto.jpg',90); salva(mini_lados(*N),IMG+'mini-jesus-lado.jpg',90)
+        salva(mini_um(800,800,'uva','vinho',.86),IMG+'nicho-mini-jesus.jpg',90)
+        salva(mini_tres(*V,alt=.555),D+'mini-jesus.jpg',94); salva(mini_um(*V,alt=.78),D+'mini-jesus-perto.jpg',94); salva(mini_lados(*V,alt=.58),D+'mini-jesus-lado.jpg',94)
+        sys.exit()
     salva(jesus(1600,2000,.74,.665),IMG+'jesus-sentado.jpg',90)
     salva(grupo(2000,1600,610,.80,(.155,.405,.625,.835)),IMG+'religiosos-juntos.jpg',90)
     salva(grupo_retrato(1600,2000,640,.825),IMG+'religiosos-grupo.jpg',90)
