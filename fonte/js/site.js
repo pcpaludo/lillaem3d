@@ -36,7 +36,7 @@
     topo.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !topo.contains(e.relatedTarget)) abrirMenu(false); });
   }
 
-  /* Filtro da estante em /pecas/, com endereço próprio (#casa, #presente, #fe, #medida) */
+  /* Filtro da estante em /pecas/, com endereço próprio (#fe, #casa, #mesa, #presente, #medida) */
   var filtros = doc.querySelector('[data-filtros]');
   var grade = doc.querySelector('[data-grade]');
   if (filtros && grade) {
@@ -54,7 +54,7 @@
       itens.forEach(function (li) {
         var mostrar = !grupo || li.getAttribute('data-grupo') === grupo;
         li.hidden = !mostrar;
-        if (mostrar) total++;
+        if (mostrar) total += li.querySelectorAll('.peca').length;
       });
       if (gravar) {
         history.replaceState(null, '', grupo ? '#' + grupo : location.pathname);

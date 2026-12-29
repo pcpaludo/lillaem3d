@@ -1,6 +1,6 @@
 <!--
 titulo: Peças impressas em 3D em Sinop, MT | Lilla em 3D
-descricao: Presépio, Nossa Senhora Aparecida, organizador, dragão, escultura e mais peças impressas em 3D em Sinop, MT. Veja as fotos e os preços e peça pelo WhatsApp.
+descricao: Mini Jesus com ovelhinha, porta-controle, suporte de controle, vaso, escultura e mais peças impressas em 3D em Sinop, MT. Veja fotos e preços e peça pelo WhatsApp.
 caminho: /pecas/
 migalha: Peças
 capa: pecas
@@ -12,20 +12,16 @@ chamada: nao
     <h1>A estante da Lilla</h1>
     <p class="cabeca-pagina__intro">Peças que saíram da nossa impressora. Fazemos igual, em outra cor, em outro tamanho ou do seu jeito.</p>
     <div class="filtros" role="group" aria-label="Filtrar as peças" data-filtros hidden>
-      <button type="button" class="filtro" data-filtro="" aria-pressed="true">Todas</button>
-      <button type="button" class="filtro" data-filtro="casa" aria-pressed="false">Para a casa</button>
-      <button type="button" class="filtro" data-filtro="presente" aria-pressed="false">Presentes e decoração</button>
-      <button type="button" class="filtro" data-filtro="fe" aria-pressed="false">Religiosos</button>
-      <button type="button" class="filtro" data-filtro="medida" aria-pressed="false">Sob medida e brindes</button>
+      {% filtros %}
     </div>
   </div>
 </section>
 <section class="secao secao--curta" aria-label="Lista de peças">
   <div class="container">
     <p class="sr" data-filtro-aviso aria-live="polite"></p>
-    <ul class="grade-pecas" data-grade>
-      {% pecas todas h2 %}
-    </ul>
+    <div data-grade>
+      {% prateleiras %}
+    </div>
     <p class="nota-fotos">As fotos são das peças que saíram da nossa impressora, só com o fundo trocado. As imagens de vaso, chaveiro com logo e peça de reposição são ilustrativas.</p>
   </div>
 </section>

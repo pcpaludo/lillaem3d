@@ -24,7 +24,8 @@ CHIP = ".chip{display:grid;place-items:center;width:62px;height:62px;border-radi
 foto = lambda n: "data:image/jpeg;base64," + b64(FONTE / "img" / f"{n}.jpg")
 
 def capa_peca(p):
-    preco = f'<p class="preco">R$ {p["preco"]}</p>' if p.get("preco") else ""
+    valor = p.get("preco_texto") or (f'R$ {p["preco"]}' if p.get("preco") else "")
+    preco = f'<p class="preco">{valor}</p>' if valor else ""
     return f"""<style>{FONTES}{CHIP}*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;display:grid;grid-template-columns:1fr 540px;background:#CDBADD;color:#4E1A33;font-family:D}}
 .t{{display:flex;flex-direction:column;padding:52px 40px 50px 60px}}.m{{display:flex;align-items:center;gap:13px;font:600 34px F}}.m svg{{width:50px}}
 h1{{margin-top:auto;font:600 {70 if len(p['nome'])<24 else 58}px/1.02 F;letter-spacing:-.025em;text-wrap:balance}}.preco{{margin-top:20px;font:700 50px/1 D}}.r{{margin-top:26px;font:500 27px/1.3 D}}
@@ -77,7 +78,7 @@ async def main():
             (await tira(html)).convert("RGB").save(ca / f"{nome}.jpg", quality=86, optimize=True, progressive=True)
         await salva("inicio", capa_palco("Se dá para imaginar, a&nbsp;gente imprime.", "Impressão 3D em Sinop, MT"))
         await salva("vaso", capa_palco("Monte o seu&nbsp;vaso", "Escolha a forma e a cor e veja o preço na hora"))
-        await salva("pecas", capa_estante("A estante da&nbsp;Lilla", ["jesus-sentado", "organizador-pia", "batata", "caveira", "presepio", "escultura"], "Peças impressas em Sinop, MT"))
+        await salva("pecas", capa_estante("A estante da&nbsp;Lilla", ["mini-jesus-perto", "onda-lado-com-controle", "porta-controle-uso", "estojo", "aparecida", "escultura"], "Peças impressas em Sinop, MT"))
         await salva("religiosos", capa_larga("Imagens religiosas feitas em Sinop", "religiosos-juntos", "De R$ 25 a R$ 40"))
         for p in P["itens"]:
             if p.get("pagina"): continue

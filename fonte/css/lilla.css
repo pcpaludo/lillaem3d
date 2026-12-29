@@ -347,6 +347,35 @@ main:focus { outline: none; box-shadow: none; }
 .peca .preco--orcar { font-size: .9375rem; }
 @media (min-width: 700px) { .grade-pecas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 18px; } }
 @media (min-width: 1100px) { .grade-pecas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 22px; } .peca__nome { font-size: 1.0625rem; } }
+.peca__link { position: relative; }
+.peca__nova { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 8px; background: #fff; color: var(--vinho); font-size: .8125rem; font-weight: 700; line-height: 1.3; }
+
+/* prateleiras por tipo em /pecas/ */
+.tipo + .tipo { margin-top: clamp(44px, 6vw, 72px); padding-top: clamp(36px, 5vw, 56px); border-top: 2px solid var(--bruma); }
+.tipo__cabeca { margin-bottom: 20px; }
+.tipo__nome { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem); line-height: 1.1; }
+.tipo__texto { margin-top: 6px; color: var(--suave); }
+
+.vaga__link { display: block; height: 100%; color: var(--vinho); text-decoration: none; }
+.vaga__vao { display: grid; place-items: center; aspect-ratio: 4 / 5; border: 2px dashed rgba(78, 26, 51, .3); border-radius: 12px; background: var(--bruma); }
+.vaga__vao svg { width: 46px; height: 46px; padding: 9px; border-radius: 50%; background: var(--vinho); color: #fff; }
+.vaga__link:hover .peca__nome { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (max-width: 699px) { .vaga:nth-child(2n+1) { display: none; } }
+@media (min-width: 700px) and (max-width: 1099px) { .vaga:nth-child(3n+1) { display: none; } }
+@media (min-width: 1100px) { .vaga:nth-child(4n+1) { display: none; } }
+
+/* portas por tipo na página inicial */
+.tipos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tipo-porta { position: relative; display: block; height: 100%; overflow: hidden; padding-bottom: 14px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(78, 26, 51, .14); color: var(--vinho); text-decoration: none; }
+.tipo-porta__foto { display: block; overflow: hidden; background: var(--lilas); }
+.tipo-porta__foto img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.tipo-porta:hover .tipo-porta__foto img { transform: scale(1.035); }
+.tipo-porta__nome { display: block; padding: 12px 14px 0; font-weight: 600; line-height: 1.25; }
+.tipo-porta:hover .tipo-porta__nome { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tipos__depois { margin-top: clamp(48px, 7vw, 84px); }
+.tipo-porta__conta { display: block; padding: 2px 14px 0; color: var(--suave); font-size: .9375rem; }
+@media (min-width: 900px) { .tipos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
+
 .nota-fotos { margin-top: 36px; color: var(--suave); font-size: .9375rem; }
 
 /* filtros */

@@ -10,7 +10,10 @@ A ideia do site é uma estante: cada peça num vão colorido, com etiqueta de pr
 |---|---|
 | Colocar ou mudar um preço | `fonte/dados/pecas.json`: campo `preco` da peça. Peça com preço precisa também de `artigo`, `pedir` e `material` (copie de outra que já tem) |
 | Colocar uma peça nova | Foto 4:5 em `fonte/img/`, um item em `pecas.json` e depois `python3 fonte/ferramentas/capas/gerar.py` para a imagem que aparece ao compartilhar o link |
-| Mudar a ordem das peças | A ordem dos itens em `pecas.json` |
+| Mudar a ordem das peças | A ordem dos itens em `pecas.json`. As novas vão sozinhas para o começo da prateleira |
+| Marcar peça nova | Campo `novo` com a data de entrada (`"2026-12-29"`). A etiqueta "Nova" sai sozinha depois de 45 dias, no próximo build |
+| Preço de kit | `preco` com o número e `preco_texto` com o que aparece ("3 por R$ 34,90") |
+| Mudar os tipos (Religiosos, Casa, Mesa e games...) | `grupos` em `pecas.json`: `/pecas/`, os filtros e as portas da página inicial mudam juntos |
 | Trocar as peças da página inicial | `fonte/paginas/inicio.html`: linhas `{% nicho ... %}` (estante) e `{% pecas ... %}` (grade) |
 | Incluir ou tirar uma cor | `fonte/dados/cores.json`. A seção "Escolha a cor" muda sozinha |
 | Pôr outra peça no "Escolha a cor" | Uma linha em `fonte/ferramentas/estudio/tons.py`, rodar `python3 tons.py nome` e acrescentar em `vitrine`, no `cores.json` |
@@ -53,6 +56,7 @@ O build cria uma página por peça em `/pecas/<slug>/`, o `sitemap.xml`, os dado
 - `{% foto nome alt="..." tam="..." %}`: foto de `fonte/img/nome.jpg` em vários tamanhos.
 - `{% nicho slug foto=nicho-nome %}`: vão da estante, com o preço embaixo.
 - `{% pecas todas %}`, `{% pecas fe %}` ou `{% pecas slug-1,slug-2 %}`: cartões de peça.
+- `{% prateleiras %}` e `{% filtros %}`: a página `/pecas/` separada por tipo. `{% tipos fe=foto casa=foto %}`: as portas por tipo da página inicial.
 - `{% dados_vaso %}`, `{% preco_vaso 5-90-50-55-20 %}`, `{% vasos_prontos %}`, `{% dados_chaveiro %}` e `{% tintas base Amarelo %}`: as partes em 3D. A página que usa precisa de `vaso: sim` ou `chaveiro: sim` no topo, e de `topo: noite` para o cabeçalho escuro.
 - `{% duvidas todas %}`, `{% paleta Preto %}`, `{% vitrine %}`, `{% icone nome %}`, `{% bolinhas 2 %}`, `{% total_pecas %}`, `{% ate_cm media %}`, `{% tabela_chaveiro %}`, `{% faixa ... %}` e `{% dados_simulador %}`.
 

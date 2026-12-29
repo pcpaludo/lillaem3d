@@ -62,7 +62,12 @@ def sem_acento(texto):
 
 
 def reais(valor):
-    return f"R$ {valor}"
+    return f"R$ {valor}" if float(valor).is_integer() else f"R$ {valor:.2f}".replace(".", ",")
+
+
+def nova(p):
+    """Peça que entrou há menos de 45 dias: ganha a etiqueta e vai para o começo da prateleira."""
+    return bool(p.get("novo")) and (HOJE - datetime.date.fromisoformat(p["novo"])).days < 45
 
 
 def endereco(p):
@@ -75,7 +80,7 @@ def preco_html(p, longo=False):
     if p.get("exemplo"):
         return '<span class="preco preco--orcar">Exemplo</span>'
     if p.get("preco"):
-        return f'<span class="preco">{reais(p["preco"])}</span>'
+        return f'<span class="preco">{p.get("preco_texto") or reais(p["preco"])}</span>'
     if p.get("tabela"):
         n, a, z = tabela_chaveiro()[0]
         return f'<span class="preco">{n} por R$ {a} a {z}</span>'
@@ -305,7 +310,7 @@ def msg_peca(p):
     if p.get("exemplo"):
         return f"Olá! Vi no site a peça \"{p['nome']}\" e quero algo parecido."
     if p.get("preco"):
-        return f"Olá! Vi no site e quero {p['artigo']} {p['nome']}, de R$ {p['preco']}."
+        return f"Olá! Vi no site e quero {p['artigo']} {p['nome']}, de {reais(p['preco'])}."
     if p.get("tabela"):
         return "Olá! Vim pelo site da Lilla em 3D e quero chaveiros com a minha logo."
     if p.get("sob_medida"):
@@ -347,7 +352,7 @@ class Montador:
         p = POR_SLUG[args[0]]
         op = dict(a.split("=", 1) for a in args[1:] if "=" in a)
         f = p["fotos"][0]
-        preco = f'<span class="nicho__preco">{reais(p["preco"])}</span>' if p.get("preco") else '<span class="nicho__preco nicho__preco--orcar">Pergunte o preço</span>'
+        preco = f'<span class="nicho__preco">{p.get("preco_texto") or reais(p["preco"])}</span>' if p.get("preco") else '<span class="nicho__preco nicho__preco--orcar">Pergunte o preço</span>'
         return (f'<li class="nicho"><a class="nicho__link" href="{endereco(p)}"><span class="nicho__vao">'
                 + self.fotos.tag(op.get("foto", f["arquivo"]), op.get("alt", f["alt"]), "(min-width: 700px) 190px, 30vw", "nicho__foto", False, 540)
                 + f'</span><span class="nicho__etiqueta"><span class="nicho__nome">{p["curto"]}</span>{preco}</span></a></li>')
@@ -369,19 +374,46 @@ class Montador:
         f = p["fotos"][0]
         return (f'<li class="peca" data-grupo="{p["grupo"]}"><a class="peca__link" href="{endereco(p)}">'
                 + self.fotos.tag(f["arquivo"], f["alt"], tam, "peca__foto", False, 1080)
+                + ('<span class="peca__nova">Nova</span>' if nova(p) else "")
                 + f'<div class="peca__etiqueta"><{titulo} class="peca__nome">{p["nome"]}</{titulo}>{preco_html(p)}</div></a></li>')
 
     def cartoes(self, quais, titulo="h3"):
         if quais == "todas":
             itens = PECAS
         elif quais in GRUPOS:
-            itens = [p for p in PECAS if p["grupo"] == quais]
+            itens = self.do_grupo(quais)
         elif quais.startswith("menos:"):
             fora = quais[6:].split(",")
             itens = [p for p in PECAS if p["grupo"] not in fora]
         else:
             itens = [POR_SLUG[s] for s in quais.split(",")]
         return "\n".join(self.cartao(p, titulo=titulo) for p in itens)
+
+    def do_grupo(self, g):
+        """As peças de uma prateleira: primeiro as novas, no fim as que servem só de exemplo."""
+        return sorted((p for p in PECAS if p["grupo"] == g), key=lambda p: (bool(p.get("exemplo")), not nova(p)))
+
+    def prateleiras(self):
+        """A estante de /pecas/ separada por tipo, na ordem dos grupos em pecas.json. O vão vazio só aparece quando sobra lugar na fileira."""
+        vaga = (f'<li class="vaga"><a class="vaga__link" href="#ideia"><span class="vaga__vao">{ICONES["mais"]}</span>'
+                '<span class="peca__etiqueta"><span class="peca__nome">A sua ideia</span><span class="preco">R$ ?</span></span></a></li>')
+        return "\n".join(
+            f'<section class="tipo" data-grupo="{g}" aria-labelledby="tipo-{g}"><div class="tipo__cabeca"><h2 class="tipo__nome" id="tipo-{g}">{v["titulo"]}</h2><p class="tipo__texto">{v["texto"]}</p></div>'
+            f'<ul class="grade-pecas">{self.cartoes(g, "h3")}{vaga}</ul></section>' for g, v in GRUPOS.items() if self.do_grupo(g))
+
+    def filtros(self):
+        return '<button type="button" class="filtro" data-filtro="" aria-pressed="true">Todas</button>' + "".join(
+            f'<button type="button" class="filtro" data-filtro="{g}" aria-pressed="false">{v["nome"]}</button>' for g, v in GRUPOS.items() if self.do_grupo(g))
+
+    def tipos(self, args):
+        """Portas da página inicial, uma por tipo: grupo=foto grupo=foto..."""
+        saida = []
+        for a in args:
+            g, foto = a.split("=", 1)
+            n = len(self.do_grupo(g))
+            saida.append(f'<li><a class="tipo-porta" href="/pecas/#{g}">' + self.fotos.tag(foto, "", "(min-width: 900px) 270px, 45vw", "tipo-porta__foto", False, 800)
+                         + f'<span class="tipo-porta__nome">{GRUPOS[g]["titulo"]}</span><span class="tipo-porta__conta">{n} {"peça" if n == 1 else "peças"}</span></a></li>')
+        return "\n".join(saida)
 
     def duvidas(self, qual):
         ids = qual.split(",")
@@ -426,6 +458,12 @@ class Montador:
         if nome == "pecas":
             args = resto.split()
             return self.cartoes(args[0] if args else "todas", args[1] if len(args) > 1 else "h3")
+        if nome == "prateleiras":
+            return self.prateleiras()
+        if nome == "filtros":
+            return self.filtros()
+        if nome == "tipos":
+            return self.tipos(resto.split())
         if nome == "icone":
             if resto not in ICONES:
                 sys.exit(f"Ícone não encontrado: {resto}")
@@ -530,7 +568,7 @@ def ld_produto(p, url, imagens):
     bloco = {"@type": "Product", "@id": url + "#peca", "name": p["nome"], "description": f'{p["texto"]} {p["detalhe"]}',
              "image": imagens, "url": url, "brand": {"@type": "Brand", "name": SITE["nome"]}, "category": GRUPOS[p["grupo"]]["titulo"]}
     if p.get("preco"):
-        bloco["offers"] = {"@type": "Offer", "url": url, "price": f'{p["preco"]}.00', "priceCurrency": "BRL",
+        bloco["offers"] = {"@type": "Offer", "url": url, "price": f'{p["preco"]:.2f}', "priceCurrency": "BRL",
                            "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                            "seller": {"@id": SITE["url"] + "/#negocio"}}
     elif p.get("tabela"):
@@ -684,13 +722,14 @@ def principal():
         meta = {
             "titulo": f'{p["nome"]} em impressão 3D | Lilla em 3D, Sinop' if len(p["nome"]) < 24 else f'{p["nome"]} em Sinop | Lilla em 3D',
             "descricao": p["seo"], "caminho": caminho, "capa": p["slug"], "classe": "pagina-peca", "tipo_og": "product",
-            "preco_og": f'<meta property="product:price:amount" content="{p["preco"]}.00">\n<meta property="product:price:currency" content="BRL">' if p.get("preco") else "",
+            "preco_og": f'<meta property="product:price:amount" content="{p["preco"]:.2f}">\n<meta property="product:price:currency" content="BRL">' if p.get("preco") else "",
             "mensagem": msg_peca(p), "nome_peca": p["nome"], "grupo_nome": g["titulo"], "grupo_id": p["grupo"],
             "texto_peca": p["texto"], "detalhe_peca": p["detalhe"], "preco_peca": preco_html(p, True),
             "botao_peca": "Quero algo parecido" if p.get("exemplo") else p.get("pedir") or "Perguntar o preço",
             "botao_barra": p.get("barra") or "Pedir o meu" if p.get("tabela") or p.get("sob_medida") else "Quero algo parecido" if p.get("exemplo") else p.get("pedir") or "Perguntar o preço",
             "fatos_peca": fatos_peca(p),
             "nota_preco": ("Esta é um exemplo. Conte o que você quer e criamos a sua." if p.get("exemplo")
+                           else "Preço do kit, com as peças como na foto." if p.get("preco_texto")
                            else "Preço da peça como na foto." if p.get("preco")
                            else 'Em duas cores, no Pix e já com a argola. <a href="/brindes/#precos">Ver o preço de 25, 50 e 100</a>' if p.get("tabela")
                            else "Mande a foto e as medidas. Respondemos em minutos." if p.get("sob_medida")

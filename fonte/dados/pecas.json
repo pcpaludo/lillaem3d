@@ -1,21 +1,30 @@
 {
-  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. ilustrativa: true quando a imagem não é foto de uma peça nossa (a página avisa). nota_foto: texto próprio do aviso sobre a foto. mensagem: texto próprio do WhatsApp. antigo: endereço velho, que passa a levar para o novo. pagina: endereço próprio, quando a peça não usa o modelo de página das outras (o vaso, que a pessoa monta em /vaso/); a etiqueta mostra o preço do menor. grupo: casa, presente, fe ou medida.",
+  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. ilustrativa: true quando a imagem não é foto de uma peça nossa (a página avisa). nota_foto: texto próprio do aviso sobre a foto. mensagem: texto próprio do WhatsApp. antigo: endereço velho, que passa a levar para o novo. pagina: endereço próprio, quando a peça não usa o modelo de página das outras (o vaso, que a pessoa monta em /vaso/); a etiqueta mostra o preço do menor. grupo: fe, casa, mesa, presente ou medida; a ordem das prateleiras em /pecas/ é a ordem dos grupos. novo: data (AAAA-MM-DD) em que a peça entrou; por 45 dias ela ganha a etiqueta 'Nova' e vai para o começo da prateleira. preco_texto: quando o preço é de um kit (ex.: 'Kit com 3 por R$ 34,90'), com preco em número.",
   "grupos": {
+    "fe": {
+      "nome": "Religiosos",
+      "titulo": "Religiosos",
+      "texto": "Para a cabeceira, o cantinho de oração ou de lembrancinha."
+    },
     "casa": {
       "nome": "Casa",
-      "titulo": "Para a casa"
+      "titulo": "Para a casa",
+      "texto": "Cada coisa no seu lugar."
+    },
+    "mesa": {
+      "nome": "Mesa e games",
+      "titulo": "Mesa e games",
+      "texto": "Para o controle, a caneta e o pincel."
     },
     "presente": {
       "nome": "Presentes",
-      "titulo": "Presentes e decoração"
-    },
-    "fe": {
-      "nome": "Religiosos",
-      "titulo": "Religiosos"
+      "titulo": "Presentes e decoração",
+      "texto": "Peças que viram assunto na estante."
     },
     "medida": {
       "nome": "Sob medida",
-      "titulo": "Sob medida e brindes"
+      "titulo": "Sob medida e brindes",
+      "texto": "Com a sua logo, na sua medida ou a partir da sua ideia."
     }
   },
   "itens": [
@@ -35,6 +44,38 @@
       "detalhe": "O preço muda na hora e a prévia aparece em 3D.",
       "seo": "",
       "ilustrativa": true
+    },
+    {
+      "slug": "mini-jesus-com-ovelhinha",
+      "grupo": "fe",
+      "preco": 34.9,
+      "preco_texto": "3 por R$ 34,90",
+      "novo": "2026-12-29",
+      "nome": "Mini Jesus com ovelhinha",
+      "curto": "Mini Jesus",
+      "medida": "6 cm de altura cada",
+      "fotos": [
+        {
+          "arquivo": "mini-jesus",
+          "alt": "Três miniaturas de Jesus sentado na beirada da prateleira, com túnica branca, cabelo marrom e uma ovelhinha no colo"
+        },
+        {
+          "arquivo": "mini-jesus-perto",
+          "alt": "O Mini Jesus de perto, de olhos fechados, abraçando a ovelhinha"
+        },
+        {
+          "arquivo": "mini-jesus-lado",
+          "alt": "Dois Mini Jesus vistos de lado, sentados na beirada com as pernas para baixo"
+        }
+      ],
+      "texto": "Sentado na beirada, de olhos fechados, com a ovelhinha no colo. O kit vem com 3 iguais.",
+      "detalhe": "Fica na prateleira, no monitor ou na mesa de trabalho. É lembrancinha de batizado, catequese e primeira comunhão. Para firmar, use um pedacinho de fita dupla face, que não acompanha. É enfeite, não é brinquedo, e não é indicado para menores de 3 anos.",
+      "seo": "Mini Jesus sentado com ovelhinha no colo, 6 cm, em impressão 3D em Sinop, MT. Kit com 3 por R$ 34,90. Lembrancinha de batizado e catequese.",
+      "artigo": "o",
+      "pedir": "Quero o Mini Jesus",
+      "material": "PLA branco, marrom e pele",
+      "nota_foto": "Fotos reais das peças, com o fundo trocado e retoque de imagem.",
+      "mensagem": "Olá! Vi no site e quero o Mini Jesus com ovelhinha, o kit com 3 por R$ 34,90."
     },
     {
       "slug": "presepio-minimalista",
@@ -85,7 +126,7 @@
     },
     {
       "slug": "suporte-de-controle-onda",
-      "grupo": "casa",
+      "grupo": "mesa",
       "preco": 35,
       "nome": "Suporte de controle Onda com nome",
       "curto": "Suporte Onda",
@@ -117,7 +158,8 @@
       "artigo": "o",
       "pedir": "Quero o suporte Onda",
       "material": "PLA azul, letras brancas",
-      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem."
+      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem.",
+      "novo": "2026-12-28"
     },
     {
       "slug": "porta-controle-de-parede",
@@ -127,11 +169,26 @@
       "curto": "Porta-controle",
       "medida": "19,5 cm de largura",
       "fotos": [
-        { "arquivo": "porta-controle-uso", "alt": "Porta-controle branco com os controles do ar, do som e da TV guardados, cada um no seu lugar" },
-        { "arquivo": "porta-controle-frente", "alt": "Porta-controle branco de 3 lugares, com borda em onda e selos roxos de ar-condicionado, som e TV" },
-        { "arquivo": "porta-controle-cima", "alt": "O mesmo porta-controle visto mais de cima, com os três selos roxos na frente" },
-        { "arquivo": "porta-controle-lado", "alt": "Porta-controle visto de lado, com os três lugares um atrás do outro" },
-        { "arquivo": "porta-controle-costas", "alt": "Costas do porta-controle, com os furos para parafuso e as travas roxas que juntam os módulos" }
+        {
+          "arquivo": "porta-controle-uso",
+          "alt": "Porta-controle branco com os controles do ar, do som e da TV guardados, cada um no seu lugar"
+        },
+        {
+          "arquivo": "porta-controle-frente",
+          "alt": "Porta-controle branco de 3 lugares, com borda em onda e selos roxos de ar-condicionado, som e TV"
+        },
+        {
+          "arquivo": "porta-controle-cima",
+          "alt": "O mesmo porta-controle visto mais de cima, com os três selos roxos na frente"
+        },
+        {
+          "arquivo": "porta-controle-lado",
+          "alt": "Porta-controle visto de lado, com os três lugares um atrás do outro"
+        },
+        {
+          "arquivo": "porta-controle-costas",
+          "alt": "Costas do porta-controle, com os furos para parafuso e as travas roxas que juntam os módulos"
+        }
       ],
       "texto": "Um lugar certo para o controle da TV, do ar e do som.",
       "detalhe": "Vai na parede com parafuso ou fica em cima do móvel. Cada lugar tem 6 cm por 3 cm por dentro. Os selos mostram de quem é cada lugar, e você escolhe os três: TV, ar, som ou luz. Os controles e os parafusos não acompanham.",
@@ -139,20 +196,33 @@
       "artigo": "o",
       "pedir": "Quero o porta-controle",
       "material": "PLA branco, selos roxos",
-      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem."
+      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem.",
+      "novo": "2026-12-28"
     },
     {
       "slug": "estojo-com-nome",
-      "grupo": "presente",
+      "grupo": "mesa",
       "preco": 30,
       "nome": "Estojo com o seu nome",
       "curto": "Estojo com nome",
       "medida": "21 cm de comprimento",
       "fotos": [
-        { "arquivo": "estojo", "alt": "Estojo lilás com tampa branca deslizando, nome Lilla em roxo e pincéis dentro" },
-        { "arquivo": "estojo-aberto", "alt": "Estojo lilás aberto com três pincéis dentro, e a tampa branca com o nome ao lado" },
-        { "arquivo": "estojo-fechado", "alt": "Estojo fechado visto de cima, com o nome Lilla em roxo na tampa branca" },
-        { "arquivo": "estojo-frente", "alt": "Estojo fechado visto pela ponta, com os frisos do corpo lilás" }
+        {
+          "arquivo": "estojo",
+          "alt": "Estojo lilás com tampa branca deslizando, nome Lilla em roxo e pincéis dentro"
+        },
+        {
+          "arquivo": "estojo-aberto",
+          "alt": "Estojo lilás aberto com três pincéis dentro, e a tampa branca com o nome ao lado"
+        },
+        {
+          "arquivo": "estojo-fechado",
+          "alt": "Estojo fechado visto de cima, com o nome Lilla em roxo na tampa branca"
+        },
+        {
+          "arquivo": "estojo-frente",
+          "alt": "Estojo fechado visto pela ponta, com os frisos do corpo lilás"
+        }
       ],
       "texto": "Um estojo rígido com o seu nome na tampa, que abre deslizando.",
       "detalhe": "Cabe caneta, pincel, maquiagem e agulha de crochê de até 19 cm. O nome já está no preço, com até 13 letras. Os pincéis das fotos não acompanham. Não é brinquedo.",
@@ -160,7 +230,8 @@
       "artigo": "o",
       "pedir": "Quero o estojo",
       "material": "PLA lilás, tampa branca, nome roxo",
-      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem."
+      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem.",
+      "novo": "2026-12-28"
     },
     {
       "slug": "organizador-4-divisorias",
@@ -381,7 +452,7 @@
     },
     {
       "slug": "suporte-para-controle",
-      "grupo": "casa",
+      "grupo": "mesa",
       "preco": 35,
       "nome": "Suporte para controle de videogame",
       "curto": "Suporte de controle",
@@ -456,7 +527,7 @@
     },
     {
       "slug": "vila-na-montanha",
-      "grupo": "presente",
+      "grupo": "medida",
       "nome": "Vila na montanha com trem",
       "curto": "Vila na montanha",
       "fotos": [
@@ -472,7 +543,7 @@
     },
     {
       "slug": "cachorro-salsicha-porta-objetos",
-      "grupo": "presente",
+      "grupo": "medida",
       "nome": "Cachorro salsicha porta-objetos",
       "curto": "Salsicha",
       "fotos": [

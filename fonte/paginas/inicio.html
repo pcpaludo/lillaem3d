@@ -26,19 +26,25 @@ chamada: nao
 <section class="prateleira" aria-label="Peças que já fizemos, com preço">
   <div class="container">
     <ul class="estante">
-      {% nicho presepio-minimalista foto=nicho-presepio %}
-      {% nicho organizador-4-divisorias foto=nicho-organizador %}
-      {% nicho dragao-articulado foto=nicho-dragao %}
+      {% nicho mini-jesus-com-ovelhinha foto=nicho-mini-jesus %}
+      {% nicho suporte-de-controle-onda foto=nicho-onda %}
+      {% nicho porta-controle-de-parede foto=nicho-porta-controle %}
       {% nicho nossa-senhora-aparecida-porta-terco foto=nicho-aparecida %}
-      {% nicho batata-frita-articulada foto=nicho-batata %}
+      {% nicho dragao-articulado foto=nicho-dragao %}
       <li class="nicho nicho--vazio"><a class="nicho__link" href="#ideia"><span class="nicho__vao"><span class="nicho__mais">{% icone mais %}</span></span><span class="nicho__etiqueta"><span class="nicho__nome">A sua ideia</span><span class="nicho__preco">R$ ?</span></span></a></li>
     </ul>
   </div>
 </section>
 
-<section class="secao" id="pecas" aria-labelledby="pecas-titulo">
+<section class="secao" id="pecas" aria-labelledby="tipos-titulo">
   <div class="container">
-    <div class="cabeca-secao cabeca-secao--linha">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao" id="tipos-titulo">Escolha por tipo</h2>
+    </div>
+    <ul class="tipos">
+      {% tipos fe=religiosos-juntos casa=porta-cotonete mesa=onda-frente-com-controle presente=batata %}
+    </ul>
+    <div class="cabeca-secao cabeca-secao--linha tipos__depois">
       <div>
         <h2 class="titulo-secao" id="pecas-titulo">Já saíram da nossa impressora</h2>
         <p class="intro">Fazemos igual, em outra cor ou em outro tamanho.</p>
@@ -46,7 +52,7 @@ chamada: nao
       <a class="botao botao--contorno botao--pequeno so-largo" href="/pecas/">Ver as {% total_pecas %} peças</a>
     </div>
     <ul class="grade-pecas">
-      {% pecas suporte-de-controle-onda,porta-controle-de-parede,estojo-com-nome,escultura-mulher-com-passaro,jesus-sentado,porta-escova-de-dente,suporte-para-controle,porta-cotonete-e-algodao %}
+      {% pecas estojo-com-nome,escultura-mulher-com-passaro,jesus-sentado,porta-escova-de-dente %}
     </ul>
     <p class="secao__mais so-estreito"><a class="botao botao--contorno botao--largo" href="/pecas/">Ver as {% total_pecas %} peças</a></p>
   </div>
