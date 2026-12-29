@@ -1,6 +1,6 @@
 {
  "/": {
-  "marca": "3fbb058427",
+  "marca": "ab3047281f",
   "data": "2026-12-29"
  },
  "/brindes/": {
@@ -16,7 +16,7 @@
   "data": "2026-12-23"
  },
  "/pecas/": {
-  "marca": "123736c329",
+  "marca": "75cf2b7224",
   "data": "2026-12-29"
  },
  "/pecas/batata-frita-articulada/": {
@@ -36,7 +36,11 @@
   "data": "2026-12-29"
  },
  "/pecas/cruz-coroa-de-espinhos/": {
-  "marca": "7d4d187e2a",
+  "marca": "efc977b377",
+  "data": "2026-12-29"
+ },
+ "/pecas/cruz-florida-com-nome/": {
+  "marca": "c96ea98052",
   "data": "2026-12-29"
  },
  "/pecas/dragao-articulado/": {
@@ -52,15 +56,15 @@
   "data": "2026-12-29"
  },
  "/pecas/jesus-sentado/": {
-  "marca": "1534a9b5c4",
+  "marca": "abce9dc83a",
   "data": "2026-12-29"
  },
  "/pecas/mini-jesus-com-ovelhinha/": {
-  "marca": "c816f92409",
+  "marca": "6df11308b4",
   "data": "2026-12-29"
  },
  "/pecas/nossa-senhora-aparecida-porta-terco/": {
-  "marca": "f4dd7f6e01",
+  "marca": "e662c5ff36",
   "data": "2026-12-29"
  },
  "/pecas/organizador-4-divisorias/": {
@@ -92,7 +96,7 @@
   "data": "2026-12-29"
  },
  "/pecas/presepio-minimalista/": {
-  "marca": "f46aa77a34",
+  "marca": "52d31b9874",
   "data": "2026-12-29"
  },
  "/pecas/suporte-de-controle-onda/": {
@@ -112,7 +116,7 @@
   "data": "2026-12-29"
  },
  "/religiosos/": {
-  "marca": "fb3171c87f",
+  "marca": "6ebc754311",
   "data": "2026-12-29"
  },
  "/reposicao/": {

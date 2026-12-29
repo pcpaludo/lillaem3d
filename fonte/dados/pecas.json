@@ -78,6 +78,37 @@
       "mensagem": "Olá! Vi no site e quero o Mini Jesus com ovelhinha, o kit com 3 por R$ 34,90."
     },
     {
+      "slug": "cruz-florida-com-nome",
+      "grupo": "fe",
+      "preco": 30,
+      "novo": "2026-12-29",
+      "nome": "Cruz florida com nome",
+      "curto": "Cruz florida",
+      "medida": "14 cm de altura",
+      "fotos": [
+        {
+          "arquivo": "cruz-florida",
+          "alt": "Cruz de mesa marrom com três flores brancas de miolo amarelo e o nome LILLA gravado no pé"
+        },
+        {
+          "arquivo": "cruz-florida-cima",
+          "alt": "A mesma cruz vista de cima, com o ramo de folhas ao lado da haste"
+        },
+        {
+          "arquivo": "cruz-florida-perto",
+          "alt": "As flores brancas da cruz vistas de perto"
+        }
+      ],
+      "texto": "Cruz de mesa com um ramo de flores e o nome que você escolher gravado no pé.",
+      "detalhe": "É presente de batizado, primeira comunhão, crisma ou casa nova. O nome já está no preço, com até 12 letras. É enfeite, não é brinquedo: deixe longe de vela acesa e do sol forte. Não é indicada para menores de 3 anos.",
+      "seo": "Cruz de mesa florida com o nome gravado no pé, 14 cm, em impressão 3D em Sinop, MT, por R$ 30. Presente de batizado, comunhão e crisma.",
+      "artigo": "a",
+      "pedir": "Quero esta cruz",
+      "material": "PLA marrom, branco e amarelo",
+      "nota_foto": "Fotos reais da peça, com o fundo trocado e retoque de imagem.",
+      "mensagem": "Olá! Vi no site e quero a cruz florida com nome, de R$ 30. O nome é: "
+    },
+    {
       "slug": "presepio-minimalista",
       "grupo": "fe",
       "preco": 40,
