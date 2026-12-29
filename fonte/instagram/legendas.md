@@ -71,7 +71,7 @@ WhatsApp (66) 99209-6109 ou o link da bio.
 
 ## 11. Reel: A mesma peça em outra cor
 
-Arquivo: `pronto/reels/outra-cor.mp4`, capa `pronto/reels/capa-outra-cor.jpg`. Quando: sem data. O Paulo aprovou e depois pediu para deixar para outra hora (22/12). Publicado: não.
+Arquivo: `pronto/reels/outra-cor.mp4`, capa `pronto/reels/capa-outra-cor.jpg`. Quando: 2/1, 18h (calendário aprovado em 29/12). Publicado: não.
 
 ```
 A mesma peça, em outra cor. Qual é a sua?
@@ -323,4 +323,36 @@ O que você guardaria no seu?
 Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 #estojo #presentepersonalizado #artesanato #sinopmt
+```
+
+### 19. Volta às aulas com o nome da criança
+
+Arquivo: `pronto/feed/19-volta-as-aulas/1.jpg`. Quando: 4/1, 18h. Publicado: não. Sem preço no texto até o Paulo decidir. A régua só existe na arte: não vender sem registro no Inmetro.
+
+```
+Volta às aulas com o nome da criança, sob encomenda.
+
+O kit tem 10 peças: chaveiro para a mochila, 2 chaveiros com nome, 4 clipes de página, marca-página e 2 enfeites de lápis. Fazemos nas cores que ela gosta.
+
+Qual nome vai no seu? Conte aqui.
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio. Entrega em Sinop ou retirada.
+
+Imagem ilustrativa. A régua não entra no kit. Tem partes pequenas: não indicado para menores de 3 anos.
+
+#voltaasaulas #personalizados #chaveiropersonalizado #impressao3d
+```
+
+### 20. Reel: Cruz com o nome
+
+Arquivo: `pronto/reels/cruz-com-nome.mp4`, capa `pronto/reels/capa-cruz-com-nome.jpg`. Quando: 8/1, 18h. Publicado: não.
+
+```
+Cruz florida com o nome que você escolher, R$ 30.
+
+Tem 14 cm, flores brancas, e o nome já sai gravado no pé. É presente de batizado, primeira comunhão, crisma ou casa nova.
+
+Qual nome você colocaria? Conte aqui.
+Chame no WhatsApp (66) 99209-6109 ou toque no link da bio. Entrega em Sinop ou retirada.
+
+#cruz #presentedebatizado #primeiracomunhao #impressao3d
 ```
