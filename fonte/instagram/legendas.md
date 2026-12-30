@@ -71,7 +71,7 @@ WhatsApp (66) 99209-6109 ou o link da bio.
 
 ## 11. Reel: A mesma peça em outra cor
 
-Arquivo: `pronto/reels/outra-cor.mp4`, capa `pronto/reels/capa-outra-cor.jpg`. Quando: 2/1, 18h (calendário aprovado em 29/12). Publicado: não.
+Arquivo: `pronto/reels/outra-cor.mp4`, capa `pronto/reels/capa-outra-cor.jpg`. Agendado no Instagram para sábado, 2/1/2027, 18h, com rótulo de IA (as cores são simuladas).
 
 ```
 A mesma peça, em outra cor. Qual é a sua?
@@ -297,7 +297,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio. Entrega em Sinop ou r
 
 ### 17. Porta-controle de parede
 
-Arquivos: `pronto/feed/17-porta-controle/`. Publicado: não.
+Arquivos: `pronto/feed/17-porta-controle/`. Agendado no Instagram para quarta, 6/1/2027, 18h.
 
 ```
 Porta-controle de 3 lugares, R$ 30.
@@ -312,7 +312,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ### 18. Estojo com nome
 
-Arquivos: `pronto/feed/18-estojo/`. Publicado: não. Não escrever "escolar", "volta às aulas" nem "infantil".
+Arquivos: `pronto/feed/18-estojo/`. Agendado no Instagram para domingo, 10/1/2027, 18h. Não escrever "escolar", "volta às aulas" nem "infantil".
 
 ```
 Estojo com o seu nome na tampa, R$ 30.
@@ -327,7 +327,7 @@ Chame no WhatsApp (66) 99209-6109 ou toque no link da bio.
 
 ### 19. Volta às aulas com o nome da criança
 
-Arquivo: `pronto/feed/19-volta-as-aulas/1.jpg`. Quando: 4/1, 18h. Publicado: não. Sem preço no texto até o Paulo decidir. A régua só existe na arte: não vender sem registro no Inmetro.
+Arquivo: `pronto/feed/19-volta-as-aulas/1.jpg`. Agendado no Instagram para segunda, 4/1/2027, 18h, com rótulo de IA (a arte é toda feita no computador). Sem preço no texto até o Paulo decidir. A régua só existe na arte: não vender sem registro no Inmetro.
 
 ```
 Volta às aulas com o nome da criança, sob encomenda.
@@ -344,7 +344,7 @@ Imagem ilustrativa. A régua não entra no kit. Tem partes pequenas: não indica
 
 ### 20. Reel: Cruz com o nome
 
-Arquivo: `pronto/reels/cruz-com-nome.mp4`, capa `pronto/reels/capa-cruz-com-nome.jpg`. Quando: 8/1, 18h. Publicado: não.
+Arquivo: `pronto/reels/cruz-com-nome.mp4`, capa `pronto/reels/capa-cruz-com-nome.jpg`. Agendado no Instagram para sexta, 8/1/2027, 18h.
 
 ```
 Cruz florida com o nome que você escolher, R$ 30.

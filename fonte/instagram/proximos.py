@@ -12,12 +12,12 @@ def fotos(p,n):
     return out
 def video(v,capa,s):
     shutil.copy(I+f'pronto/reels/{v}.mp4',O+s+'.mp4'); im=Image.open(I+f'pronto/reels/{capa}.jpg').convert('RGB'); im.thumbnail((720,1280)); im.save(O+s+'.jpg',quality=86); return s
-P=[('Quarta, 30/12','Mini Jesus com ovelhinha','aprovado',('f',fotos('16-mini-jesus',4)),'### 16. Mini Jesus',''),
-   ('Sexta, 2/1','Vídeo: a mesma peça em outra cor','',('v',video('outra-cor','capa-outra-cor','v-cor')),'## 11. Reel',''),
-   ('Domingo, 4/1','Volta às aulas','',('f',fotos('19-volta-as-aulas',1)),'### 19. Volta','Este vai sem preço, porque você ainda não decidiu. Minha sugestão é R$ 45 o kit.'),
-   ('Terça, 6/1','Porta-controle','',('f',fotos('17-porta-controle',4)),'### 17. Porta-controle',''),
-   ('Quinta, 8/1','Vídeo da cruz com nome','',('v',video('cruz-com-nome','capa-cruz-com-nome','v-cruz')),'### 20. Reel',''),
-   ('Sábado, 10/1','Estojo com nome','',('f',fotos('18-estojo',3)),'### 18. Estojo','')]
+P=[('Terça, 29/12','Mini Jesus com ovelhinha','no ar',('f',fotos('16-mini-jesus',4)),'### 16. Mini Jesus',''),
+   ('Sábado, 2/1','Vídeo: a mesma peça em outra cor','',('v',video('outra-cor','capa-outra-cor','v-cor')),'## 11. Reel',''),
+   ('Segunda, 4/1','Volta às aulas','',('f',fotos('19-volta-as-aulas',1)),'### 19. Volta','Este vai sem preço. Se quiser pôr, minha sugestão é R$ 45 o kit.'),
+   ('Quarta, 6/1','Porta-controle','',('f',fotos('17-porta-controle',4)),'### 17. Porta-controle',''),
+   ('Sexta, 8/1','Vídeo da cruz com nome','',('v',video('cruz-com-nome','capa-cruz-com-nome','v-cruz')),'### 20. Reel',''),
+   ('Domingo, 10/1','Estojo com nome','',('f',fotos('18-estojo',3)),'### 18. Estojo','')]
 def midia(m,t):
     if m[0]=='v': return f'<video controls playsinline loop preload="none" poster="{m[1]}.jpg" aria-label="{html.escape(t)}"><source src="{m[1]}.mp4" type="video/mp4"></video>'
     im=''.join(f'<img src="{s}" alt="{html.escape(t)}, foto {k}" loading="{"eager" if s.startswith("16") else "lazy"}">' for k,s in enumerate(m[1],1))
@@ -25,7 +25,7 @@ def midia(m,t):
 def leg(t):
     t=html.escape(t); return re.sub(r'((?:#[\wà-ú]+ ?)+)$',r'<span>\1</span>',t).replace('\n','<br>')
 corpo=''.join(f'''
-<article><header><p class="dia">{d}, 18h</p><h2>{t}</h2>{'<p class="ok">Já aprovado</p>' if ok else ''}</header>
+<article><header><p class="dia">{d}{', 19h20' if ok else ', 18h'}</p><h2>{t}</h2>{'<p class="ok">Já está no ar</p>' if ok else ''}</header>
 <div class="corpo"><div class="midia">{midia(m,t)}</div><div class="lado"><p class="txt">{leg(texto(k))}</p>{f'<p class="nota">{n}</p>' if n else ''}</div></div></article>''' for d,t,ok,m,k,n in P)
 open(O+'index.html','w').write(f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Próximos posts da Lilla</title>
@@ -47,6 +47,6 @@ header{{padding:0 18px 14px}}h2{{font-size:26px;margin-top:4px}}.dia{{margin:0;f
 .conta{{margin:8px 18px 0;color:var(--mudo);font-size:15px}}video{{display:block;width:min(100% - 36px,360px);margin:0 auto;aspect-ratio:9/16;border-radius:14px;background:#4E1A33}}
 .txt{{margin:18px 18px 0}}.txt span{{color:var(--mudo)}}.nota{{margin:16px 18px 0;padding:12px 16px;border-radius:12px;background:var(--marca);color:var(--sobre)}}
 @media(min-width:760px){{.corpo{{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:10px;align-items:start}}.txt{{margin-top:0}}}}</style>
-<div class="topo"><h1>Próximos posts do Instagram</h1><p>Um dia sim, um dia não, às 18h. A legenda está igual à que vai ser publicada, e os preços são os do site.</p></div>
+<div class="topo"><h1>Próximos posts do Instagram</h1><p>Os próximos cinco saem sozinhos, às 18h. A legenda está igual à que vai ser publicada, e os preços são os do site.</p></div>
 <main>{corpo}</main></body></html>''')
 print(os.listdir(O))
