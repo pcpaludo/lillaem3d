@@ -1,6 +1,7 @@
 /* A conta da compra. O navegador só diz o que a pessoa escolheu: o preço sai sempre daqui. */
 import { LOJA } from './dados.js';
 import { Aviso, limpar, reais } from './util.js';
+import { cabem, conferirMedida } from './extras/sobmedida.js';
 
 /** Só o que é da loja mesmo: '__proto__' e parecidos não contam como peça nem como selo. */
 const pegar = (de, chave) => (typeof chave === 'string' && Object.hasOwn(de, chave) ? de[chave] : undefined);
@@ -27,8 +28,9 @@ export function conferirItens(lista) {
     const qtd = Number(x.qtd);
     if (!Number.isInteger(qtd) || qtd < 1) throw new Aviso('Quantidade inválida.', 422);
     porPeca[p.slug] = (porPeca[p.slug] || 0) + qtd;
-    if (porPeca[p.slug] > LOJA.maximo) throw new Aviso(`Mais de ${LOJA.maximo} de ${p.nome} sai com desconto. Chame no WhatsApp que passamos o preço.`, 422, { slug: p.slug });
+    if (porPeca[p.slug] > (p.teto || LOJA.maximo)) throw new Aviso(`Mais de ${p.teto || LOJA.maximo} de ${p.nome} sai com desconto. Chame no WhatsApp que passamos o preço.`, 422, { slug: p.slug });
     const linha = { slug: p.slug, nome: p.nome, qtd };
+    if (p.medida) return { ...linha, ...conferirMedida(x, p, qtd), pecas: 1, pronta: p.pronta };
     let unitario = p.preco, pecas = 1;
     if (p.opcoes) {
       const o = p.opcoes.lista.find((k) => k.id === String(x.opcao ?? ''));
@@ -60,12 +62,15 @@ export const diasPreparo = (linhas) => (linhas.every((l) => l.pronta) ? LOJA.pra
 /** Em que caixa vai tudo junto: a menor em que cabem o volume e a maior das peças. */
 export function escolherCaixa(linhas) {
   let volume = 0, gramas = 0, minima = 0;
+  const inteiras = []; // peça grande e dura: além do volume, as medidas dela têm que entrar na caixa
   for (const l of linhas) {
-    const p = LOJA.produtos[l.slug], n = l.pecas * l.qtd;
-    volume += p.volume * n; gramas += p.gramas * n; minima = Math.max(minima, p.caixa);
+    const p = l.envio || LOJA.produtos[l.slug], n = l.pecas * l.qtd;
+    volume += p.volume * n; gramas += p.gramas * n; minima = Math.max(minima, p.caixa || 0);
+    if (p.lados) inteiras.push(...Array(n).fill(p.lados));
   }
   const caixas = LOJA.caixas;
-  let i = caixas.findIndex(([c, l, a], k) => k >= minima && c * l * a >= volume);
+  let i = caixas.findIndex(([c, l, a], k) => k >= minima && c * l * a >= volume && cabem(inteiras, [c, l, a]));
+  if (i < 0 && inteiras.length === 1 && linhas.length === 1) throw new Aviso('Este vaso é maior que as nossas caixas dos Correios. Chame no WhatsApp que montamos o envio.', 422);
   if (i < 0) throw new Aviso('São muitas peças para uma caixa só. Chame no WhatsApp que montamos o envio.', 422);
   const [comprimento, largura, altura, tara] = caixas[i];
   return { comprimento, largura, altura, gramas: Math.max(100, gramas + tara) };
@@ -74,5 +79,5 @@ export function escolherCaixa(linhas) {
 /** Uma linha do pedido em texto, do jeito que se fala. */
 export function descrever(l) {
   const extra = [l.opcao?.nome, l.gravar && `nome ${l.gravar}`, l.liso && 'sem nome', l.selos && `selos ${l.selos.map((s) => s.nome).join(', ')}`].filter(Boolean).join(', ');
-  return `${l.qtd} x ${l.nome}${extra ? ` (${extra})` : ''}: ${reais(l.total)}`;
+  return `${l.qtd} x ${l.nome}${extra ? ` (${extra})` : ''}: ${reais(l.total)}${l.link ? ` ${l.link}` : ''}`;
 }

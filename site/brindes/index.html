@@ -25,7 +25,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/fraunces-latin-600.3a1de771.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dmsans-latin-var.45f2e08e.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/lilla.e597d35cec.css">
+<link rel="stylesheet" href="/css/lilla.c65f585a6d.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "https://lillaem3d.com.br/#negocio", "name": "Lilla em 3D", "url": "https://lillaem3d.com.br/", "image": "https://lillaem3d.com.br/img/capa-inicio.0404ad39.jpg", "logo": "https://lillaem3d.com.br/icone-512.png", "description": "Impressão 3D sob encomenda em Sinop, MT: presentes, utilidades para a casa, peças de reposição e brindes.", "telephone": "+55 66 99209-6109", "priceRange": "R$", "areaServed": {"@type": "City", "name": "Sinop, MT"}, "address": {"@type": "PostalAddress", "addressLocality": "Sinop", "addressRegion": "MT", "addressCountry": "BR"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Lilla%20em%203D%20Sinop&query_place_id=ChIJNzOyDcD5lwoRq7lHsF6ZPdI", "sameAs": ["https://www.instagram.com/lillaem3d/", "https://www.google.com/maps/search/?api=1&query=Lilla%20em%203D%20Sinop&query_place_id=ChIJNzOyDcD5lwoRq7lHsF6ZPdI"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://lillaem3d.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Brindes", "item": "https://lillaem3d.com.br/brindes/"}]}]}</script>
 <noscript><style>.topo__menu,.monta,.chaveiro__campos fieldset,.chaveiro__nome{display:none!important}</style></noscript>
 </head>
@@ -90,6 +90,7 @@
   </div>
   <div class="chaveiro__campos">
     <label class="chaveiro__nome"><span>Escreva o nome</span><input type="text" data-chaveiro-nome maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Seu nome"></label>
+    <p class="campo__dica" data-chaveiro-dica aria-live="polite">Até 16 letras. Sai do jeito que está escrito aqui.</p>
     <fieldset class="chaveiro__cores"><legend>Base <span data-chaveiro-base>amarelo</span></legend><div class="tintas"><label class="tinta"><input type="radio" name="base" value="#FBF9F5" data-na="branca"><span class="tinta__bola" style="--tinta:#FBF9F5"></span><span class="tinta__nome">Branco</span></label>
 <label class="tinta"><input type="radio" name="base" value="#8C8E92" data-na="cinza"><span class="tinta__bola" style="--tinta:#8C8E92"></span><span class="tinta__nome">Cinza</span></label>
 <label class="tinta"><input type="radio" name="base" value="#1F1B1D" data-na="preta"><span class="tinta__bola" style="--tinta:#1F1B1D"></span><span class="tinta__nome">Preto</span></label>
@@ -120,7 +121,9 @@
 <label class="tinta"><input type="radio" name="letra" value="#2C5AA0" data-na="azul"><span class="tinta__bola" style="--tinta:#2C5AA0"></span><span class="tinta__nome">Azul</span></label>
 <label class="tinta"><input type="radio" name="letra" value="#8CC4E8" data-na="azul-claro"><span class="tinta__bola" style="--tinta:#8CC4E8"></span><span class="tinta__nome">Azul-claro</span></label>
 <label class="tinta"><input type="radio" name="letra" value="#3E7D4C" data-na="verde"><span class="tinta__bola" style="--tinta:#3E7D4C"></span><span class="tinta__nome">Verde</span></label></div></fieldset>
-    <a class="botao botao--primario botao--largo" data-chaveiro-pedir href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20chaveiro%20com%20nome.%20Quanto%20fica%3F"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg>Quero este chaveiro</a>
+    <fieldset class="chaveiro__lotes"><legend>Quantos chaveiros?<small>A partir de 10 com o mesmo nome, já com a argola.</small></legend><div class="kits kits--lotes"><label class="kit"><input type="radio" name="lote" value="10" checked><span class="kit__caixa"><span class="kit__nome">10</span><span class="kit__preco">R$ 60</span></span></label><label class="kit"><input type="radio" name="lote" value="25"><span class="kit__caixa"><span class="kit__nome">25</span><span class="kit__preco">R$ 120</span></span></label><label class="kit"><input type="radio" name="lote" value="50"><span class="kit__caixa"><span class="kit__nome">50</span><span class="kit__preco">R$ 225</span></span></label><label class="kit"><input type="radio" name="lote" value="100"><span class="kit__caixa"><span class="kit__nome">100</span><span class="kit__preco">R$ 425</span></span></label></div></fieldset>
+    <button class="botao botao--primario botao--largo chaveiro__comprar" type="button" data-chaveiro-comprar>Comprar chaveiros<span class="compra__total" data-chaveiro-total></span></button>
+    <a class="botao botao--contorno botao--largo" data-chaveiro-pedir href="https://wa.me/5566992096109?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Lilla%20em%203D%20e%20quero%20chaveiro%20com%20nome.%20Quanto%20fica%3F"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg>Pedir pelo WhatsApp</a>
   </div>
 </form>
   </div>
@@ -220,6 +223,6 @@
   <p class="container rodape__base">© 2026 Lilla em 3D</p>
 </footer>
 <script src="/js/site.97cb94c649.js" defer></script>
-<script src="/js/loja.f549d85142.js" defer></script><script src="/js/chaveiro.8981678b17.js" defer></script>
+<script src="/js/loja.bf5f986d04.js" defer></script><script src="/js/chaveiro.8981678b17.js" defer></script>
 </body>
 </html>

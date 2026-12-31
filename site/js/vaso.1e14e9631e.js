@@ -173,6 +173,17 @@ const c = Math.cos(Math.PI / n), q = 1 - k * (.62 + .38 * v * v * (3 - 2 * v)), 
 return [r * d, r * (1 - d), r * q];
 };
 const borda = (f, a) => { const s = f[0] * Math.sin(a); return f[0] * Math.cos(a) + Math.sqrt(Math.max(f[1] * f[1] - s * s, 0)); };
+const contaVaso = (P, s) => {
+const R = raios(s), k = fundura(s.n), f = Math.PI / s.n, N = 40;
+let volta = 0, larg = 0;
+for (let i = 0; i < N; i++) {
+const [d, p, q] = folha(R, s.n, k, (i + .5) / N);
+volta += 20 * s.n * (p - .0063) * Math.atan2(q * Math.sin(f), q * Math.cos(f) - d) / N;
+larg = Math.max(larg, d + p);
+}
+const g = P.g[0] * volta * s.h + P.g[1] * R[0] * R[0] * 100, h = s.h * (P.h[0] + P.h[1] * volta + P.h[2] * s.n) + P.h[3];
+return { g, h, larg: larg * 20, preco: Math.ceil((P.r[0] + P.r[1] * g + P.r[2] * h) / 5 - 1e-9) * 5 };
+};
 const camera = (h, sobe, larg, alt, alvo, tela) => {
 const H = h / 10, D = 9.5, A = alvo.clientHeight, perto = 1 / (1 + (h - 20) * (h > 20 ? .044 : .029));
 const px = Math.min(A * .415, alvo.clientWidth * (larg > 700 ? .40 : .375)) * perto, f = px * 2 * D / alt, prop = larg / alt;
@@ -378,17 +389,7 @@ id: i.parentNode.textContent.trim().toLowerCase().normalize('NFD').replace(/[\u0
 }));
 const quer = {}, suave = {};
 let cor = cores.find(c => c.campo.checked) || cores[0];
-const conta = s => {
-const R = raios(s), k = fundura(s.n), f = Math.PI / s.n, N = 40;
-let volta = 0, larg = 0;
-for (let i = 0; i < N; i++) {
-const [d, p, q] = folha(R, s.n, k, (i + .5) / N);
-volta += 20 * s.n * (p - .0063) * Math.atan2(q * Math.sin(f), q * Math.cos(f) - d) / N;
-larg = Math.max(larg, d + p);
-}
-const P = dados.conta, g = P.g[0] * volta * s.h + P.g[1] * R[0] * R[0] * 100, h = s.h * (P.h[0] + P.h[1] * volta + P.h[2] * s.n) + P.h[3];
-return { g, h, larg: larg * 20, preco: Math.ceil((P.r[0] + P.r[1] * g + P.r[2] * h) / 5 - 1e-9) * 5 };
-};
+const conta = s => contaVaso(dados.conta, s);
 let modo = '', prog = 0, tempo = 10, acorda = () => {}, plano = false, pressa = 1;
 let giro = -.5, sobe = .245, solta = false, so = '', cabeca = 0, cheio = 1, folga = 12, luz = calmo ? 1 : 0;
 const bico = [0, 3, 0];
@@ -416,6 +417,7 @@ acha('[data-vaso-ficha]').textContent = quer.h + ' cm, ' + cor.nome;
 acha('[data-vaso-cor]').textContent = cor.nome;
 acha('[data-vaso-preco]').textContent = 'R$ ' + preco;
 pedir.href = dados.zap + '?text=' + encodeURIComponent('Olá! Montei este vaso no site da Lilla em 3D e quero um:\n' + link + '\n' + quer.h + ' cm de altura, cor ' + cor.nome + ', R$ ' + preco + '.');
+raiz.dataset.codigo = codigo(); // a loja lê daqui o vaso que está na tela (loja-medida.js)
 if (dados.link && modo) guarda();
 };
 const fase = novo => {

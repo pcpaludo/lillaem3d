@@ -26,6 +26,9 @@
   "_maximo": "Acima disso, a peça sai com desconto e o pedido vai pelo WhatsApp.",
   "maximo_por_peca": 9,
 
+  "_sob_medida": "Vaso e chaveiro com nome comprados direto do simulador: true vende pelo site, false deixa só o WhatsApp. ATENÇÃO: o primeiro vaso ainda não foi impresso. Antes de vender de verdade, imprima um e confira o peso, o tempo e a caixa, ou ponha false no vaso. O preço do vaso sai da conta de faixas.json. O do chaveiro é o maior valor da tabela de /brindes/, na quantidade escolhida (10, 25, 50 ou 100 com o mesmo nome).",
+  "sob_medida": { "vaso": true, "chaveiro": true },
+
   "_caixas": "Comprimento, largura e altura em cm, e o peso da caixa vazia com o enchimento, em gramas. Da menor para a maior.",
   "caixas": [
     [17, 12, 4, 40],

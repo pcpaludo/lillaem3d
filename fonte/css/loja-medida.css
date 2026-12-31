@@ -1,0 +1,12 @@
+
+/* ==================== vaso e chaveiro com nome comprados direto do simulador */
+.etiqueta__zap { grid-column: 1 / -1; justify-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--vinho); font-size: 1rem; font-weight: 600; }
+.etiqueta__zap svg { flex: none; width: 19px; height: 19px; }
+.chaveiro__lotes legend { padding: 0; line-height: 1.3; }
+.chaveiro__lotes small { display: block; margin-top: 2px; color: var(--suave); font-size: .9375rem; }
+.kits--lotes { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
+.kits--lotes .kit__caixa { min-height: 60px; padding-inline: 6px; background: #fff; text-align: center; }
+.kits--lotes .kit input:checked + .kit__caixa { background: var(--vinho); }
+.chaveiro__comprar { justify-content: space-between; }
+@media (max-width: 359px) { .kits--lotes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kits--lotes .kit__caixa { grid-template-columns: auto auto; justify-content: center; gap: 8px; min-height: 48px; } }
+.chaveiro .campo__dica { margin-top: -6px; }

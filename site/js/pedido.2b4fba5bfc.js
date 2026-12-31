@@ -73,7 +73,7 @@ return '<li class="' + (k < i ? 'feito' : k === i ? 'agora' : '') + '"' + (k ===
 }
 function linhas(p) {
 return '<ul class="linhas linhas--so">' + p.itens.map((l) => {
-const foto = L.PRODUTOS[l.slug] && L.PRODUTOS[l.slug].foto, esc = [l.opcao && l.opcao.nome, l.gravar && 'Nome: ' + l.gravar, l.liso && 'Sem nome', l.selos && 'Selos: ' + l.selos.map((s) => s.nome).join(', ')].filter(Boolean);
+const foto = L.foto(l), esc = [l.opcao && l.opcao.nome, l.gravar && 'Nome: ' + l.gravar, l.liso && 'Sem nome', l.selos && 'Selos: ' + l.selos.map((s) => s.nome).join(', ')].filter(Boolean);
 return '<li class="linha"><span class="linha__foto">' + (foto ? '<img src="' + foto + '" alt="" width="72" height="72">' : '') + '</span><div class="linha__meio"><span class="linha__nome">' + (l.qtd > 1 ? l.qtd + ' x ' : '') + e(l.nome) + '</span>' + esc.map((t) => '<span class="linha__escolha">' + e(t) + '</span>').join('') + '<div class="linha__pe"><span></span><strong class="linha__preco">' + reais(l.total) + '</strong></div></div></li>';
 }).join('') + '</ul>';
 }

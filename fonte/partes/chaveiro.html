@@ -5,8 +5,17 @@
   </div>
   <div class="chaveiro__campos">
     <label class="chaveiro__nome"><span>Escreva o nome</span><input type="text" data-chaveiro-nome maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Seu nome"></label>
+{% se_loja chaveiro %}
+    <p class="campo__dica" data-chaveiro-dica aria-live="polite">Até 16 letras. Sai do jeito que está escrito aqui.</p>
+{% fim %}
     <fieldset class="chaveiro__cores"><legend>Base <span data-chaveiro-base>amarelo</span></legend><div class="tintas">{% tintas base Amarelo %}</div></fieldset>
     <fieldset class="chaveiro__cores"><legend>Letras <span data-chaveiro-letra>roxo</span></legend><div class="tintas">{% tintas letra Roxo %}</div></fieldset>
+{% se_loja chaveiro %}
+    <fieldset class="chaveiro__lotes"><legend>Quantos chaveiros?<small>A partir de {% minimo_chaveiro %} com o mesmo nome, já com a argola.</small></legend><div class="kits kits--lotes">{% lotes_chaveiro %}</div></fieldset>
+    <button class="botao botao--primario botao--largo chaveiro__comprar" type="button" data-chaveiro-comprar>Comprar chaveiros<span class="compra__total" data-chaveiro-total></span></button>
+    <a class="botao botao--contorno botao--largo" data-chaveiro-pedir href="{% wa Olá! Vim pelo site da Lilla em 3D e quero chaveiro com nome. Quanto fica? %}">{% icone mensagem %}Pedir pelo WhatsApp</a>
+{% senao %}
     <a class="botao botao--primario botao--largo" data-chaveiro-pedir href="{% wa Olá! Vim pelo site da Lilla em 3D e quero chaveiro com nome. Quanto fica? %}">{% icone mensagem %}Quero este chaveiro</a>
+{% fim %}
   </div>
 </form>

@@ -17,6 +17,20 @@ const folha = (R, n, k, v) => { // distância do centro da pétala ao eixo, raio
 };
 const borda = (f, a) => { const s = f[0] * Math.sin(a); return f[0] * Math.cos(a) + Math.sqrt(Math.max(f[1] * f[1] - s * s, 0)); };
 
+/* Gramas e horas do vaso, conferidas no fatiador, a largura em cm e o preço em reais, pela conta do simulador.
+   P vem de conta_vaso(), no build. O servidor da loja cobra por esta mesma função. */
+const contaVaso = (P, s) => {
+  const R = raios(s), k = fundura(s.n), f = Math.PI / s.n, N = 40;
+  let volta = 0, larg = 0;
+  for (let i = 0; i < N; i++) {
+    const [d, p, q] = folha(R, s.n, k, (i + .5) / N);
+    volta += 20 * s.n * (p - .0063) * Math.atan2(q * Math.sin(f), q * Math.cos(f) - d) / N;
+    larg = Math.max(larg, d + p);
+  }
+  const g = P.g[0] * volta * s.h + P.g[1] * R[0] * R[0] * 100, h = s.h * (P.h[0] + P.h[1] * volta + P.h[2] * s.n) + P.h[3];
+  return { g, h, larg: larg * 20, preco: Math.ceil((P.r[0] + P.r[1] * g + P.r[2] * h) / 5 - 1e-9) * 5 };
+};
+
 /* Lente longa, um pouco de cima, com a base do vaso sempre no mesmo lugar do palco */
 const camera = (h, sobe, larg, alt, alvo, tela) => {
   const H = h / 10, D = 9.5, A = alvo.clientHeight, perto = 1 / (1 + (h - 20) * (h > 20 ? .044 : .029));
