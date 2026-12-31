@@ -154,6 +154,11 @@ class Fotos:
         self.info[nome] = {"avif": avif, "jpg": jpg, "larg": larg, "alt": alt}
         return self.info[nome]
 
+    def miniatura(self, nome):
+        """Foto pequena da sacola e do painel. Em JPG, porque iPhone e Android mais velhos não abrem AVIF."""
+        origem = FONTE / "img" / f"{nome}.jpg"
+        return self._gerar(origem, hash_curto(origem.read_bytes())[:8], 160, "jpg")
+
     def copiar(self, caminho):
         """Arquivo que vai para o site do jeito que está, só com nome versionado."""
         origem = FONTE / "img" / caminho
@@ -342,8 +347,7 @@ def produtos_loja(fotos):
         selos = v.get("selos") and {s["id"]: s["nome"] for s in v["selos"]["lista"]}
         servidor[slug] = {"slug": slug, "nome": p["nome"], "preco": preco, "pronta": bool(v.get("pronta")), "caixa": v["caixa"], "volume": v["volume"], "gramas": v["gramas"],
                           **({"opcoes": op} if op else {}), **({"campo": campo} if campo else {}), **({"selos": {"lugares": len(v["selos"]["lugares"]), "lista": selos}} if selos else {})}
-        foto = fotos.pegar(v["foto"])
-        navegador[slug] = {"nome": p["nome"], "url": endereco(p), "foto": foto["avif"][0][1], "preco": preco, "pronta": bool(v.get("pronta")),
+        navegador[slug] = {"nome": p["nome"], "url": endereco(p), "foto": fotos.miniatura(v["foto"]), "preco": preco, "pronta": bool(v.get("pronta")),
                            **({"opcoes": op["lista"]} if op else {}), **({"campo": campo} if campo else {}), **({"selos": selos} if selos else {})}
     return servidor, navegador
 

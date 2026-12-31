@@ -186,6 +186,7 @@
 .janela header { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 20px; background: var(--lilas); }
 .janela header h2 { font-family: var(--sans); font-size: 1.375rem; letter-spacing: .03em; }
 .janela header .selo-situacao { margin-left: 0; margin-right: auto; }
+.janela header .selo-situacao--producao { background: #fff; } /* lilás sobre lilás sumia */
 .janela__corpo { display: grid; gap: 20px; overflow-y: auto; padding: 20px; }
 .dados { display: grid; gap: 12px; }
 .dados dt { color: var(--suave); font-size: .9375rem; }
