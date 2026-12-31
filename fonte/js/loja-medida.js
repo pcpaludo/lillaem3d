@@ -117,6 +117,7 @@
     const nome = () => campo.value.normalize('NFC').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
     const cor = (grupo) => form.querySelector('input[name="' + grupo + '"]:checked').parentNode.textContent.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const lote = () => Number(form.elements.lote.value);
+    dica.id = 'chaveiro-dica'; campo.setAttribute('aria-describedby', dica.id);
     const pintar = () => { form.querySelector('[data-chaveiro-total]').textContent = reais(CHAVEIRO.tabela.find((t) => t[0] === lote())[1]); };
     const conferir = (avisar) => {
       const n = nome(), ruins = Array.from(new Set(Array.from(n).filter((c) => !NOME_OK.test(c)))), cabe = Array.from(n).length <= CHAVEIRO.maximo;
