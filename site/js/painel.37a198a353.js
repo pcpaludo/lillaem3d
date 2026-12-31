@@ -1,6 +1,117 @@
 
 (function () {
 'use strict';
+const P = (window.LillaPainel = window.LillaPainel || { abas: [], acoes: [] });
+const doc = document, L = window.Lilla;
+if (!L) return;
+const { e } = L;
+const GRUPOS = { esperando: 'Para ler', aprovada: 'No site', recusada: 'Recusadas' };
+const VAZIO = { esperando: 'Nenhuma avaliação para ler. Quem comprou avalia pela página do pedido, depois da entrega.', aprovada: 'Nenhuma avaliação no site ainda.', recusada: 'Nenhuma avaliação recusada.' };
+const quando = (iso) => { const d = new Date(new Date(iso) - 144e5).toISOString(); return d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4); };
+function abrir(el, api) {
+let grupo = 'esperando', dados = null;
+el.innerHTML = '<div class="avalia"><p class="ficha-pedido__nota">Publique também as notas baixas. Esconder avaliação ruim de propósito engana quem compra. Se algo deu errado, responda: a resposta aparece junto.</p><div class="filtros painel__filtros" role="group" aria-label="Mostrar as avaliações" data-grupos></div><p class="aviso-erro" role="alert" hidden></p><div class="painel__lista" data-avaliacoes aria-live="polite"><p class="painel__vazio">Abrindo…</p></div></div>';
+const raiz = el.firstElementChild, filtros = raiz.querySelector('[data-grupos]'), lista = raiz.querySelector('[data-avaliacoes]'), erro = raiz.querySelector('.aviso-erro');
+const falhar = (x) => { erro.textContent = x.status === 401 ? 'Entre de novo no painel.' : x.message; erro.hidden = false; };
+function cartao(a) {
+const baixa = a.nota <= 3, id = e(a.id), no = 'av-' + a.id.replace(/[^a-zA-Z0-9]/g, '-');
+return '<article class="ficha-pedido avalia__uma" data-id="' + id + '"><header><strong>' + L.avaliacao.estrelas(a.nota) + '</strong><span>' + quando(a.criado) + '</span><span class="selo-situacao">' + GRUPOS[a.situacao] + '</span></header>'
++ '<p class="ficha-pedido__quem">' + e(a.nome) + ', pedido ' + e(a.pedido) + '<br>' + e(a.peca) + '</p><p class="avalia__texto">' + (a.texto ? e(a.texto) : 'Deu só a nota.') + '</p>'
++ (a.motivo ? '<p class="ficha-pedido__quem">Motivo da recusa: ' + e(dados.motivos[a.motivo] || a.motivo) + '</p>' : '')
++ '<details class="pedido__mais"' + (baixa && a.situacao === 'esperando' ? ' open' : '') + '><summary>' + (a.resposta ? 'Sua resposta' : 'Responder') + '<span class="sanfona__icone" aria-hidden="true"></span></summary><form class="janela__nota" data-responder><label class="sr" for="' + no + '">Resposta para ' + e(a.nome) + '</label><textarea class="campo__entrada" id="' + no + '" name="resposta" rows="3" maxlength="400">' + e(a.resposta) + '</textarea><button class="botao-texto" type="submit">Guardar resposta</button></form></details>'
++ '<div class="ficha-pedido__botoes">' + (a.situacao !== 'aprovada' ? '<button class="botao botao--primario botao--pequeno" type="button" data-fazer="aprovar">Publicar</button>' : '') + (a.situacao !== 'recusada' ? '<button class="botao botao--contorno botao--pequeno" type="button" data-fazer="perguntar" aria-expanded="false">' + (a.situacao === 'aprovada' ? 'Tirar do site' : 'Recusar') + '</button>' : '') + '</div>'
++ '<div class="avalia__motivo" hidden>' + (baixa ? '<p class="aviso-erro">Esta nota é baixa. Recusar só porque é ruim engana quem compra.</p>' : '') + '<p class="campo__rotulo">Por que não publicar?</p><div class="janela__outros">' + Object.keys(dados.motivos).map((k) => '<button class="botao botao--contorno botao--pequeno" type="button" data-fazer="recusar" data-motivo="' + k + '">' + e(dados.motivos[k]) + '</button>').join('') + '</div></div></article>';
+}
+function pintar() {
+const c = dados.contas, v = dados.avaliacoes.filter((a) => a.situacao === grupo);
+filtros.innerHTML = Object.keys(GRUPOS).map((k) => '<button type="button" class="filtro" data-g="' + k + '" aria-pressed="' + (k === grupo) + '">' + GRUPOS[k] + (c[k] ? ' <b>' + c[k] + '</b>' : '') + '</button>').join('');
+lista.innerHTML = (grupo === 'recusada' && c.baixasEscondidas ? '<p class="aviso-erro">' + (c.baixasEscondidas === 1 ? 'Uma nota de 3 para baixo está escondida.' : c.baixasEscondidas + ' notas de 3 para baixo estão escondidas.') + ' Confira se o motivo é mesmo este.</p>' : '') + (v.length ? v.map(cartao).join('') : '<p class="painel__vazio">' + VAZIO[grupo] + '</p>');
+}
+async function carregar() { try { dados = await api('painel/avaliacoes'); erro.hidden = true; pintar(); } catch (x) { lista.innerHTML = ''; falhar(x); } }
+async function mandar(id, corpo) {
+try { await api('painel/avaliacao', { id, ...corpo }); await carregar(); return true; } catch (x) { falhar(x); return false; }
+}
+filtros.addEventListener('click', (ev) => { const b = ev.target.closest('[data-g]'); if (!b || !dados) return; grupo = b.dataset.g; pintar(); filtros.querySelector('[data-g="' + grupo + '"]').focus(); });
+lista.addEventListener('click', async (ev) => {
+const b = ev.target.closest('[data-fazer]');
+if (!b) return;
+const ficha = b.closest('[data-id]'), acao = b.dataset.fazer;
+if (acao === 'perguntar') { const m = ficha.querySelector('.avalia__motivo'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.querySelector('button').focus(); return; }
+const id = ficha.dataset.id, escrita = ficha.querySelector('[name="resposta"]').value, atual = dados.avaliacoes.find((a) => a.id === id);
+ficha.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+if (acao === 'aprovar' && atual && escrita.trim() !== atual.resposta) try { await api('painel/avaliacao', { id, acao: 'responder', resposta: escrita }); } catch (x) { falhar(x); ficha.querySelectorAll('button').forEach((y) => { y.disabled = false; }); return; }
+if (await mandar(id, { acao, motivo: b.dataset.motivo })) filtros.querySelector('[aria-pressed="true"]').focus(); else ficha.querySelectorAll('button').forEach((x) => { x.disabled = false; });
+});
+lista.addEventListener('submit', async (ev) => {
+ev.preventDefault();
+const f = ev.target, b = f.querySelector('button');
+b.disabled = true;
+if (!(await mandar(f.closest('[data-id]').dataset.id, { acao: 'responder', resposta: f.elements.resposta.value }))) b.disabled = false;
+});
+carregar();
+}
+P.abas.push({ id: 'avaliacoes', nome: 'Avaliações', abrir });
+P.acoes.push((p) => {
+if (!p.presente || !p.presente.sim) return null;
+const c = doc.createElement('div'), m = p.presente.mensagem;
+c.className = 'cartao-presente';
+c.innerHTML = '<strong>É presente</strong><span>' + (m ? 'Escreva no cartão:' : 'Sem recado: vai sem cartão.') + '</span>' + (m ? '<q>' + e(m) + '</q><button class="botao-texto" type="button" data-copiar="' + e(m) + '">Copiar recado</button>' : '') + '<span>Não ponha o preço na caixa.</span>';
+return c;
+});
+})();
+(function () {
+'use strict';
+const P = (window.LillaPainel = window.LillaPainel || { abas: [], acoes: [] });
+const novo = (nome, classe, texto) => { const x = document.createElement(nome); if (classe) x.className = classe; if (texto) x.textContent = texto; return x; };
+const cep = (c) => String(c || '').replace(/^(\d{5})(\d{3})$/, '$1-$2');
+function endereco(p) {
+const e = p.entrega.endereco;
+return [p.cliente.nome, e.rua + ', ' + e.numero + (e.complemento ? ', ' + e.complemento : ''), e.bairro, e.cidade + ', ' + e.uf, 'CEP ' + cep(e.cep)].join('\n');
+}
+P.acoes.push((p, ctx) => {
+if (!p || !p.entrega || p.entrega.tipo !== 'correios' || !p.entrega.endereco || !p.entrega.endereco.rua || !['pago', 'producao', 'pronto', 'enviado'].includes(p.situacao)) return null;
+const caixa = novo('section', 'postagem'), titulo = novo('h3', 'postagem__titulo', 'Etiqueta dos Correios'), texto = novo('p', 'postagem__texto', 'Vendo se já existe etiqueta…');
+const lista = novo('ul', 'postagem__faltas'), botoes = novo('div', 'janela__botoes'), preparar = novo('button', 'botao botao--contorno', 'Preparar etiqueta na SuperFrete'), copiar = novo('button', 'botao botao--contorno', 'Copiar endereço'), abrir = novo('a', 'botao botao--contorno', 'Abrir a SuperFrete');
+titulo.id = 'etiqueta-' + p.numero; caixa.setAttribute('aria-labelledby', titulo.id);
+texto.setAttribute('role', 'status'); lista.hidden = true; preparar.type = copiar.type = 'button'; preparar.hidden = abrir.hidden = true;
+abrir.target = '_blank'; abrir.rel = 'noopener';
+botoes.append(preparar, abrir, copiar); caixa.append(titulo, texto, lista, botoes);
+let denovo = false;
+function pintar(d) {
+const duvida = d.estado === 'duvida';
+denovo = duvida; caixa.classList.toggle('postagem--atencao', duvida); lista.hidden = true;
+abrir.href = d.abrir; abrir.hidden = d.estado !== 'pronta' && !duvida;
+preparar.hidden = !d.pode || d.estado === 'pronta' || d.estado === 'criando';
+preparar.disabled = d.faltas.length > 0;
+preparar.textContent = duvida ? 'Não achei lá, preparar de novo' : 'Preparar etiqueta na SuperFrete';
+if (d.estado === 'pronta') texto.textContent = 'Envio ' + d.id + ' criado na SuperFrete. Confira os dados e pague lá para imprimir a etiqueta.';
+else if (duvida) texto.textContent = d.aviso;
+else if (d.estado === 'criando') texto.textContent = 'A etiqueta está sendo preparada. Abra o pedido de novo em um minuto.';
+else if (!d.pode) texto.textContent = 'Este pedido não teve etiqueta preparada por aqui.';
+else if (d.faltas.length) {
+texto.textContent = 'Para preparar a etiqueta por aqui, falta preencher no Cloudflare:';
+lista.replaceChildren(...d.faltas.map((f) => novo('li', '', f))); lista.hidden = false;
+} else texto.textContent = 'Cria o envio no carrinho da SuperFrete com os dados deste pedido. Nada é pago por aqui.';
+}
+const falhou = (x) => { texto.textContent = x.message; caixa.classList.add('postagem--atencao'); };
+const ler = () => ctx.api('painel/etiqueta?p=' + encodeURIComponent(p.numero)).then((d) => d.etiqueta);
+preparar.addEventListener('click', async () => {
+preparar.disabled = true; caixa.classList.remove('postagem--atencao'); texto.textContent = 'Preparando na SuperFrete…';
+try { pintar((await ctx.api('painel/etiqueta', { numero: p.numero, denovo })).etiqueta); if (!abrir.hidden) abrir.focus(); } catch (x) {
+try { pintar(await ler()); } catch (y) { preparar.disabled = false; }
+falhou(x);
+}
+});
+copiar.addEventListener('click', async () => {
+try { await navigator.clipboard.writeText(endereco(p)); copiar.textContent = 'Endereço copiado'; } catch (x) { copiar.textContent = 'O navegador não deixou copiar'; }
+setTimeout(() => { copiar.textContent = 'Copiar endereço'; }, 2500);
+});
+ler().then(pintar, falhou);
+return caixa;
+});
+})();
+(function () {
+'use strict';
 const L = window.Lilla, doc = document;
 if (!L || !doc.querySelector('[data-painel]')) return;
 const P = (window.LillaPainel = window.LillaPainel || { abas: [], acoes: [] });
@@ -130,6 +241,37 @@ a.href = url; a.download = x.nome; doc.body.appendChild(a); a.click(); a.remove(
 })();
 (function () {
 'use strict';
+const L = window.Lilla;
+if (!L) return;
+const P = (window.LillaPainel = window.LillaPainel || { abas: [], acoes: [] });
+const ETAPA = { visita: 'Entraram no site', peca: 'Abriram uma peça', sacola: 'Puseram na sacola', fechar: 'Foram fechar o pedido', pedido: 'Fizeram o pedido', pago: 'Pagaram' };
+const VEIO = { direto: 'Direto ou link', google: 'Google', instagram: 'Instagram', facebook: 'Facebook', whatsapp: 'WhatsApp', tiktok: 'TikTok', outros: 'Outros sites' };
+const { e } = L, dia = (d) => d.slice(8) + '/' + d.slice(5, 7);
+let dias = 30;
+const barras = (lista, nome, titulo) => {
+const maior = Math.max(1, ...lista.map((x) => x.n));
+return '<ol class="medida" aria-label="' + titulo + '">' + lista.map((x) => '<li><span class="medida__nome">' + e(nome(x)) + '</span><b>' + x.n.toLocaleString('pt-BR') + '</b><meter min="0" max="' + maior + '" value="' + x.n + '" aria-hidden="true"></meter></li>').join('') + '</ol>';
+};
+async function desenhar(el, api) {
+el.innerHTML = '<p class="acompanha__espera">Abrindo…</p>';
+let d;
+try { d = await api('painel/visitas?dias=' + dias); } catch (erro) { el.innerHTML = '<p class="aviso-erro" role="alert">' + e(erro.message) + '</p>'; return; }
+const total = d.etapas[0].n, maior = Math.max(1, ...d.porDia.map((x) => x.n)), melhor = d.porDia.reduce((a, b) => (b.n > a.n ? b : a));
+const escolher = '<div class="filtros painel__filtros" role="group" aria-label="Período">' + [7, 30, 90].map((n) => '<button type="button" class="filtro" data-dias="' + n + '" aria-pressed="' + (n === dias) + '">' + n + ' dias</button>').join('') + '</div>';
+el.innerHTML = escolher + (total ? '<h2 class="medida__titulo">Do site até a compra</h2>' + barras(d.etapas, (x) => ETAPA[x.id], 'Do site até a compra') +
+'<p class="medida__nota">De cada 100 pessoas que entraram, ' + Math.round((d.etapas[5].n / total) * 100) + ' pagaram.</p>' +
+'<h2 class="medida__titulo">Visitas por dia</h2><svg class="medida__dias" viewBox="0 0 ' + d.porDia.length * 10 + ' 64" preserveAspectRatio="none" role="img" aria-label="Visitas por dia. O melhor dia foi ' + dia(melhor.dia) + ', com ' + melhor.n + '.">' +
+d.porDia.map((x, i) => { const h = x.n ? Math.max(3, (x.n / maior) * 60) : 1; return '<rect x="' + (i * 10 + 1) + '" y="' + (64 - h) + '" width="8" height="' + h + '"><title>' + dia(x.dia) + ': ' + x.n + '</title></rect>'; }).join('') + '</svg>' +
+'<p class="medida__nota">Melhor dia: ' + dia(melhor.dia) + ', com ' + melhor.n + (melhor.n === 1 ? ' visita.' : ' visitas.') + '</p>' +
+'<h2 class="medida__titulo">De onde vieram</h2>' + barras(d.veio, (x) => VEIO[x.id] || 'Outros sites', 'De onde vieram') +
+(d.pecas.length ? '<h2 class="medida__titulo">Peças mais abertas</h2>' + barras(d.pecas, (x) => x.nome, 'Peças mais abertas') : '')
+: '<p class="medida__nota">Nenhuma visita contada nesse período. A contagem começa quando a primeira pessoa entrar.</p>');
+el.querySelectorAll('[data-dias]').forEach((b) => b.addEventListener('click', () => { dias = Number(b.dataset.dias); desenhar(el, api); }));
+}
+P.abas.push({ id: 'visitas', nome: 'Visitas', abrir: desenhar });
+})();
+(function () {
+'use strict';
 const L = window.Lilla, doc = document, caixa = doc.querySelector('[data-painel]');
 if (!L || !caixa) return;
 const { reais, e, dia, api, ICONE, PRODUTOS } = L;
@@ -159,8 +301,8 @@ enviado: oi + (p.entrega.tipo === 'sinop' ? 'O seu pedido ' + p.numero + ' saiu 
 const avisos = (p) => (p.sobra && p.sobra.length ? '<p class="aviso-erro">Pagaram duas vezes. Devolva ' + p.sobra.map((s) => reais(s.valor)).join(' e ') + ' no Mercado Pago.</p>' : '') + (p.pagamento.estado === 'incompleto' ? '<p class="aviso-erro">Pagaram ' + reais(p.pagamento.valor || 0) + ' de ' + reais(p.total) + '.</p>' : '');
 function itens(p) {
 return '<ul class="ficha-itens">' + p.itens.map((l) => {
-const foto = PRODUTOS[l.slug] && PRODUTOS[l.slug].foto;
-return '<li>' + (foto ? '<img src="' + foto + '" alt="" width="56" height="56" loading="lazy">' : '') + '<div><span>' + l.qtd + ' x ' + e(l.nome) + (l.opcao ? ', ' + e(l.opcao.nome) : '') + '</span>' + (l.gravar ? '<strong class="gravar">' + e(l.gravar) + '</strong><button class="botao-texto" type="button" data-copiar="' + e(l.gravar) + '">Copiar nome</button>' : '') + (l.liso ? '<strong>Sem nome</strong>' : '') + (l.selos ? '<strong>Selos: ' + l.selos.map((s) => e(s.nome)).join(', ') + '</strong>' : '') + '</div></li>';
+const foto = L.foto(l), forma = l.link ? '<span class="ficha-itens__forma"><a href="' + e(l.link) + '" target="_blank" rel="noopener">Abrir a forma em 3D</a><button class="botao-texto" type="button" data-copiar="' + e(l.link) + '">Copiar link</button></span>' : '';
+return '<li>' + (foto ? '<img src="' + foto + '" alt="" width="56" height="56" loading="lazy">' : '') + '<div><span>' + l.qtd + ' x ' + e(l.nome) + (l.opcao ? ', ' + e(l.opcao.nome) : '') + '</span>' + (l.gravar ? '<strong class="gravar">' + e(l.gravar) + '</strong><button class="botao-texto" type="button" data-copiar="' + e(l.gravar) + '">Copiar nome</button>' : '') + (l.liso ? '<strong>Sem nome</strong>' : '') + (l.selos ? '<strong>Selos: ' + l.selos.map((s) => e(s.nome)).join(', ') + '</strong>' : '') + forma + '</div></li>';
 }).join('') + '</ul>';
 }
 const cupomDe = (p) => (p.cupom ? p.cupom.codigo || p.cupom : '');

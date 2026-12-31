@@ -16,7 +16,7 @@ def ve(nome,cond,extra=''):
     if cond: ok+=1
     else: falha+=1; print('  FALHOU:',nome,'|',str(extra)[:400])
 # as contas do próprio build, em Python: é outra escrita da mesma fórmula, e as duas têm que dar o mesmo preço
-fonte=(RAIZ/'fonte'/'build.py').read_text(encoding='utf-8'); B_={'__file__':str(RAIZ/'fonte'/'build.py'),'__name__':'build'}; exec(compile(fonte[:fonte.index('def principal')],'build.py','exec'),B_)
+sys.path.insert(0,str(RAIZ/'fonte')); fonte=(RAIZ/'fonte'/'build.py').read_text(encoding='utf-8'); B_={'__file__':str(RAIZ/'fonte'/'build.py'),'__name__':'build'}; exec(compile(fonte[:fonte.index('def principal')],'build.py','exec'),B_)
 MEDIDA=B_['LOJA'].get('sob_medida',{}); TABELA={n:z*100 for n,_,z in B_['tabela_chaveiro']()}
 VASO=lambda forma='5-90-50-55-20',cor='lilas',qtd=1,**k:{'slug':'vaso-sob-medida','forma':forma,'cor':cor,'qtd':qtd,**k}
 CHAV=lambda nome='Maria Clara',base='amarelo',letra='roxo',qtd=10,**k:{'slug':'chaveiro-com-nome','nome':nome,'base':base,'letra':letra,'qtd':qtd,**k}
