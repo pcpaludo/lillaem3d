@@ -11,6 +11,15 @@
   "mapa": "https://www.google.com/maps/search/?api=1&query=Lilla%20em%203D%20Sinop&query_place_id=ChIJNzOyDcD5lwoRq7lHsF6ZPdI",
   "avaliar": "https://search.google.com/local/writereview?placeid=ChIJNzOyDcD5lwoRq7lHsF6ZPdI",
   "msg_padrao": "Olá! Vim pelo site da Lilla em 3D e quero um orçamento.",
+  "_frete": "A calculadora de frete do site. false: some do site. true: aparece em cada peça, na faixa de cima e em /frete/. Só ponha true depois de guardar a chave SUPERFRETE_TOKEN no Cloudflare (Settings > Variables and Secrets) e conferir em /api/envio?estado se ela está ligada.",
+  "frete": false,
+  "cep_origem": "78550088",
+  "_envios": "As três caixas da calculadora: cm é comprimento, largura e altura; kg é o peso já com a embalagem. Em pecas.json, o campo envio (p, m ou g) diz a caixa de cada peça; sem o campo, vale p.",
+  "envios": {
+    "p": {"nome": "Pequena", "info": "até 300 g", "exemplo": "Mini Jesus, cruz, estojo", "cm": [20, 15, 10], "kg": 0.3},
+    "m": {"nome": "Média", "info": "até 1 kg", "exemplo": "escultura, porta-escova", "cm": [20, 15, 20], "kg": 1},
+    "g": {"nome": "Grande", "info": "até 2 kg", "exemplo": "vaso de 20 cm", "cm": [30, 20, 20], "kg": 2}
+  },
   "_atalhos": "Endereços curtos: lillaem3d.com.br/whatsapp, /zap, /cartao (WhatsApp com mensagem pronta), /avaliar (avaliação no Google) e /insta.",
   "atalhos": [
     {"caminho": "/whatsapp", "apelidos": ["/WhatsApp", "/Whatsapp"], "mensagem": "Olá! Vim pelo Instagram e quero fazer um orçamento."},

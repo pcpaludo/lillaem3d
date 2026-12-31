@@ -1,0 +1,35 @@
+<!--
+titulo: Calcule o frete para o seu CEP | Lilla em 3D
+descricao: Digite o CEP e veja quanto fica o frete da sua peça, por transportadora e pelos Correios, com o prazo de cada um. Enviamos para todo o Brasil.
+caminho: /frete/
+migalha: Frete
+frete: sim
+-->
+<section class="cabeca-pagina">
+  <div class="container">
+    <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Frete</li></ol></nav>
+    <h1>Calcule o frete</h1>
+    <p class="cabeca-pagina__intro">Enviamos para todo o Brasil. Digite o CEP e veja o preço e o prazo.</p>
+  </div>
+</section>
+<section class="secao">
+  <div class="container">
+    <form class="calcula calcula--pagina" id="frete" data-calcula novalidate>
+      <fieldset class="sim__grupo">
+        <legend class="sim__legenda">Tamanho da peça</legend>
+        <div class="sim__opcoes">
+          {{tamanhos_frete}}
+        </div>
+      </fieldset>
+      <div class="calcula__cep">
+        <label class="campo__rotulo" for="frete-cep">Seu CEP</label>
+        <div class="calcula__linha">
+          <input class="campo__entrada" id="frete-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000">
+          <button class="botao botao--primario" type="submit">Calcular</button>
+        </div>
+      </div>
+      <div data-calcula-saida aria-live="polite"></div>
+    </form>
+    <p class="calcula__dica">Vai levar mais de uma? Escolha o tamanho em que cabem todas. Na página de cada peça, o frete já sai com a caixa certa.</p>
+  </div>
+</section>

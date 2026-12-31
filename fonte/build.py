@@ -331,7 +331,7 @@ def fatos_peca(p):
         else ("cores", f'Escolha <a href="/#cores">a cor</a> e o tamanho. Até quatro cores na mesma peça.'),
         ("calendario", "O prazo vai junto com o pedido, antes de você fechar.") if pronta
         else ("olho", "Você vê o preço, o prazo e a prévia antes de imprimir."),
-        ("caminhao", "Enviamos para todo o Brasil."),
+        ("caminhao", "Enviamos para todo o Brasil.") if not SITE.get("frete") or p.get("exemplo") or p.get("sob_medida") else None,  # com a calculadora na página, não repete
         ("moeda", "Pix, cartão ou o que for melhor para você."),
     ]
     return "\n".join(f"<li>{ICONES[i]}<span>{t}</span></li>" for i, t in filter(None, linhas))
@@ -601,6 +601,9 @@ def principal():
 
     fotos = Fotos()
     simulador = dados_simulador()
+    # O que a calculadora de frete precisa saber, para o servidor (functions/api/envio.js)
+    (FONTE / "frete" / "dados.js").write_text("/* Gerado por fonte/build.py a partir de fonte/site.json. Não mude aqui. */\n" + "".join(
+        f"export const {n} = {json.dumps(v, ensure_ascii=False)};\n" for n, v in (("SITE", SITE["url"]), ("ORIGEM", SITE["cep_origem"]), ("ENVIOS", {k: {"cm": v["cm"], "kg": v["kg"]} for k, v in SITE["envios"].items()}))), encoding="utf-8")
 
     # Fontes, ícones e arquivos com nome versionado (cache longo no navegador).
     fontes = {}
@@ -626,6 +629,7 @@ def principal():
         "js_site": ("js/site", ler(FONTE / "js" / "site.js"), "js"),
         "js_sim": ("js/simulador", ler(FONTE / "js" / "simulador.js"), "js"),
         "js_cores": ("js/cores", ler(FONTE / "js" / "cores.js"), "js"),
+        "js_frete": ("js/frete", ler(FONTE / "js" / "frete.js"), "js"),
         "js_vaso": ("js/vaso", com_base("vaso-forma.js", "vaso2d.js", "vaso.js"), "js"),
         "js_chaveiro": ("js/chaveiro", com_base("chaveiro.js"), "js"),
     }
@@ -656,7 +660,7 @@ def principal():
             "wa_padrao": wa(meta.get("mensagem") or SITE["msg_padrao"]),
             "css": nomes["css"],
             "js_site": nomes["js_site"],
-            "js_extra": "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in (("js_vaso", "vaso"), ("js_chaveiro", "chaveiro"), ("js_sim", "simulador"), ("js_cores", "cores")) if meta.get(campo) == "sim"),
+            "js_extra": "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in (("js_vaso", "vaso"), ("js_chaveiro", "chaveiro"), ("js_sim", "simulador"), ("js_cores", "cores"), ("js_frete", "frete")) if meta.get(campo) == "sim"),
             "cor_tema": "#2A0A1A" if meta.get("topo") == "noite" else "#CDBADD",
             "classe_topo": " topo--noite" if meta.get("topo") == "noite" else "",
             "robos": '<meta name="robots" content="noindex">' if meta.get("indexar") == "nao" else "",
@@ -666,6 +670,13 @@ def principal():
         })
         for item in ("inicio", "pecas", "vaso", "religiosos", "presentes", "materiais", "reposicao", "brindes", "como-pedir"):
             ctx["atual_" + item.replace("-", "_")] = ' aria-current="page"' if id_pagina == item else ""
+        com_frete = bool(SITE.get("frete")) and meta.get("frete") == "sim"
+        ctx["faixa_frete"] = f' <a href="{"#frete" if com_frete else "/frete/"}">Calcule o frete</a>' if SITE.get("frete") else ""
+        ctx["link_frete"] = '<li><a href="/frete/">Calcular o frete</a></li>' if SITE.get("frete") else ""
+        ctx["calcula_frete"] = montador.montar(ler(FONTE / "partes" / "frete.html"), {"tamanho_frete": meta.get("tamanho_frete", "p")}) if com_frete else ""
+        ctx["tamanhos_frete"] = "".join(
+            f'<label class="opcao"><input type="radio" name="tamanho" value="{k}"{" checked" if k == "p" else ""}><span class="opcao__caixa"><span class="opcao__desenho opcao__desenho--{k}" aria-hidden="true"></span><span class="opcao__titulo">{v["nome"]}</span><span class="opcao__info">{v["info"]}</span></span></label>'
+            for k, v in SITE["envios"].items())
         ctx["conteudo"] = montador.montar(corpo, ctx)
         ctx["chamada"] = "" if meta.get("chamada") == "nao" else montador.montar(ler(FONTE / "partes" / "chamada.html"), ctx)
         grafo = [ld_negocio(fotos.capa("inicio"))] + blocos
@@ -688,6 +699,8 @@ def principal():
     # Páginas de fonte/paginas
     for arquivo in sorted((FONTE / "paginas").glob("*.html")):
         meta, corpo = ler_pagina(arquivo)
+        if arquivo.stem == "frete" and not SITE.get("frete"):
+            continue  # a calculadora ainda está desligada em site.json
         blocos = []
         if meta["caminho"] == "/":
             blocos.append({"@type": "WebSite", "@id": SITE["url"] + "/#site", "url": SITE["url"] + "/", "name": SITE["nome"], "alternateName": ["lillaem3d"], "inLanguage": "pt-BR",
@@ -740,7 +753,8 @@ def principal():
             "barra_texto": preco_html(p) if p.get("preco") or p.get("tabela") else f'<span class="preco--orcar">{p["curto"]}</span>',
             "galeria": galeria, "qtd_fotos": str(len(p["fotos"])),
             "parecidas": "\n".join(montador.cartao(x) for x in parecidas),
-            "chamada": "nao",
+            "chamada": "nao", "tamanho_frete": p.get("envio", "p"),
+            "frete": "sim" if SITE.get("frete") and not p.get("exemplo") and not p.get("sob_medida") else "nao",
         }
         imagens = [SITE["url"] + fotos.pegar(f["arquivo"])["jpg"][-1][1] for f in p["fotos"]]
         publicar(meta, modelo, "peca", [ld_migalhas([("Início", "/"), ("Peças", "/pecas/"), (p["nome"], caminho)]), ld_produto(p, SITE["url"] + caminho, imagens)])

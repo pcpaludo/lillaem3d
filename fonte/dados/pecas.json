@@ -1,5 +1,5 @@
 {
-  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. ilustrativa: true quando a imagem não é foto de uma peça nossa (a página avisa). nota_foto: texto próprio do aviso sobre a foto. mensagem: texto próprio do WhatsApp. antigo: endereço velho, que passa a levar para o novo. pagina: endereço próprio, quando a peça não usa o modelo de página das outras (o vaso, que a pessoa monta em /vaso/); a etiqueta mostra o preço do menor. grupo: fe, casa, mesa, presente ou medida; a ordem das prateleiras em /pecas/ é a ordem dos grupos. novo: data (AAAA-MM-DD) em que a peça entrou; por 45 dias ela ganha a etiqueta 'Nova' e vai para o começo da prateleira. preco_texto: quando o preço é de um kit (ex.: 'Kit com 3 por R$ 34,90'), com preco em número.",
+  "_leia": "Peças da estante, na ordem em que aparecem em /pecas/. Cada item vira um cartão e uma página em /pecas/<slug>/. fotos: nomes em fonte/img/<arquivo>.jpg (4:5), a primeira é a capa. preco: número em reais, só quando o preço já é público; sem o campo, aparece 'Pergunte o preço'. Peça com preço precisa também de artigo (o/a), pedir (texto do botão) e material. medida: opcional. exemplo: true para peça que serve só de exemplo (modelo sem licença de venda): o botão vira 'Quero algo parecido'. sob_medida: true para peça que só existe na medida do cliente: a etiqueta diz 'Sob medida'. tabela: 'chaveiro' mostra o preço do lote de 10 da tabela da página de brindes. ilustrativa: true quando a imagem não é foto de uma peça nossa (a página avisa). nota_foto: texto próprio do aviso sobre a foto. mensagem: texto próprio do WhatsApp. antigo: endereço velho, que passa a levar para o novo. pagina: endereço próprio, quando a peça não usa o modelo de página das outras (o vaso, que a pessoa monta em /vaso/); a etiqueta mostra o preço do menor. grupo: fe, casa, mesa, presente ou medida; a ordem das prateleiras em /pecas/ é a ordem dos grupos. envio: a caixa do frete, p, m ou g (fonte/site.json, envios); sem o campo, p. novo: data (AAAA-MM-DD) em que a peça entrou; por 45 dias ela ganha a etiqueta 'Nova' e vai para o começo da prateleira. preco_texto: quando o preço é de um kit (ex.: 'Kit com 3 por R$ 34,90'), com preco em número.",
   "grupos": {
     "fe": {
       "nome": "Religiosos",
@@ -134,6 +134,7 @@
     },
     {
       "slug": "escultura-mulher-com-passaro",
+      "envio": "m",
       "grupo": "presente",
       "preco": 60,
       "nome": "Escultura Mulher com pássaro",
@@ -266,6 +267,7 @@
     },
     {
       "slug": "organizador-4-divisorias",
+      "envio": "m",
       "grupo": "casa",
       "preco": 30,
       "nome": "Organizador de 4 divisórias",
@@ -422,6 +424,7 @@
     },
     {
       "slug": "organizador-de-pia",
+      "envio": "m",
       "grupo": "casa",
       "nome": "Organizador de pia",
       "curto": "Organizador de pia",
@@ -441,6 +444,7 @@
     },
     {
       "slug": "caveira-porta-joias",
+      "envio": "m",
       "grupo": "presente",
       "preco": 35,
       "nome": "Caveira porta-joias",
@@ -464,6 +468,7 @@
     },
     {
       "slug": "porta-escova-de-dente",
+      "envio": "m",
       "grupo": "casa",
       "preco": 45,
       "nome": "Porta-escova de dente",
@@ -483,6 +488,7 @@
     },
     {
       "slug": "suporte-para-controle",
+      "envio": "m",
       "grupo": "mesa",
       "preco": 35,
       "nome": "Suporte para controle de videogame",

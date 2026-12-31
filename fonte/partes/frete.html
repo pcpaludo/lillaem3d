@@ -1,0 +1,8 @@
+<form class="calcula" id="frete" data-calcula data-tamanho="{{tamanho_frete}}" novalidate>
+  <label class="campo__rotulo" for="frete-cep">Calcule o frete</label>
+  <div class="calcula__linha">
+    <input class="campo__entrada" id="frete-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Seu CEP">
+    <button class="botao botao--contorno botao--pequeno" type="submit">Calcular</button>
+  </div>
+  <div data-calcula-saida aria-live="polite"></div>
+</form>

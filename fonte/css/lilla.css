@@ -99,6 +99,9 @@ main:focus { outline: none; box-shadow: none; }
 .faixa-envio { background: var(--vinho); color: #fff; }
 .faixa-envio p { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; font-weight: 600; line-height: 1.3; }
 .faixa-envio svg { flex: none; width: 24px; height: 24px; color: var(--lilas); }
+.faixa-envio a { display: inline-block; margin-left: 8px; padding-block: 8px; color: var(--lilas); font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.faixa-envio a:hover { color: #fff; }
+@media (max-width: 399px) { .faixa-envio p { gap: 8px; font-size: .9375rem; } .faixa-envio svg { width: 21px; height: 21px; } }
 .topo { position: sticky; top: 0; z-index: 40; background: var(--lilas); }
 .topo::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: rgba(78, 26, 51, .16); opacity: 0; transition: opacity .2s; }
 .topo.rolou::after, .topo.aberto::after { opacity: 1; }
@@ -725,6 +728,26 @@ select.campo__entrada { -webkit-appearance: none; appearance: none; padding-righ
 .ficha-peca__texto { margin-top: 12px; font-size: 1.1875rem; line-height: 1.5; }
 .ficha-peca__acoes { margin-top: 22px; }
 .ficha-peca__nota { margin-top: 10px; color: var(--suave); font-size: 1rem; }
+.calcula { display: grid; gap: 8px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--linha-forte); scroll-margin-top: 96px; }
+.calcula > * { min-width: 0; }
+.calcula__linha { display: flex; gap: 8px; }
+.calcula__linha .campo__entrada { flex: 1; min-width: 0; min-height: 48px; font-variant-numeric: lining-nums tabular-nums; }
+.calcula__linha .botao { flex: none; min-height: 48px; }
+.calcula__linha .botao--contorno { background: transparent; }
+.calcula__linha .botao--contorno:hover { background: var(--bruma); }
+.calcula__lugar { margin-top: 6px; font-weight: 600; color: var(--vinho); }
+.calcula__lista { margin-top: 2px; }
+.calcula__lista li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--linha); line-height: 1.35; }
+.calcula__lista li > strong { flex: none; color: var(--vinho); font-variant-numeric: lining-nums tabular-nums; }
+.calcula__lista em { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 99px; background: var(--bruma); color: var(--vinho); font-size: .8125rem; font-style: normal; font-weight: 600; white-space: nowrap; }
+@media (max-width: 479px) { .calcula__lista em { display: table; margin: 4px 0 0; } }
+.calcula__nota, .calcula__dica { margin-top: 8px; color: var(--suave); font-size: .9375rem; line-height: 1.45; }
+.calcula__erro { margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: #FBE4E0; color: #7A1E12; font-weight: 500; line-height: 1.4; }
+.calcula + .ficha-peca__fatos { margin-top: 18px; }
+.calcula--pagina { max-width: 620px; gap: 20px; margin: 0; padding: clamp(18px, 3vw, 34px); border: 0; border-radius: 20px; background: var(--bruma); }
+.calcula--pagina .calcula__cep { display: grid; gap: 8px; }
+.calcula--pagina .calcula__lista em { background: #fff; }
+.calcula--pagina + .calcula__dica { max-width: 620px; margin-top: 16px; font-size: 1rem; }
 .ficha-peca__fatos { display: grid; margin-top: 22px; border-top: 1px solid var(--linha-forte); }
 .ficha-peca__fatos li { display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; border-bottom: 1px solid var(--linha); }
 .ficha-peca__fatos svg { flex: none; width: 24px; height: 24px; color: var(--lilas-forte); }
