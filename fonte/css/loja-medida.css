@@ -1,6 +1,7 @@
 
 /* ==================== vaso e chaveiro com nome comprados direto do simulador
    Este arquivo entra antes de loja.css (ordem do nome), por isso as regras dos lotes levam duas classes. */
+@container (min-width: 391px) and (max-width: 440px) { button.etiqueta__pedir { padding-inline: 16px; } button.etiqueta__pedir svg { display: none; } }
 /* no celular, "Comprar este vaso" ganha uma linha só dele: nome comprido de cor não encosta no preço */
 @container (max-width: 390px) {
   button.etiqueta__pedir { grid-row: 2; grid-column: 1 / -1; margin-top: 6px; }
