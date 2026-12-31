@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Sobe o site com o servidor da loja nesta máquina e prova tudo, com serviços de mentira. Nada sai para o Mercado Pago nem para a SuperFrete.
+#   ./prova.sh            servidor (porta 8789, chaves de mentira) e telas (porta 8788, loja em teste sem chave)
+#   ./prova.sh servidor   só o servidor
+# Precisa de Node 22, Python com playwright, e de: npm i wrangler@4 axe-core@4 numa pasta fora do repositório, dita em FERRAMENTAS.
+set -u
+AQUI=$(cd "$(dirname "$0")" && pwd); RAIZ=$(cd "$AQUI/../../.." && pwd); FERRAMENTAS=${FERRAMENTAS:-/home/claude/loja-ferramentas}; export FERRAMENTAS NO_PROXY=localhost,127.0.0.1
+PIDS=(); trap 'kill "${PIDS[@]}" 2>/dev/null' EXIT
+node "$AQUI/mock.mjs" >/dev/null 2>&1 & PIDS+=($!)
+sobe() { local porta=$1; shift; local pasta; pasta=$(mktemp -d); (cd "$RAIZ" && exec "$FERRAMENTAS/node_modules/.bin/wrangler" pages dev --port "$porta" --ip 127.0.0.1 --persist-to "$pasta" --binding CEP_API=http://127.0.0.1:9911 "$@" >"/tmp/loja-$porta.log" 2>&1) & PIDS+=($!); for _ in $(seq 60); do curl -s --noproxy '*' -o /dev/null "localhost:$porta/" && return; sleep 1; done; echo "não subiu: /tmp/loja-$porta.log"; exit 1; }
+sobe 8789 --d1 DB --binding MP_API=http://127.0.0.1:9911 --binding MP_ACCESS_TOKEN=token-mp --binding SUPERFRETE_API=http://127.0.0.1:9911 --binding SUPERFRETE_TOKEN=token-frete --binding PAINEL_SENHA=senha-de-teste-123 --binding MP_WEBHOOK_SECRET=segredo-do-aviso
+python3 "$AQUI/servidor.py" http://localhost:8789 || exit 1
+[ "${1:-}" = servidor ] && exit 0
+sobe 8788
+python3 "$AQUI/caminho.py" http://localhost:8788 && python3 "$AQUI/acesso.py" http://localhost:8788

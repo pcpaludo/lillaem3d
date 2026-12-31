@@ -57,9 +57,11 @@ button.botao--contorno:hover { background: var(--vinho); }
 @media (min-width: 1000px) { .pagina-compra .ficha-peca__lado { position: static; } }
 .ficha-peca__cada { color: var(--suave); font-size: 1.0625rem; font-weight: 400; }
 .compra { display: grid; gap: 20px; margin-top: 24px; scroll-margin-top: 84px; }
+.compra > *, .calcula > * { min-width: 0; }
 .compra__fechar { display: flex; gap: 10px; }
 .compra__fechar .botao { flex: 1; justify-content: space-between; min-width: 0; font-size: 1.125rem; }
 .compra__total { font-variant-numeric: lining-nums; white-space: nowrap; }
+.compra legend { margin-bottom: 9px; }
 .compra .botao--largo { margin-top: -8px; }
 .compra__zap { margin-top: 18px; }
 .compra__zap a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -76,6 +78,15 @@ button.botao--contorno:hover { background: var(--vinho); }
 .kit__preco { font-weight: 700; font-variant-numeric: lining-nums; }
 .kit input:checked + .kit__caixa { border-color: var(--vinho); background: var(--vinho); color: #fff; }
 .kit input:focus-visible + .kit__caixa { box-shadow: var(--foco); }
+
+@media (max-width: 359px) {
+  .kits { grid-template-columns: 1fr; }
+  .kit__caixa { grid-template-columns: 1fr auto; align-items: center; min-height: 52px; }
+  .compra__fechar { flex-wrap: wrap; }
+  .compra__fechar .botao { flex: 1 1 200px; }
+  .selo { padding-inline: 6px; }
+  .selo select { padding: 6px 4px; background-image: none; }
+}
 
 /* os três lugares do porta-controle, com o selo roxo de cada um */
 .selos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

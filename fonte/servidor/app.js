@@ -1,18 +1,17 @@
 /* Os endereços da loja, todos em /api/. O Cloudflare Pages chama este arquivo por functions/api/[[rota]].js. */
 import { LOJA } from './dados.js';
-import { Aviso, conferirOrigem, hex, hmac, iguais, json, lerCorpo } from './util.js';
+import { Aviso, conferirOrigem, hex, hmac, iguais, json, lerCorpo, soDigitos } from './util.js';
 import { conferirItens } from './precos.js';
 import { cepLimpo, consultarCep, opcoesDeEntrega } from './frete.js';
 import { abrirArmazem } from './armazem.js';
 import { aplicarPagamento, conferirPagamento, criarPedido, pagarDeNovo, paraCliente, receberAviso } from './pedidos.js';
 import { assinaturaValida, simulado } from './pagamento.js';
 import * as painel from './painel.js';
-import { soDigitos } from './util.js';
 
 /** Quem está chamando, sem guardar o endereço de internet da pessoa: vira um código que muda todo dia. */
-async function quemChama(pedido) {
+async function quemChama(pedido, env) {
   const ip = pedido.headers.get('CF-Connecting-IP') || 'local';
-  return hex(await hmac(`lilla:${new Date().toISOString().slice(0, 10)}`, ip)).slice(0, 24);
+  return hex(await hmac(`lilla:${env.PAINEL_SENHA || env.MP_ACCESS_TOKEN || ''}:${new Date().toISOString().slice(0, 10)}`, ip)).slice(0, 24);
 }
 
 /** O link de teste carrega um código: quem usa o mesmo link vê os mesmos pedidos de teste. */
@@ -116,7 +115,7 @@ export async function atender(pedido, env) {
     const fazer = Object.hasOwn(ROTAS, rota) ? ROTAS[rota] : null;
     if (!fazer) throw new Aviso('Não existe.', 404);
     if (pedido.method === 'POST' && rota !== 'POST mercadopago') conferirOrigem(pedido);
-    const ctx = { pedido, url, env, site: url.origin, corpo: () => lerCorpo(pedido), quem: await quemChama(pedido), grupo: grupoDeTeste(pedido), armazem: await abrirArmazem(env) };
+    const ctx = { pedido, url, env, site: url.origin, corpo: () => lerCorpo(pedido), quem: await quemChama(pedido, env), grupo: grupoDeTeste(pedido), armazem: await abrirArmazem(env) };
     return await fazer(ctx);
   } catch (e) {
     if (e instanceof Aviso) return json({ erro: e.message, ...e.extra }, e.status);

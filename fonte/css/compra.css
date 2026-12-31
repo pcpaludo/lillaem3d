@@ -10,9 +10,9 @@
 .etiqueta-total strong { font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: lining-nums; white-space: nowrap; }
 
 /* ---------- fechar pedido */
-.fecha, .acompanha, .painel { padding-block: clamp(22px, 4vw, 48px) clamp(56px, 8vw, 104px); }
+.fecha, .acompanha, .painel { min-height: 100vh; padding-block: clamp(22px, 4vw, 48px) clamp(56px, 8vw, 104px); }
 .fecha__titulo { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.1rem); line-height: 1.04; letter-spacing: -.025em; }
-.fecha__vazia { display: grid; justify-items: start; gap: 18px; min-height: 44vh; align-content: start; padding-top: 18px; }
+.fecha__vazia { display: grid; justify-items: start; gap: 18px; align-content: start; padding-top: 18px; }
 .fecha__grade { display: grid; gap: 28px; margin-top: 18px; }
 .resumo { display: grid; gap: 14px; align-content: start; padding: 4px 18px 18px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--linha); }
 .resumo__cabeca { display: flex; align-items: center; gap: 12px; min-height: 60px; list-style: none; cursor: pointer; }
@@ -43,7 +43,7 @@
 .escolhas { display: grid; gap: 10px; }
 .escolha { position: relative; }
 .escolha input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.escolha__caixa { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 11px 16px; border: 2px solid var(--linha-forte); border-radius: 14px; background: #fff; line-height: 1.32; transition: border-color .15s, box-shadow .15s; }
+.escolha__caixa { display: flex; align-items: center; gap: 14px; height: 100%; min-height: 68px; padding: 11px 16px; border: 2px solid var(--linha-forte); border-radius: 14px; background: #fff; line-height: 1.32; transition: border-color .15s, box-shadow .15s; }
 .escolha__caixa > svg { flex: none; width: 27px; height: 27px; color: var(--lilas-forte); }
 .escolha__caixa strong { display: block; color: var(--vinho); font-weight: 600; }
 .escolha__caixa small { display: block; color: var(--suave); font-size: .9375rem; }
@@ -83,7 +83,7 @@
 
 /* ---------- a página do pedido */
 .acompanha .intro { max-width: 60ch; }
-.acompanha__espera { min-height: 50vh; color: var(--suave); }
+.acompanha__espera { color: var(--suave); }
 .acompanha__form { display: grid; gap: 18px; max-width: 620px; margin-top: 14px; }
 .acompanha__form .botao { justify-self: start; }
 .acompanha__meus { max-width: 620px; margin: 22px 0 30px; border-top: 1px solid var(--linha-forte); }

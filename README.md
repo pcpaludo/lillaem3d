@@ -22,12 +22,16 @@ A ideia do site é uma estante: cada peça num vão colorido, com etiqueta de pr
 | Trocar os vasos prontos de `/vaso/` | `fonte/dados/vasos.json` |
 | Mudar uma resposta | `fonte/dados/duvidas.json` |
 | Ajustar o simulador ou a tabela de chaveiros | `fonte/dados/faixas.json` |
+| Preço, prazo, frete ou peças da loja (botão Comprar) | `fonte/dados/loja.json`. O guia inteiro está em `fonte/servidor/LEIA.md` |
+| Ligar, testar ou desligar a loja | Campo `modo` em `loja.json`: `desligada`, `teste` ou `ligada` |
+| Ver e andar com os pedidos | https://lillaem3d.com.br/painel/ (com a loja ligada) |
 
 Depois de qualquer mudança:
 
 1. `python3 fonte/build.py` (precisa de Python 3.9+ e Pillow 11.3+: `pip install pillow`). A primeira vez leva alguns minutos por causa das fotos; as seguintes, meio minuto.
 2. Confira: `cd site && python3 -m http.server 8000` e abra http://localhost:8000
 3. `git add -A && git commit -m "..." && git push` na branch `main`.
+4. Mexeu na loja? Antes de publicar, rode `fonte/ferramentas/loja/prova.sh`.
 
 ## Como está organizado
 
@@ -35,12 +39,15 @@ Depois de qualquer mudança:
   - `site.json`: nome, WhatsApp, Instagram, link do Google e endereços curtos: `/whatsapp`, `/zap`, `/cartao`, `/insta` e `/avaliar` (abre a avaliação no Google).
   - `paginas/`: `inicio`, `pecas`, `vaso`, `religiosos`, `presentes`, `reposicao`, `brindes`, `materiais`, `como-pedir` e `404`. O bloco no topo de cada arquivo tem o título e a descrição do Google, a imagem de compartilhamento (`capa`) e a mensagem padrão do WhatsApp daquela página.
   - `partes/`: pedaços que se repetem. `peca.html` é o modelo da página de cada peça, `ideia.html` é o vão vazio, `vaso.html` é o palco e `chaveiro.html` é o chaveiro com nome.
-  - `dados/`: peças, cores, dúvidas e simulador.
+  - `dados/`: peças, cores, dúvidas, simulador e loja (`loja.json`, e `previas.json` com o lugar do nome em cada foto).
+  - `servidor/`: a parte da loja que roda no Cloudflare (preço, frete, Pix, cartão, pedidos e painel). Tem um `LEIA.md` próprio.
   - `img/`: fotos em 4:5. `nicho-*.jpg` são as quadradas da estante da página inicial. `previa-foto` e `previa-modelo` são o par da comparação e precisam ter o mesmo enquadramento.
   - `capas/` e `icones/`: gerados por `ferramentas/capas/gerar.py`.
   - `css/lilla.css`, `js/site.js`, `js/simulador.js`, `js/cores.js` (a peça que muda de cor), `js/vaso.js` e `js/chaveiro.js` (os desenhos em 3D, com a base comum em `js/palco3d.js`; o vaso usa também `js/vaso-forma.js`, a conta da forma, e `js/vaso2d.js`, o desenho para computador sem placa de vídeo) e `fontes/` (Fraunces e DM Sans, com as licenças).
 - `site/`: o site pronto. Não edite aqui, porque é refeito a cada build.
 - `fonte/instagram/`: artes do Instagram, reels e o gerador, no mesmo desenho do site. Tem um `LEIA.md` próprio.
+- `functions/`: a porta de entrada do servidor da loja. Só chama `fonte/servidor/app.js`.
+- `fonte/ferramentas/loja/`: as provas da loja, com serviços de mentira. `fonte/ferramentas/nome/`: a foto sem o nome, para a prévia.
 - `fonte/ferramentas/estudio/`: o estúdio que transforma foto de celular em foto de produto, com os recortes das peças. Tem um `LEIA.md` próprio.
 - `fonte/legado/`: o primeiro site, de uma página só, guardado como referência.
 - `.cache/`: fotos já convertidas (não vai para o repositório).
@@ -58,6 +65,7 @@ O build cria uma página por peça em `/pecas/<slug>/`, o `sitemap.xml`, os dado
 - `{% pecas todas %}`, `{% pecas fe %}` ou `{% pecas slug-1,slug-2 %}`: cartões de peça.
 - `{% prateleiras %}` e `{% filtros %}`: a página `/pecas/` separada por tipo. `{% tipos fe=foto casa=foto %}`: as portas por tipo da página inicial.
 - `{% dados_vaso %}`, `{% preco_vaso 5-90-50-55-20 %}`, `{% vasos_prontos %}`, `{% dados_chaveiro %}` e `{% tintas base Amarelo %}`: as partes em 3D. A página que usa precisa de `vaso: sim` ou `chaveiro: sim` no topo, e de `topo: noite` para o cabeçalho escuro.
+- `{% se_loja %}...{% senao %}...{% fim %}`: um texto com a loja aberta e outro com ela desligada. `{% prazo pronta %}` e `{% vendedor nome %}`: prazo e dados de quem vende, tirados de `loja.json`. `{% copia arquivo %}`: leva um arquivo de `fonte/img/` como está e devolve o endereço dele.
 - `{% duvidas todas %}`, `{% paleta Preto %}`, `{% vitrine %}`, `{% icone nome %}`, `{% bolinhas 2 %}`, `{% total_pecas %}`, `{% ate_cm media %}`, `{% tabela_chaveiro %}`, `{% faixa ... %}` e `{% dados_simulador %}`.
 
 ## Simulador e tabela de chaveiros
@@ -70,7 +78,8 @@ WebGL2 puro, sem biblioteca: 19 KB no vaso e 9 KB no chaveiro. O desenho só rod
 
 ## Regras do conteúdo
 
-- Não prometer peça pronta no mesmo dia, nem refazer ou ajustar defeito (o que existe é a prévia antes de imprimir).
+- Não prometer peça pronta no mesmo dia, nem refazer ou ajustar defeito (o que existe é a prévia antes de imprimir). A única exceção é a página Trocas e devoluções, que diz o que a lei manda na venda pela internet.
+- À venda com botão Comprar, só peça de desenho próprio. As de modelo do MakerWorld continuam pelo WhatsApp.
 - Não usar personagens, escudos de clubes ou marcas de terceiros.
 - Não citar o programa de fatiamento.
 - Só fotos reais de peças feitas pela Lilla. Pode trocar o fundo e a luz, não a peça. Montagem precisa ser avisada.

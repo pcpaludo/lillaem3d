@@ -58,7 +58,7 @@ export async function criarCartao(p, env, site) {
     payer: { name: primeiro, surname: resto, email: p.cliente.email, phone: { area_code: p.cliente.telefone.slice(0, 2), number: p.cliente.telefone.slice(2) }, ...(p.cliente.cpf ? { identification: { type: 'CPF', number: p.cliente.cpf } } : {}) },
     back_urls: { success: `${volta}&volta=ok`, pending: `${volta}&volta=espera`, failure: `${volta}&volta=nao` }, auto_return: 'approved',
     /* o Pix já está na nossa página e o boleto demora dias para cair */
-    payment_methods: { excluded_payment_types: [{ id: 'ticket' }, { id: 'atm' }, { id: 'bank_transfer' }] },
+    payment_methods: { excluded_payment_types: [{ id: 'ticket' }, { id: 'bank_transfer' }] },
     expires: true, expiration_date_to: comFuso(new Date(Date.now() + 72 * 3600000)),
   }, `${p.numero}-cartao-${p.tentativas}`);
   if (!d.init_point) throw new Error('Mercado Pago não devolveu o endereço do pagamento');

@@ -2,3 +2,9 @@
 name = "lillaem3d"
 pages_build_output_dir = "./site"
 compatibility_date = "2026-12-01"
+
+# Loja: banco de pedidos. Depois de criar o D1 no Cloudflare, tire o # das quatro linhas e ponha o ID. Ver fonte/servidor/LEIA.md.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "lillaem3d-pedidos"
+# database_id = ""

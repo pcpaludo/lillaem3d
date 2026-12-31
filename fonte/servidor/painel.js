@@ -16,7 +16,7 @@ export async function entrar(corpo, { armazem, env, quem }) {
   if (semSenha(env)) return json({ ok: true });
   if (!env.PAINEL_SENHA || env.PAINEL_SENHA.length < 10) throw new Aviso('Falta criar a senha do painel no Cloudflare, com 10 letras ou mais.', 503);
   const vezes = await armazem.contar(`senha:${quem}`, 900), geral = await armazem.contar('senha:todos', 900);
-  if (vezes > 6 || geral > 60) throw new Aviso('Muitas tentativas. Espere 15 minutos.', 429);
+  if (vezes > 6 || geral > 200) throw new Aviso('Muitas tentativas. Espere 15 minutos.', 429);
   if (!(await iguais(String(corpo.senha ?? ''), env.PAINEL_SENHA))) throw new Aviso('Senha errada.', 401);
   await armazem.zerar(`senha:${quem}`);
   const ate = Date.now() + DIAS * 86400000;
@@ -31,6 +31,26 @@ export async function exigirEntrada(pedido, env) {
   if (!env.PAINEL_SENHA || !ate || !sinal || Number(ate) < Date.now() || !(await iguais(sinal, await assinar(env.PAINEL_SENHA, ate)))) throw new Aviso('Entre de novo no painel.', 401);
 }
 
+const atras = (dias) => new Date(Date.now() - dias * 86400000).toISOString();
+
+/** Tira do pedido tudo o que é da pessoa. Fica só a conta. */
+function esquecer(x) {
+  x.cliente = { nome: 'Dados apagados', telefone: '', email: '' };
+  if (x.entrega.endereco) x.entrega.endereco = { cidade: x.entrega.endereco.cidade, uf: x.entrega.endereco.uf };
+  x.itens = x.itens.map(({ gravar, ...l }) => l); x.recado = ''; x.nota = ''; x.apagado = agora();
+}
+
+/** Uma vez por dia, quando alguém abre o painel: pedido sem pagamento há 7 dias é cancelado, e cancelado sem pagar há 90 dias perde os dados da pessoa. */
+async function faxina(armazem) {
+  if (await armazem.contar('faxina', 86400) > 1) return;
+  for (const p of await armazem.listar({ situacoes: ['aguardando'], antes: atras(7), limite: 50 })) {
+    await mudar(armazem, p.numero, (x) => { if (x.situacao !== 'aguardando' || x.pagamento.estado === 'incompleto') return false; marcar(x, 'cancelado', 'prazo'); return true; });
+  }
+  for (const p of await armazem.listar({ situacoes: ['cancelado'], antes: atras(90), limite: 50 })) {
+    if (!p.apagado && !p.pagamento.pagoEm) await mudar(armazem, p.numero, (x) => { esquecer(x); return true; });
+  }
+}
+
 const inicioDoMes = () => { const t = new Date(Date.now() - 4 * 3600000); return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1, 4)).toISOString(); };
 
 const FILTROS = {
@@ -38,6 +58,7 @@ const FILTROS = {
 };
 
 export async function listar(url, { armazem, env, grupo }) {
+  if (env.DB) try { await faxina(armazem); } catch (e) { console.error('faxina', e.message); }
   const g = semSenha(env) ? grupo : undefined, filtro = url.searchParams.get('filtro') || 'fazer', busca = limpar(url.searchParams.get('busca'), 60);
   const [lista, contas] = await Promise.all([
     armazem.listar({ situacoes: busca || !Object.hasOwn(FILTROS, filtro) ? [] : FILTROS[filtro], busca, grupo: g, antes: url.searchParams.get('antes') || undefined }),
@@ -100,9 +121,7 @@ export async function mexer(corpo, { armazem, env, grupo }) {
       case 'apagar': {
         /* pedido da pessoa para sumir com os dados dela, ou limpeza de pedido antigo: fica só a conta */
         if (!['entregue', 'cancelado', 'devolvido'].includes(x.situacao)) throw new Aviso('Os dados só podem ser apagados depois que o pedido fecha.', 409);
-        x.cliente = { nome: 'Dados apagados', telefone: '', email: '' };
-        if (x.entrega.endereco) x.entrega.endereco = { cidade: x.entrega.endereco.cidade, uf: x.entrega.endereco.uf };
-        x.itens = x.itens.map(({ gravar, ...l }) => l); x.recado = ''; x.nota = ''; x.apagado = agora();
+        esquecer(x);
         return true;
       }
       default: throw new Aviso('Ação desconhecida.', 400);

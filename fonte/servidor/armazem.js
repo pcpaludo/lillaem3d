@@ -107,11 +107,11 @@ class Temporario {
     return true;
   }
 
-  async listar({ situacoes, busca, grupo = '', limite = 60 }) {
+  async listar({ situacoes, busca, grupo = '', limite = 60, antes }) {
     const nums = (await this._pegar(`grupo/${grupo}`)) || [];
     const todos = (await Promise.all(nums.map((n) => this.achar(n)))).filter(Boolean);
     const b = busca?.toLowerCase();
-    return todos.filter((p) => (!situacoes?.length || situacoes.includes(p.situacao)) && (!b || JSON.stringify(p).toLowerCase().includes(b))).slice(0, limite);
+    return todos.filter((p) => (!antes || p.criado < antes) && (!situacoes?.length || situacoes.includes(p.situacao)) && (!b || JSON.stringify(p).toLowerCase().includes(b))).slice(0, limite);
   }
 
   async contas({ grupo, desde }) {

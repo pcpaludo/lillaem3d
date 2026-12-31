@@ -35,7 +35,7 @@ POR_SLUG = {p["slug"]: p for p in PECAS}
 LOJA = json.loads((FONTE / "dados" / "loja.json").read_text(encoding="utf-8"))
 PREVIAS = json.loads((FONTE / "dados" / "previas.json").read_text(encoding="utf-8"))
 ABERTA = LOJA["modo"] in ("teste", "ligada")  # desligada: o site fica como antes, só com WhatsApp
-VENDE = LOJA["produtos"] if ABERTA else {}
+VENDE = {k: v for k, v in LOJA["produtos"].items() if not v.get("pausada")} if ABERTA else {}
 HOJE = datetime.date.today()
 
 # Larguras geradas para cada foto. AVIF para todos, JPG só para navegador antigo.
@@ -334,7 +334,7 @@ def conferir_loja():
 def produtos_loja(fotos):
     """As mesmas peças para o servidor (que cobra) e para o navegador (que mostra)."""
     servidor, navegador = {}, {}
-    for slug, v in LOJA["produtos"].items():
+    for slug, v in VENDE.items():
         p = POR_SLUG[slug]
         op = v.get("opcoes") and {"lista": [{"id": o["id"], "nome": o["nome"], "preco": centavos(o["preco"]), "pecas": o["pecas"]} for o in v["opcoes"]["lista"]]}
         preco = centavos(v["preco"]) if "preco" in v else None
@@ -646,7 +646,7 @@ class Montador:
         return re.sub(r"\{\{\s*([\w]+)\s*\}\}", var, texto)
 
 
-FAIXA_TESTE = ('<p class="faixa-teste" role="note"><strong>Loja em teste.</strong> Nenhum pedido aqui é de verdade e nada é cobrado. <a href="/painel/">Ver o painel de pedidos</a></p>')
+FAIXA_TESTE = ('<aside class="faixa-teste" aria-label="Aviso"><p><strong>Loja em teste.</strong> Nenhum pedido aqui é de verdade e nada é cobrado. <a href="/painel/">Ver o painel de pedidos</a></p></aside>')
 BOTAO_SACOLA = f'<button class="topo__sacola" type="button" data-abrir-sacola data-n="0" aria-label="Abrir a sacola" hidden>{ICONES["sacola"]}<span class="topo__conta" data-conta aria-hidden="true">0</span></button>'
 RODAPE_LOJA = ('<ul class="rodape__links rodape__loja" aria-label="Sobre a compra"><li><a href="/pedido/">Acompanhar pedido</a></li><li><a href="/entrega-e-prazos/">Entrega e prazos</a></li>'
                '<li><a href="/trocas-e-devolucoes/">Trocas e devoluções</a></li><li><a href="/privacidade/">Privacidade</a></li></ul>')

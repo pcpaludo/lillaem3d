@@ -35,7 +35,7 @@
     [40, 30, 30, 350]
   ],
 
-  "_produtos": "Só peça de desenho próprio. caixa: a menor caixa em que cabe (0 é a primeira da lista). volume: cm3 que ocupa dentro da caixa, já com o enchimento. gramas: peso da peça. foto: a quadrada, para a sacola. pecas: quantas peças vão em cada opção.",
+  "_produtos": "Só peça de desenho próprio. Para parar de vender uma por um tempo, ponha \"pausada\": true nela: o botão volta a ser o do WhatsApp. caixa: a menor caixa em que cabe (0 é a primeira da lista). volume: cm3 que ocupa dentro da caixa, já com o enchimento. gramas: peso da peça. foto: a quadrada, para a sacola. pecas: quantas peças vão em cada opção.",
   "produtos": {
     "mini-jesus-com-ovelhinha": {
       "foto": "nicho-mini-jesus",

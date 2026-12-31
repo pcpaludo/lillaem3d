@@ -88,7 +88,7 @@ return 'Olá! Montei este pedido no site:\n' + v.map((x) => '• ' + x.qtd + ' x
 window.addEventListener('storage', (ev) => { if (ev.key === CHAVE) { const v = sacola.ler(); ouvintes.forEach((f) => f(v)); } });
 function linha(x, i) {
 const p = PRODUTOS[x.slug], esc = sacola.escolhas(x);
-return '<li class="linha" data-i="' + i + '"><a class="linha__foto" href="' + p.url + '"><img src="' + p.foto + '" alt="" width="72" height="72" loading="lazy" decoding="async"></a>'
+return '<li class="linha" data-i="' + i + '"><a class="linha__foto" href="' + p.url + '" tabindex="-1" aria-hidden="true"><img src="' + p.foto + '" alt="" width="72" height="72" loading="lazy" decoding="async"></a>'
 + '<div class="linha__meio"><a class="linha__nome" href="' + p.url + '">' + e(p.nome) + '</a>' + esc.map((t) => '<span class="linha__escolha">' + e(t) + '</span>').join('')
 + '<div class="linha__pe"><div class="qtd qtd--pequena" role="group" aria-label="Quantidade de ' + e(p.nome) + '"><button type="button" data-q="-1" aria-label="' + (x.qtd > 1 ? 'Tirar uma' : 'Tirar da sacola') + '">' + (x.qtd > 1 ? ICONE.menos : ICONE.lixeira) + '</button><output>' + x.qtd + '</output><button type="button" data-q="1" aria-label="Pôr mais uma">' + ICONE.mais + '</button></div>'
 + '<strong class="linha__preco">' + reais(sacola.preco(x) * x.qtd) + '</strong></div></div></li>';
