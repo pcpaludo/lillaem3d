@@ -1,5 +1,5 @@
 /* ---------- presente, cupom e avaliação: fechar pedido, página do pedido e painel */
-.resumo__fotos { display: flex; align-items: center; gap: 4px; }
+.resumo__fotos { display: flex; flex: none; align-items: center; gap: 4px; }
 .resumo__fotos img { width: 40px; height: 40px; object-fit: cover; border-radius: 9px; background: var(--lilas); }
 .resumo__fotos b { min-width: 28px; color: var(--vinho); font-size: .9375rem; text-align: center; font-variant-numeric: lining-nums; }
 .resumo__caixa[open] .resumo__fotos { display: none; }
@@ -19,7 +19,7 @@
 .cupom__aviso--erro { color: #8A2413; }
 .contas [data-linha-desconto][hidden] { display: none; }
 [data-linha-desconto] dd, .contas [data-desconto] { color: #17452A; }
-@media (max-width: 359px) { .cupom__form { flex-direction: column; } }
+@media (max-width: 359px) { .cupom__form { flex-direction: column; } .resumo__curto { display: none; } }
 
 .presente { display: grid; gap: 14px; padding: 16px; border: 2px solid var(--linha-forte); border-radius: 16px; background: #fff; }
 .presente:has(.presente__marca input:checked) { border-color: var(--vinho); }
