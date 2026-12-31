@@ -106,6 +106,7 @@
       + '<dl class="contas"><div><dt>Peças</dt><dd>' + reais(p.subtotal) + '</dd></div><div><dt>' + e(p.entrega.tipo === 'correios' ? 'Entrega, ' + p.entrega.nome : p.entrega.nome) + '</dt><dd>' + (p.frete ? reais(p.frete) : 'grátis') + '</dd></div></dl><p class="etiqueta-total"><span>Total</span><strong>' + reais(p.total) + '</strong></p>'
       + (en && en.rua ? '<p class="acompanha__onde">' + ICONE.local + '<span>' + e(en.rua + ', ' + en.numero + (en.complemento ? ', ' + en.complemento : '')) + '<br>' + e(en.bairro + ', ' + en.cidade + ', ' + en.uf) + '<br>CEP ' + L.mascaraCep(en.cep) + '</span></p>' : '') + '</aside></div>';
     doc.title = (esperando ? 'Pagar o pedido ' : 'Pedido ') + p.numero + ' | Lilla em 3D';
+    doc.dispatchEvent(new CustomEvent('lilla:pedido', { detail: { pedido: p, endereco, aberto } })); /* os pedido-*.js completam a tela a partir daqui */
   }
 
   async function copiar(texto) {

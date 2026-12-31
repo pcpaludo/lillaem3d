@@ -9,6 +9,8 @@
   const vazia = $('[data-vazia]'), cheia = $('[data-cheia]'), opcoesNaTela = $('[data-opcoes]'), endereco = $('[data-endereco]'), erro = $('[data-erro]'), pagar = form.querySelector('[type="submit"]'), rotulo = $('[data-pagar]');
   const RASCUNHO = 'lilla-rascunho';
   let cotacao = null, escolha = '', vez = 0, enviando = false, cepCotado = '';
+  /* finalizar-presente.js entra por aqui: o desconto do cupom, o que vai a mais no pedido e o que volta se a página recarregar */
+  const X = (L.fechar = { desconto: () => 0, texto: () => '', corpo: [], antes: [], feito: [], rascunho: [], erros: {}, form, caixa, opcao: () => opcao(), repintar: () => pintarResumo(), rascunhar: () => rascunhar() });
 
   const guardar = (k, v) => { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (x) { /* sem memória: só não lembra */ } };
   const lembrar = (k) => { try { return sessionStorage.getItem(k); } catch (x) { return null; } };
@@ -27,14 +29,33 @@
     $('[data-pecas]').textContent = reais(sub);
     $('[data-entrega-nome]').textContent = o ? (o.tipo === 'correios' ? 'Entrega, ' + o.nome : o.nome) : 'Entrega';
     $('[data-entrega]').textContent = o ? (o.preco ? reais(o.preco) : 'grátis') : 'a calcular';
-    const total = sub + (o ? o.preco : 0);
+    const desconto = Math.min(X.desconto(), sub), total = sub + (o ? o.preco : 0) - desconto;
+    $('[data-linha-desconto]').hidden = !desconto;
+    $('[data-desconto]').textContent = desconto ? '- ' + reais(desconto) : '';
     $('[data-total-geral]').textContent = reais(total);
-    $('[data-curto]').textContent = n + (n === 1 ? ' item, ' : ' itens, ') + reais(total);
+    $('[data-curto]').textContent = n + (n === 1 ? ' item' : ' itens');
     rotulo.textContent = o ? 'Pagar ' + reais(total) + (f.pagamento.value === 'pix' ? ' com Pix' : ' com cartão') : 'Pagar';
-    $('[data-zap]').href = L.zap(sacola.mensagem(v) + (o ? '\nEntrega: ' + o.nome + (cotacao && !retirar() ? ', CEP ' + L.mascaraCep(cotacao.lugar.cep) : '') : ''));
-    const nomes = v.filter((x) => x.nome).map((x) => x.nome);
-    $('[data-nomes]').hidden = !nomes.length;
-    $('[data-nomes]').innerHTML = nomes.length ? (nomes.length > 1 ? 'Os nomes saem assim: ' : 'O nome sai assim: ') + nomes.map((t) => '<strong>' + e(t) + '</strong>').join(', ') + '. Confira letra por letra.' : '';
+    $('[data-zap]').href = L.zap(sacola.mensagem(v) + (o ? '\nEntrega: ' + o.nome + (cotacao && !retirar() ? ', CEP ' + L.mascaraCep(cotacao.lugar.cep) : '') : '') + X.texto());
+    const fotos = v.slice(0, 4).map((x) => '<img src="' + L.PRODUTOS[x.slug].foto + '" alt="" width="40" height="40">').join('') + (v.length > 4 ? '<b>+' + (v.length - 4) + '</b>' : '');
+    if ($('[data-fotos]').innerHTML !== fotos) $('[data-fotos]').innerHTML = fotos;
+    pintarNomes(v); pintarDepois(v, o);
+  }
+
+  /** O nome a gravar, grande, com a foto da peça ao lado: é o último lugar para pegar uma letra errada. */
+  function pintarNomes(v) {
+    const com = v.filter((x) => x.nome);
+    $('[data-nomes]').hidden = !com.length;
+    $('[data-nomes]').innerHTML = com.length ? '<h2>' + (com.length > 1 ? 'Confira os nomes, letra por letra' : 'Confira o nome, letra por letra') + '</h2><ul>' + com.map((x) => '<li><img src="' + L.PRODUTOS[x.slug].foto + '" alt="" width="56" height="56"><p><span>' + e(L.PRODUTOS[x.slug].nome) + (x.qtd > 1 ? ', ' + x.qtd + ' peças' : '') + '</span><strong>' + e(x.nome) + '</strong></p></li>').join('') + '</ul><p>Gravamos do jeito que está aqui. Se errou, tire a peça da sacola e escolha de novo. <button class="botao-texto" type="button" data-ver-sacola>Abrir a sacola</button></p>' : '';
+  }
+  $('[data-nomes]').addEventListener('click', (ev) => { if (ev.target.closest('[data-ver-sacola]')) L.abrirGaveta(); });
+
+  /** O que acontece depois de pagar, conforme a entrega escolhida. */
+  function pintarDepois(v, o) {
+    const pronta = v.every((x) => L.PRODUTOS[x.slug].pronta), dias = L.uteis(pronta ? DADOS.prazo.pronta : DADOS.prazo.encomenda), so = sacola.contar(v) === 1;
+    const passos = ['A página do seu pedido mostra que o pagamento caiu. É por ela que você acompanha.', (pronta ? 'Separamos ' : 'Fazemos ') + (so ? 'a peça' : 'as peças') + ' em até ' + dias + '.',
+      retirar() ? 'Chamamos no WhatsApp para combinar a retirada.' : !o ? 'Enviamos para o seu endereço.' : o.tipo === 'correios' ? 'Postamos nos Correios, e o código de rastreio aparece na página do pedido.' : 'Combinamos a entrega no WhatsApp.'];
+    const html = passos.map((t) => '<li>' + t + '</li>').join('');
+    if ($('[data-depois]').innerHTML !== html) $('[data-depois]').innerHTML = html;
   }
 
   /* ---------- a entrega */
@@ -143,9 +164,9 @@
 
   /* o que foi digitado volta se a página recarregar. O CPF nunca é guardado. */
   const GUARDA = ['nome', 'telefone', 'email', 'numero', 'complemento', 'rua', 'bairro', 'recado'];
-  function rascunhar() { const v = { modo: f.modo.value, pagamento: f.pagamento.value }; GUARDA.forEach((n) => { v[n] = f[n].value; }); guardar(RASCUNHO, JSON.stringify(v)); }
+  function rascunhar() { const v = { modo: f.modo.value, pagamento: f.pagamento.value }; GUARDA.forEach((n) => { v[n] = f[n].value; }); X.rascunho.forEach((fazer) => fazer(v)); guardar(RASCUNHO, JSON.stringify(v)); }
   form.addEventListener('input', rascunhar);
-  try { const v = JSON.parse(lembrar(RASCUNHO) || '{}'); GUARDA.forEach((n) => { if (v[n]) f[n].value = v[n]; }); if (v.modo) f.modo.value = v.modo; if (v.pagamento) f.pagamento.value = v.pagamento; } catch (x) { /* rascunho estragado: começa do zero */ }
+  try { const v = JSON.parse(lembrar(RASCUNHO) || '{}'); GUARDA.forEach((n) => { if (v[n]) f[n].value = v[n]; }); if (v.modo) f.modo.value = v.modo; if (v.pagamento) f.pagamento.value = v.pagamento; X.lembrado = v; } catch (x) { /* rascunho estragado: começa do zero */ }
 
   /* o mesmo pedido enviado duas vezes (clique duplo, internet que caiu) não vira dois */
   function marca(texto) { let a = 5381, b = 52711; for (let i = 0; i < texto.length; i++) { const c = texto.charCodeAt(i); a = (a * 33) ^ c; b = (b * 31) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }
@@ -160,13 +181,16 @@
     if (!retirar() && !cotacao && digitos(f.cep.value).length === 8) await cotar(true);
     const ruins = Object.keys(REGRAS).filter((n) => !conferir(n));
     if (ruins.length) { const alvo = f[ruins[0]]; alvo.scrollIntoView({ block: 'center', behavior: 'smooth' }); alvo.focus({ preventScroll: true }); falhar(ruins.length === 1 ? 'Falta acertar um campo.' : 'Falta acertar ' + ruins.length + ' campos.'); return; }
+    for (const antes of X.antes) { const texto = await antes(); if (texto) { falhar(texto); return; } }
+    if (enviando) return;
     const o = opcao(), v = sacola.ler();
     if (!o) { falhar('Escolha como quer receber.'); f.cep.focus(); return; }
     const corpo = {
-      itens: v, pagamento: f.pagamento.value, recado: limpo('recado'), total: sacola.subtotal(v) + o.preco,
+      itens: v, pagamento: f.pagamento.value, recado: limpo('recado'), total: sacola.subtotal(v) + o.preco - Math.min(X.desconto(), sacola.subtotal(v)),
       cliente: { nome: limpo('nome'), telefone: digitos(f.telefone.value), email: limpo('email'), ...(correios() ? { cpf: digitos(f.cpf.value) } : {}) },
       entrega: retirar() ? { tipo: 'retirar' } : { tipo: o.tipo, id: o.id, cep: cotacao.lugar.cep, rua: limpo('rua'), numero: limpo('numero'), complemento: limpo('complemento'), bairro: limpo('bairro'), cidade: cotacao.lugar.cidade || limpo('cidade') },
     };
+    X.corpo.forEach((fazer) => fazer(corpo));
     corpo.repete = semente() + '-' + marca(JSON.stringify(corpo));
     enviando = true; pagar.disabled = true; const antes = rotulo.textContent; rotulo.textContent = 'Abrindo o pedido…';
     try {
@@ -176,14 +200,19 @@
       L.memoria.por('lilla-pedidos', JSON.stringify([{ p: d.numero, c: d.chave, quando: d.pedido.criado }].concat(meus.filter((m) => m.p !== d.numero)).slice(0, 8)));
       guardar('lilla-semente', null);
       sacola.limpar();
+      /* recado e presente são deste pedido: o próximo começa sem eles */
+      f.recado.value = ''; X.feito.forEach((fazer) => fazer()); rascunhar();
       const link = d.pedido.pagamento.meio === 'cartao' && d.pedido.pagamento.link;
       location.replace(link || '/pedido/?p=' + d.numero + '&c=' + encodeURIComponent(d.chave));
     } catch (x) {
       enviando = false; pagar.disabled = false; rotulo.textContent = antes;
       const d = x.dados || {};
-      if (d.campo === 'total') { await cotar(false); falhar(x.message); return; }
+      if (d.campo && X.erros[d.campo]) await X.erros[d.campo](x);
+      if (d.campo === 'total') { await cotar(false); falhar(x.message); pagar.focus(); return; }
+      if (d.campo === 'cupom') { falhar(x.message); return; }
       if (d.campo && REGRAS[d.campo]) { dica(d.campo, x.message); f[d.campo].scrollIntoView({ block: 'center', behavior: 'smooth' }); f[d.campo].focus({ preventScroll: true }); falhar(x.message); return; }
       falhar(e(x.message) + ' Se preferir, <a href="' + $('[data-zap]').href + '">feche pelo WhatsApp</a>: a mensagem já vai com o pedido.', true);
+      pagar.focus({ preventScroll: true });
     }
   });
 
