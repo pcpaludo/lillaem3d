@@ -37,7 +37,7 @@ const atras = (dias) => new Date(Date.now() - dias * 86400000).toISOString();
 function esquecer(x) {
   x.cliente = { nome: 'Dados apagados', telefone: '', email: '' };
   if (x.entrega.endereco) x.entrega.endereco = { cidade: x.entrega.endereco.cidade, uf: x.entrega.endereco.uf };
-  x.itens = x.itens.map(({ gravar, ...l }) => l); x.recado = ''; x.nota = ''; x.apagado = agora();
+  x.itens = x.itens.map(({ gravar, ...l }) => l); x.recado = ''; x.nota = ''; if (x.presente) x.presente.mensagem = ''; x.apagado = agora();
 }
 
 /** Uma vez por dia, quando alguém abre o painel: pedido sem pagamento há 7 dias é cancelado, e cancelado sem pagar há 90 dias perde os dados da pessoa. */

@@ -18,13 +18,23 @@ classe: pagina-finalizar
   <div class="fecha__grade" data-cheia hidden>
     <aside class="resumo" aria-labelledby="resumo-titulo">
       <details class="resumo__caixa" data-resumo open>
-        <summary class="resumo__cabeca"><h2 id="resumo-titulo">Seu pedido</h2><span class="resumo__curto" data-curto></span><span class="sanfona__icone" aria-hidden="true"></span></summary>
+        <summary class="resumo__cabeca"><h2 id="resumo-titulo">Seu pedido</h2><span class="resumo__fotos" data-fotos aria-hidden="true"></span><span class="resumo__curto" data-curto></span><span class="sanfona__icone" aria-hidden="true"></span></summary>
         <ul class="linhas" data-linhas></ul>
         <p class="aviso-erro" role="alert" data-erro-linhas hidden></p>
       </details>
+      <details class="cupom" data-cupom>
+        <summary>Tem cupom?<span class="sanfona__icone" aria-hidden="true"></span></summary>
+        <form class="cupom__form" data-cupom-form novalidate>
+          <label class="sr" for="f-cupom">Código do cupom</label>
+          <input class="campo__entrada campo__entrada--nome" id="f-cupom" name="cupom" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Código" aria-describedby="f-cupom-aviso">
+          <button class="botao botao--contorno botao--pequeno" type="submit">Usar cupom</button>
+        </form>
+      </details>
+      <p class="cupom__aviso" id="f-cupom-aviso" role="status" data-cupom-aviso></p>
       <dl class="contas">
         <div><dt>Peças</dt><dd data-pecas></dd></div>
         <div><dt data-entrega-nome>Entrega</dt><dd data-entrega>a calcular</dd></div>
+        <div data-linha-desconto hidden><dt data-desconto-nome>Desconto</dt><dd data-desconto></dd></div>
       </dl>
       <p class="etiqueta-total"><span>Total</span><strong data-total-geral></strong></p>
     </aside>
@@ -64,15 +74,25 @@ classe: pagina-finalizar
           <div class="campo" data-cpf hidden><label class="campo__rotulo" for="f-cpf">CPF</label><input class="campo__entrada" id="f-cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14"><p class="campo__dica" data-dica="cpf" data-normal="Os Correios pedem na etiqueta.">Os Correios pedem na etiqueta.</p></div>
         </div>
       </section>
+      <div class="presente" data-presente>
+        <label class="presente__marca"><input type="checkbox" name="presente" value="sim" aria-describedby="presente-diz"><span class="presente__caixa" aria-hidden="true">{% icone check %}</span><span><strong>É presente</strong><small id="presente-diz">Vai um cartão com o seu recado, sem custo, e o preço não vai na caixa. Não inclui embrulho.</small></span></label>
+        <div class="campo presente__recado" data-presente-recado hidden>
+          <div class="campo__cima"><label class="campo__rotulo" for="f-mensagem">Recado do cartão</label><span class="campo__conta" data-presente-conta aria-hidden="true">0 de 140</span></div>
+          <textarea class="campo__entrada" id="f-mensagem" name="mensagem" rows="3" maxlength="140" aria-describedby="presente-dica"></textarea>
+          <p class="campo__dica" id="presente-dica">Até 140 letras. Assine no final, para a pessoa saber que é seu. Em branco, a caixa vai sem cartão.</p>
+          <p class="sr" role="status" data-presente-fala></p>
+        </div>
+      </div>
       <section class="passo" aria-labelledby="passo-pagar">
         <h2 id="passo-pagar"><span class="passo__n" aria-hidden="true">3</span>Como você quer pagar?</h2>
         <div class="escolhas" role="radiogroup" aria-labelledby="passo-pagar">
           <label class="escolha"><input type="radio" name="pagamento" value="pix" checked><span class="escolha__caixa">{% icone qr %}<span><strong>Pix</strong><small>Cai na hora. O código aparece aqui mesmo.</small></span></span></label>
           <label class="escolha"><input type="radio" name="pagamento" value="cartao"><span class="escolha__caixa">{% icone cartao %}<span><strong>Cartão</strong><small>Na página do Mercado Pago. As parcelas aparecem lá.</small></span></span></label>
         </div>
-        <details class="pedido__mais"><summary>Quer deixar um recado?<span class="sanfona__icone" aria-hidden="true"></span></summary><div class="pedido__extras pedido__extras--um"><div class="campo"><label class="sr" for="f-recado">Recado</label><textarea class="campo__entrada" id="f-recado" name="recado" rows="3" maxlength="300" placeholder="Ex.: é presente, não coloque o preço"></textarea></div></div></details>
+        <details class="pedido__mais"><summary>Quer deixar um recado para nós?<span class="sanfona__icone" aria-hidden="true"></span></summary><div class="pedido__extras pedido__extras--um"><div class="campo"><label class="sr" for="f-recado">Recado para nós</label><textarea class="campo__entrada" id="f-recado" name="recado" rows="3" maxlength="300" placeholder="Ex.: o interfone não funciona, chame no WhatsApp"></textarea></div></div></details>
       </section>
-      <p class="fecha__nomes" data-nomes hidden></p>
+      <section class="depois" aria-labelledby="depois-titulo"><h2 id="depois-titulo">Depois de pagar</h2><ol data-depois></ol></section>
+      <div class="fecha__nomes" data-nomes hidden></div>
       <p class="aviso-erro" role="alert" data-erro hidden></p>
       <button class="botao botao--primario botao--largo fecha__pagar" type="submit"><span data-pagar>Pagar</span></button>
       <p class="fecha__acordo">{% icone cadeado %}<span>Ao pagar, você concorda com as regras de <a href="/entrega-e-prazos/" target="_blank">entrega</a>, <a href="/trocas-e-devolucoes/" target="_blank">trocas</a> e <a href="/privacidade/" target="_blank">privacidade</a>. O número do cartão não passa pelo nosso site.</span></p>

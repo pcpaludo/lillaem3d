@@ -1,0 +1,18 @@
+/* ---------- avaliações de quem comprou: estrelas e a parte da página da peça */
+.estrelas { display: inline-flex; gap: 2px; color: var(--linha-forte); vertical-align: -3px; }
+.estrelas svg { width: 20px; height: 20px; fill: currentColor; }
+.estrelas .cheia { color: var(--vinho); }
+.nota-peca { margin-top: 8px; }
+.nota-peca a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; min-height: 32px; color: var(--vinho); font-weight: 600; text-underline-offset: 4px; }
+.avaliacoes__cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
+.avaliacoes__media { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--suave); font-variant-numeric: lining-nums; }
+.avaliacoes__media strong { color: var(--vinho); font-size: 1.25rem; }
+.avaliacoes__lista { display: grid; gap: 22px clamp(32px, 5vw, 72px); margin-top: 24px; }
+.avaliacoes__lista li { min-width: 0; padding-top: 18px; border-top: 1px solid var(--linha-forte); overflow-wrap: anywhere; }
+.avaliacoes__quem { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; color: var(--suave); }
+.avaliacoes__quem strong { color: var(--vinho); }
+.avaliacoes__texto { margin-top: 8px; }
+.avaliacoes__resposta { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bruma); }
+.avaliacoes__resposta strong { display: block; color: var(--vinho); }
+.avaliacoes__mais { margin-top: 24px; }
+@media (min-width: 760px) { .avaliacoes__lista { grid-template-columns: 1fr 1fr; } }
