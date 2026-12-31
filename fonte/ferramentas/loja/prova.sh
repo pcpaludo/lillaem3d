@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sobe o site com o servidor da loja nesta máquina e prova tudo, com serviços de mentira. Nada sai para o Mercado Pago nem para a SuperFrete.
+# Sobe o site com o servidor da loja nesta máquina e prova tudo, com serviços de mentira. Nada sai para o Mercado Pago, a SuperFrete, o ntfy nem o Resend.
 #   ./prova.sh            servidor (porta PORTA_BASE+1, chaves de mentira) e telas (porta PORTA_BASE, loja em teste sem chave). PORTA_BASE vale 8788 e MOCK vale 9911 se não disser outra coisa
 #   ./prova.sh servidor   só o servidor
 # Precisa de Node 22, Python com playwright, e de: npm i wrangler@4 axe-core@4 numa pasta fora do repositório, dita em FERRAMENTAS.

@@ -38,7 +38,7 @@ function carta(p) {
   const t = p.entrega.tipo, ate = dia(p.entrega.ate);
   if (p.situacao === 'pago') {
     return ['Pagamento confirmado', [`Recebemos o pagamento do pedido ${p.numero}, de ${reais(p.total)}.`,
-      t === 'retirar' ? `A peça fica pronta para retirar até ${ate}. Avisamos quando ficar pronta.` : `O pedido chega até ${ate}.`]];
+      t === 'retirar' ? `A peça fica pronta para retirar até ${ate}. Avisamos no WhatsApp quando ela estiver pronta.` : `O pedido chega até ${ate}.`]];
   }
   if (p.situacao === 'enviado') {
     if (t === 'sinop') return ['O pedido saiu para entrega', [`O pedido ${p.numero} saiu para entrega.`]];
@@ -56,7 +56,7 @@ function paraQuemComprou(p, site) {
   const primeiro = p.cliente.nome.split(' ')[0], oi = /^[\p{L}'-]{2,30}$/u.test(primeiro) ? `Oi, ${primeiro}!` : 'Oi!';
   return {
     subject: `${teste(p)}${assunto}: ${p.numero}`,
-    text: [oi, ...paragrafos, `O que você comprou:\n${itens.map((x) => `- ${x}`).join('\n')}`, `Acompanhe o pedido: ${link}`, `Fale com a gente no WhatsApp: ${zap}`, LOJA.nome].join('\n\n'),
+    text: [oi, ...paragrafos, `O que você comprou:\n${itens.map((x) => `- ${x}`).join('\n')}`, `Acompanhe o pedido: ${link}`, `Ficou com dúvida? Chame no WhatsApp: ${zap}`, LOJA.nome].join('\n\n'),
     html: pagina([`<h1 style="margin:0 0 16px;color:#4E1A33;font-size:22px;line-height:1.25">${seguro(assunto)}</h1>`, paragrafo(oi), ...paragrafos.map(paragrafo), '<p style="margin:0 0 6px"><strong>O que você comprou</strong></p>', listaHtml(itens),
       `<p style="margin:20px 0"><a href="${seguro(link)}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#4E1A33;color:#fff;text-decoration:none;font-weight:bold">Ver o pedido</a></p>`,
       `<p style="margin:0 0 14px">Ficou com dúvida? <a href="${zap}" style="color:#4E1A33">Chame no WhatsApp</a>.</p>`, `<p style="margin:0;color:#6B4A5B;font-size:14px">${seguro(LOJA.nome)}</p>`]),
@@ -115,8 +115,8 @@ export async function aoMudar(de, p, ctx) {
       }, chave)));
     }
   }
-  /* pagamento de mentira não manda e-mail para desconhecido: só para endereço dos donos */
-  const para = p.cliente.email, podeCliente = para && (!p.pagamento.simulado || emails(env.EMAIL_DONOS).includes(para));
+  /* sem o Mercado Pago ligado, quem tem o link de teste marca pedido como pago à vontade: aí o e-mail só vai para endereço dos donos */
+  const para = p.cliente.email, deMentira = p.pagamento.simulado || (p.modo === 'teste' && !env.MP_ACCESS_TOKEN), podeCliente = para && (!deMentira || emails(env.EMAIL_DONOS).includes(para));
   if (temEmail(env) && podeCliente) filas.push(umaVez(ctx, p, 'cliente', (chave) => porEmail(env, [para], paraQuemComprou(p, site), chave)));
   await Promise.allSettled(filas);
 }
