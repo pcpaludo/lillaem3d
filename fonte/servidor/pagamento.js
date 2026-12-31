@@ -51,7 +51,9 @@ export async function criarCartao(p, env, site) {
   const volta = `${site}/pedido/?p=${p.numero}&c=${p.chave}`;
   if (simulado(env)) return { meio: 'cartao', estado: 'pendente', simulado: true, id: `teste-${p.numero}`, link: `${site}/pagamento-teste/?p=${p.numero}&c=${p.chave}` };
   const { primeiro, resto } = partes(p.cliente.nome);
-  const itens = p.itens.map((l) => ({ id: l.slug, title: [l.nome, l.opcao?.nome, l.gravar].filter(Boolean).join(', ').slice(0, 250), quantity: l.qtd, unit_price: l.unitario / 100, currency_id: 'BRL' }));
+  /* com desconto, as peças vão numa linha só: o Mercado Pago não aceita item com valor negativo */
+  const itens = p.desconto ? [{ id: p.numero, title: `Peças do pedido ${p.numero}, já com o desconto`, quantity: 1, unit_price: (p.subtotal - p.desconto) / 100, currency_id: 'BRL' }].filter((x) => x.unit_price > 0)
+    : p.itens.map((l) => ({ id: l.slug, title: [l.nome, l.opcao?.nome, l.gravar].filter(Boolean).join(', ').slice(0, 250), quantity: l.qtd, unit_price: l.unitario / 100, currency_id: 'BRL' }));
   if (p.frete) itens.push({ id: 'frete', title: p.entrega.nome === 'PAC' || p.entrega.nome === 'SEDEX' ? `Frete, ${p.entrega.nome}` : p.entrega.nome, quantity: 1, unit_price: p.frete / 100, currency_id: 'BRL' });
   const d = await mp(env, 'POST', '/checkout/preferences', {
     items: itens, external_reference: p.numero, notification_url: avisar(site), statement_descriptor: 'LILLAEM3D',
