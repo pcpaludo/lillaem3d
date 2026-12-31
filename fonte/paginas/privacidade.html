@@ -18,7 +18,7 @@ loja: sim
     <h2>O que pedimos e para quê</h2>
     <ul>
       <li><strong>Nome e WhatsApp:</strong> para falar do pedido e combinar a entrega.</li>
-      <li><strong>E-mail:</strong> para o comprovante do pagamento.</li>
+      <li><strong>E-mail:</strong> para o comprovante do pagamento e para avisar quando o pedido anda.</li>
       <li><strong>Endereço:</strong> para entregar.</li>
       <li><strong>CPF:</strong> só quando vai pelos Correios, que pedem na etiqueta.</li>
       <li><strong>O nome para gravar:</strong> para fazer a peça.</li>
@@ -30,7 +30,8 @@ loja: sim
     <ul>
       <li><strong>Mercado Pago,</strong> que recebe o pagamento.</li>
       <li><strong>SuperFrete e Correios,</strong> que calculam o frete e entregam.</li>
-      <li><strong>Cloudflare,</strong> onde o site e os pedidos ficam guardados. Os servidores podem ficar fora do Brasil.</li>
+      {% se_loja email %}<li><strong>Resend,</strong> que entrega os e-mails do pedido.</li>
+      {% fim %}<li><strong>Cloudflare,</strong> onde o site e os pedidos ficam guardados. Os servidores podem ficar fora do Brasil.</li>
     </ul>
     <h2>No seu navegador</h2>
     <p>A sacola, o CEP e a lista dos seus pedidos ficam guardados no seu próprio aparelho, para você não perder o que escolheu. Não usamos cookies de propaganda. Limpar os dados do navegador apaga tudo isso.</p>

@@ -38,7 +38,7 @@ LOJA = json.loads((FONTE / "dados" / "loja.json").read_text(encoding="utf-8"))
 PREVIAS = json.loads((FONTE / "dados" / "previas.json").read_text(encoding="utf-8"))
 ABERTA = LOJA["modo"] in ("teste", "ligada")  # desligada: o site fica como antes, só com WhatsApp
 VENDE = {k: v for k, v in LOJA["produtos"].items() if not v.get("pausada")} if ABERTA else {}
-MEDIDA = LOJA.get("sob_medida", {}) if ABERTA else {}  # vaso e chaveiro com nome comprados direto do simulador
+MEDIDA = {**LOJA.get("sob_medida", {}), "email": LOJA.get("avisos_por_email", False)} if ABERTA else {}  # vaso e chaveiro comprados direto do simulador; email: a privacidade cita quem entrega os e-mails
 HOJE = datetime.date.today()
 
 # Larguras geradas para cada foto. AVIF para todos, JPG só para navegador antigo.
@@ -749,7 +749,7 @@ class Montador(Vitrine):
         sys.exit(f"Marcação desconhecida: {{% {conteudo} %}}")
 
     def montar(self, texto, ctx):
-        # {% se_loja %} ... {% senao %} ... {% fim %}: um texto com a loja aberta, outro (ou nada) com ela desligada. se_loja vaso e se_loja chaveiro olham também a chave sob_medida
+        # {% se_loja %} ... {% senao %} ... {% fim %}: um texto com a loja aberta, outro (ou nada) com ela desligada. se_loja vaso e se_loja chaveiro olham também a chave sob_medida; se_loja email, a avisos_por_email
         texto = re.sub(r"\{%\s*se_loja(?:\s+(\w+))?\s*%\}(.*?)(?:\{%\s*senao\s*%\}(.*?))?\{%\s*fim\s*%\}", lambda m: m.group(2) if ABERTA and (not m.group(1) or MEDIDA.get(m.group(1))) else m.group(3) or "", texto, flags=re.S)
         texto = re.sub(r"\{%(.*?)%\}", lambda m: self.tag(m.group(1), ctx), texto, flags=re.S)
 

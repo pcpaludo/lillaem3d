@@ -50,7 +50,7 @@ Tudo aqui é opcional e fica desligado sem a chave. As chaves entram no Cloudfla
 | Nome | O que é | Onde pegar | Sem ela |
 |---|---|---|---|
 | `AVISO_CANAL` | Canal do aviso no celular | Inventar um nome secreto, de 16 a 64 letras, números, `-` ou `_`. No aplicativo ntfy (Android e iPhone), assinar o mesmo nome | Nenhum aviso no celular |
-| `RESEND_API_KEY` | Chave do e-mail | resend.com > API Keys, com permissão só de enviar | Nenhum e-mail sai |
+| `RESEND_API_KEY` | Chave do e-mail | resend.com > API Keys, com permissão só de enviar. Depois, ponha `"avisos_por_email": true` em `loja.json`, para a página de privacidade citar o Resend | Nenhum e-mail sai |
 | `EMAIL_DE` | Quem assina o e-mail, assim: `Lilla em 3D <pedidos@lillaem3d.com.br>` | O domínio precisa estar verificado em resend.com > Domains | Nenhum e-mail sai |
 | `EMAIL_DONOS` | E-mail dos donos, até cinco, separados por vírgula | | Os donos não recebem e-mail. O do cliente continua |
 | `REMETENTE_NOME` | Nome de quem envia, como sai na etiqueta | | O botão da etiqueta fica apagado e diz o que falta |
