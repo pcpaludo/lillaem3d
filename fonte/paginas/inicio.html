@@ -26,13 +26,22 @@ chamada: nao
 <section class="prateleira" aria-label="Peças que já fizemos, com preço">
   <div class="container">
     <ul class="estante">
+      {% se_loja %}
+      {% nicho mini-jesus-com-ovelhinha foto=nicho-mini-jesus %}
+      {% nicho suporte-de-controle-onda foto=nicho-onda %}
+      {% nicho cruz-florida-com-nome foto=nicho-cruz-florida %}
+      {% nicho porta-controle-de-parede foto=nicho-porta-controle %}
+      {% nicho estojo-com-nome foto=nicho-estojo %}
+      {% senao %}
       {% nicho mini-jesus-com-ovelhinha foto=nicho-mini-jesus %}
       {% nicho suporte-de-controle-onda foto=nicho-onda %}
       {% nicho porta-controle-de-parede foto=nicho-porta-controle %}
       {% nicho nossa-senhora-aparecida-porta-terco foto=nicho-aparecida %}
       {% nicho dragao-articulado foto=nicho-dragao %}
+      {% fim %}
       <li class="nicho nicho--vazio"><a class="nicho__link" href="#ideia"><span class="nicho__vao"><span class="nicho__mais">{% icone mais %}</span></span><span class="nicho__etiqueta"><span class="nicho__nome">A sua ideia</span><span class="nicho__preco">R$ ?</span></span></a></li>
     </ul>
+    {% se_loja %}<p class="estante-loja">{% icone sacola %}<span>Estas você compra aqui mesmo, com Pix ou cartão, e mandamos para todo o Brasil.</span></p>{% fim %}
   </div>
 </section>
 

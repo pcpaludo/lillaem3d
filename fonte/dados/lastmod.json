@@ -1,127 +1,139 @@
 {
  "/": {
-  "marca": "ab3047281f",
-  "data": "2026-12-29"
+  "marca": "0ac2e361fd",
+  "data": "2026-12-31"
  },
  "/brindes/": {
   "marca": "181c9b0e41",
   "data": "2026-12-23"
  },
  "/como-pedir/": {
-  "marca": "96e37fe9bd",
-  "data": "2026-12-22"
+  "marca": "f60d28f149",
+  "data": "2026-12-31"
+ },
+ "/entrega-e-prazos/": {
+  "marca": "a0f4f83af3",
+  "data": "2026-12-31"
  },
  "/materiais/": {
   "marca": "6168060a00",
   "data": "2026-12-23"
  },
  "/pecas/": {
-  "marca": "75cf2b7224",
-  "data": "2026-12-29"
+  "marca": "98ac306095",
+  "data": "2026-12-31"
  },
  "/pecas/batata-frita-articulada/": {
-  "marca": "9d1a466861",
-  "data": "2026-12-29"
+  "marca": "9cc506cb17",
+  "data": "2026-12-31"
  },
  "/pecas/cachorro-salsicha-porta-objetos/": {
-  "marca": "f51b6a3a0f",
-  "data": "2026-12-29"
+  "marca": "ca1ebf3113",
+  "data": "2026-12-31"
  },
  "/pecas/caveira-porta-joias/": {
-  "marca": "ac136f6c01",
-  "data": "2026-12-29"
+  "marca": "fe20368d7c",
+  "data": "2026-12-31"
  },
  "/pecas/chaveiro-com-logo/": {
-  "marca": "2c214c48cd",
-  "data": "2026-12-29"
+  "marca": "c48e44bf1e",
+  "data": "2026-12-31"
  },
  "/pecas/cruz-coroa-de-espinhos/": {
-  "marca": "efc977b377",
-  "data": "2026-12-29"
+  "marca": "2bd631254e",
+  "data": "2026-12-31"
  },
  "/pecas/cruz-florida-com-nome/": {
-  "marca": "c96ea98052",
-  "data": "2026-12-29"
+  "marca": "8c2d72dea1",
+  "data": "2026-12-31"
  },
  "/pecas/dragao-articulado/": {
-  "marca": "f8fdfc153e",
-  "data": "2026-12-29"
+  "marca": "13b0616665",
+  "data": "2026-12-31"
  },
  "/pecas/escultura-mulher-com-passaro/": {
-  "marca": "9e59f9df58",
-  "data": "2026-12-29"
+  "marca": "60273d39c9",
+  "data": "2026-12-31"
  },
  "/pecas/estojo-com-nome/": {
-  "marca": "023688f673",
-  "data": "2026-12-29"
+  "marca": "543fdfc8ae",
+  "data": "2026-12-31"
  },
  "/pecas/jesus-sentado/": {
-  "marca": "abce9dc83a",
-  "data": "2026-12-29"
+  "marca": "25eb1ede54",
+  "data": "2026-12-31"
  },
  "/pecas/mini-jesus-com-ovelhinha/": {
-  "marca": "d72afbca42",
-  "data": "2026-12-29"
+  "marca": "16718f29d5",
+  "data": "2026-12-31"
  },
  "/pecas/nossa-senhora-aparecida-porta-terco/": {
-  "marca": "e662c5ff36",
-  "data": "2026-12-29"
+  "marca": "d2bb650da2",
+  "data": "2026-12-31"
  },
  "/pecas/organizador-4-divisorias/": {
-  "marca": "7bfb72cfd1",
-  "data": "2026-12-29"
+  "marca": "729769e8db",
+  "data": "2026-12-31"
  },
  "/pecas/organizador-de-controles-de-parede/": {
-  "marca": "bef6be0df8",
-  "data": "2026-12-29"
+  "marca": "c89ffcd802",
+  "data": "2026-12-31"
  },
  "/pecas/organizador-de-pia/": {
-  "marca": "34b6c84ca5",
-  "data": "2026-12-29"
+  "marca": "b15a371d80",
+  "data": "2026-12-31"
  },
  "/pecas/peca-de-reposicao/": {
-  "marca": "fa7c628924",
-  "data": "2026-12-29"
+  "marca": "9bb59d603d",
+  "data": "2026-12-31"
  },
  "/pecas/porta-controle-de-parede/": {
-  "marca": "06965cc947",
-  "data": "2026-12-29"
+  "marca": "a8d2b1808c",
+  "data": "2026-12-31"
  },
  "/pecas/porta-cotonete-e-algodao/": {
-  "marca": "288a6829c1",
-  "data": "2026-12-29"
+  "marca": "7365b937a4",
+  "data": "2026-12-31"
  },
  "/pecas/porta-escova-de-dente/": {
-  "marca": "b544b74f42",
-  "data": "2026-12-29"
+  "marca": "5ddb24b552",
+  "data": "2026-12-31"
  },
  "/pecas/presepio-minimalista/": {
-  "marca": "52d31b9874",
-  "data": "2026-12-29"
+  "marca": "f472d92d4c",
+  "data": "2026-12-31"
  },
  "/pecas/suporte-de-controle-onda/": {
-  "marca": "4bac3eda96",
-  "data": "2026-12-29"
+  "marca": "577d2212fb",
+  "data": "2026-12-31"
  },
  "/pecas/suporte-para-controle/": {
-  "marca": "f4d3e75242",
-  "data": "2026-12-29"
+  "marca": "f254f5fe95",
+  "data": "2026-12-31"
  },
  "/pecas/vila-na-montanha/": {
-  "marca": "d33f3ea08d",
-  "data": "2026-12-29"
+  "marca": "2ab5fe253f",
+  "data": "2026-12-31"
  },
  "/presentes/": {
-  "marca": "dfbdfda538",
-  "data": "2026-12-29"
+  "marca": "a9afe9f51e",
+  "data": "2026-12-31"
+ },
+ "/privacidade/": {
+  "marca": "001fcd3409",
+  "data": "2026-12-31"
  },
  "/religiosos/": {
-  "marca": "6ebc754311",
-  "data": "2026-12-29"
+  "marca": "cac72fae31",
+  "data": "2026-12-31"
  },
  "/reposicao/": {
   "marca": "8bd956652c",
   "data": "2026-12-22"
+ },
+ "/trocas-e-devolucoes/": {
+  "marca": "a164a93909",
+  "data": "2026-12-31"
  },
  "/vaso/": {
   "marca": "52b38d7e95",

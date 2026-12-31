@@ -11,7 +11,7 @@ chamada: nao
     <div>
       <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Como pedir</li></ol></nav>
       <h1>Do seu pedido à peça na sua mão</h1>
-      <p class="cabeca-pagina__intro">Tudo pelo WhatsApp. A impressão só começa com o seu ok.</p>
+      <p class="cabeca-pagina__intro">{% se_loja %}Encomenda sob medida é pelo WhatsApp, e a impressão só começa com o seu ok. As peças com a marca <a href="/pecas/#comprar">Compra no site</a> você paga na hora, com Pix ou cartão.{% senao %}Tudo pelo WhatsApp. A impressão só começa com o seu ok.{% fim %}</p>
       <div class="cabeca-pagina__acoes">
         <a class="botao botao--primario" href="{{wa_padrao}}">{% icone mensagem %}Chamar no WhatsApp</a>
         <a class="botao botao--contorno" href="#contato">Montar meu pedido</a>

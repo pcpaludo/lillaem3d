@@ -1,0 +1,51 @@
+{
+ "_leia": "Gerado por fonte/ferramentas/nome/placas.py. matriz: de mm (centro do nome, linha de base) para ponto da foto. alto e largo: a letra tem min(alto, largo / letras) mm.",
+ "cruz": {
+  "larg": 1270,
+  "alt": 560,
+  "matriz": [
+   12.4032,
+   -0.2634,
+   0.2274,
+   13.0964,
+   654.6378,
+   426.2153
+  ],
+  "alto": 8.5,
+  "largo": 77.083,
+  "cap": 0.7,
+  "letra": "cruz"
+ },
+ "onda": {
+  "larg": 940,
+  "alt": 415,
+  "matriz": [
+   7.5015,
+   -0.6654,
+   -0.3465,
+   6.6261,
+   468.711,
+   303.0433
+  ],
+  "alto": 6.2,
+  "largo": 116.129,
+  "cap": 0.705,
+  "letra": "placa"
+ },
+ "estojo": {
+  "larg": 1270,
+  "alt": 560,
+  "matriz": [
+   5.7983,
+   0.6295,
+   -0.3431,
+   5.7139,
+   597.7569,
+   293.019
+  ],
+  "alto": 17,
+  "largo": 148.387,
+  "cap": 0.705,
+  "letra": "placa"
+ }
+}

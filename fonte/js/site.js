@@ -36,7 +36,7 @@
     topo.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !topo.contains(e.relatedTarget)) abrirMenu(false); });
   }
 
-  /* Filtro da estante em /pecas/, com endereço próprio (#fe, #casa, #mesa, #presente, #medida) */
+  /* Filtro da estante em /pecas/, com endereço próprio (#comprar, #fe, #casa, #mesa, #presente, #medida) */
   var filtros = doc.querySelector('[data-filtros]');
   var grade = doc.querySelector('[data-grade]');
   if (filtros && grade) {
@@ -51,10 +51,15 @@
         b.setAttribute('aria-pressed', sim ? 'true' : 'false');
         if (sim) atual = b;
       });
+      var loja = grupo === 'comprar';
       itens.forEach(function (li) {
-        var mostrar = !grupo || li.getAttribute('data-grupo') === grupo;
+        /* "Compra no site" atravessa as prateleiras: em cada uma ficam só as peças que vendem por aqui */
+        var n = 0, vaga = li.querySelector('.vaga');
+        Array.prototype.forEach.call(li.querySelectorAll('.peca'), function (c) { c.hidden = loja && !c.hasAttribute('data-vende'); if (!c.hidden) n++; });
+        if (vaga) vaga.hidden = loja;
+        var mostrar = n > 0 && (!grupo || loja || li.getAttribute('data-grupo') === grupo);
         li.hidden = !mostrar;
-        if (mostrar) total += li.querySelectorAll('.peca').length;
+        if (mostrar) total += n;
       });
       if (gravar) {
         history.replaceState(null, '', grupo ? '#' + grupo : location.pathname);

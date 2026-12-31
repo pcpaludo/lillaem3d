@@ -10,10 +10,7 @@
     <h1 class="ficha-peca__nome">{{nome_peca}}</h1>
     <p class="ficha-peca__preco">{{preco_peca}}</p>
     <p class="ficha-peca__texto">{{texto_peca}} {{detalhe_peca}}</p>
-    <div class="ficha-peca__acoes" id="comprar">
-      <a class="botao botao--primario botao--largo" href="{{wa_padrao}}">{% icone mensagem %}{{botao_peca}}</a>
-      <p class="ficha-peca__nota">{{nota_preco}}</p>
-    </div>
+    {{acoes_peca}}
     <ul class="ficha-peca__fatos">
       {{fatos_peca}}
     </ul>
@@ -34,5 +31,5 @@
 </section>
 <div class="barra-peca" data-barra-peca aria-hidden="true">
   <span class="barra-peca__preco">{{barra_texto}}</span>
-  <a class="botao botao--primario botao--pequeno" href="{{wa_padrao}}" tabindex="-1">{% icone mensagem %}{{botao_barra}}</a>
+  {{barra_botao}}
 </div>

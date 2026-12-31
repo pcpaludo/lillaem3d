@@ -2,3 +2,7 @@
 __pycache__/
 
 fonte/ferramentas/estudio/birefnet.onnx
+
+# loja: chaves e banco de teste desta máquina
+.wrangler/
+.dev.vars*

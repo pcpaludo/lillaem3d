@@ -1,0 +1,45 @@
+<!--
+titulo: Trocas e devoluções | Lilla em 3D
+descricao: Desistência em 7 dias, peça com defeito e devolução do dinheiro nas compras pelo site da Lilla em 3D.
+caminho: /trocas-e-devolucoes/
+migalha: Trocas e devoluções
+chamada: nao
+loja: sim
+-->
+<section class="cabeca-pagina">
+  <div class="container">
+    <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Trocas e devoluções</li></ol></nav>
+    <h1>Trocas e devoluções</h1>
+    <p class="cabeca-pagina__intro">Fale com a gente pelo WhatsApp, com o número do pedido. Respondemos por lá mesmo.</p>
+  </div>
+</section>
+<section class="secao">
+  <div class="container texto-corrido">
+    <h2>Desistiu da compra</h2>
+    <p>Você tem 7 dias corridos, contados do dia em que a peça chegou, para desistir. Não precisa explicar. Vale também para peça com nome.</p>
+    <ol>
+      <li>Avise no WhatsApp dentro dos 7 dias.</li>
+      <li>Combinamos a devolução. O envio de volta é por nossa conta.</li>
+      <li>Devolvemos tudo o que você pagou, com o frete. No Pix, para a mesma conta. No cartão, o estorno pode aparecer só na próxima fatura.</li>
+    </ol>
+    <h2>Veio com defeito ou quebrada</h2>
+    <p>Mande uma foto no WhatsApp. Você tem até 90 dias, contados do recebimento, para reclamar de defeito. Fazemos outra peça, ou devolvemos o dinheiro se você preferir. O frete é por nossa conta.</p>
+    <p>As linhas finas que aparecem de perto são as camadas da impressão, e não defeito. Elas aparecem nas fotos de cada peça.</p>
+    <h2>Nome errado</h2>
+    <p>Gravamos o nome exatamente como está no pedido, em maiúsculas. Se saiu diferente do que você escreveu, fazemos outra peça sem custo. Se você viu o erro antes de a peça ser feita, avise no WhatsApp e trocamos.</p>
+    <h2>Cuidados que evitam problema</h2>
+    <ul>
+      <li>O plástico PLA amolece com calor. Não deixe no carro fechado, no sol forte nem perto do fogão ou de vela acesa.</li>
+      <li>Limpe com pano úmido. Não vai na lava-louças.</li>
+      <li>As peças são de enfeite e de uso em casa. Não são brinquedo e não são indicadas para menores de 3 anos.</li>
+    </ul>
+    <h2>Quem vende</h2>
+    <dl class="quem-vende">
+      <div><dt>Nome</dt><dd>{% vendedor nome %}</dd></div>
+      <div><dt>CPF ou CNPJ</dt><dd>{% vendedor documento %}</dd></div>
+      <div><dt>Endereço</dt><dd>{% vendedor endereco %}</dd></div>
+      <div><dt>E-mail</dt><dd>{% vendedor email %}</dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="{{wa_padrao}}">{{whatsapp_exibir}}</a></dd></div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<!--
+titulo: Acompanhar pedido | Lilla em 3D
+descricao: Veja em que pé está o seu pedido na Lilla em 3D.
+caminho: /pedido/
+indexar: nao
+chamada: nao
+loja: sim
+estilo: compra
+acompanhar: sim
+classe: pagina-pedido
+-->
+<section class="container acompanha" data-acompanhar data-qr-teste="{% copia pix-teste.svg %}">
+  <div class="acompanha__procura" data-procura hidden>
+    <h1 class="fecha__titulo">Acompanhar pedido</h1>
+    <ul class="acompanha__meus" data-meus hidden></ul>
+    <form class="acompanha__form" data-achar novalidate>
+      <p class="intro">Digite o número do pedido e o WhatsApp que você usou na compra.</p>
+      <div class="campos">
+        <div class="campo"><label class="campo__rotulo" for="a-numero">Número do pedido</label><input class="campo__entrada campo__entrada--nome" id="a-numero" name="numero" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="Ex.: 7KQ4MX"></div>
+        <div class="campo"><label class="campo__rotulo" for="a-telefone">WhatsApp</label><input class="campo__entrada" id="a-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16"></div>
+      </div>
+      <p class="aviso-erro" role="alert" hidden></p>
+      <button class="botao botao--primario" type="submit">Procurar</button>
+    </form>
+  </div>
+  <div data-pedido-aberto aria-live="polite"><p class="acompanha__espera">Abrindo o pedido…</p></div>
+  <noscript><p class="aviso-erro">Esta página precisa do JavaScript do navegador ligado. Se preferir, pergunte pelo WhatsApp {{whatsapp_exibir}}.</p></noscript>
+</section>

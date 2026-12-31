@@ -32,6 +32,10 @@ DUVIDAS = json.loads((FONTE / "dados" / "duvidas.json").read_text(encoding="utf-
 _p = json.loads((FONTE / "dados" / "pecas.json").read_text(encoding="utf-8"))
 PECAS, GRUPOS = _p["itens"], _p["grupos"]
 POR_SLUG = {p["slug"]: p for p in PECAS}
+LOJA = json.loads((FONTE / "dados" / "loja.json").read_text(encoding="utf-8"))
+PREVIAS = json.loads((FONTE / "dados" / "previas.json").read_text(encoding="utf-8"))
+ABERTA = LOJA["modo"] in ("teste", "ligada")  # desligada: o site fica como antes, só com WhatsApp
+VENDE = LOJA["produtos"] if ABERTA else {}
 HOJE = datetime.date.today()
 
 # Larguras geradas para cada foto. AVIF para todos, JPG só para navegador antigo.
@@ -62,7 +66,11 @@ def sem_acento(texto):
 
 
 def reais(valor):
-    return f"R$ {valor}" if float(valor).is_integer() else f"R$ {valor:.2f}".replace(".", ",")
+    return f"R$ {int(valor)}" if float(valor).is_integer() else f"R$ {valor:.2f}".replace(".", ",")
+
+
+def uteis(n):
+    return f"{n} dia útil" if n == 1 else f"{n} dias úteis"
 
 
 def nova(p):
@@ -302,6 +310,67 @@ def dados_vaso(fotos, com_link):
             **{n: {"url": fotos.copiar(f"vaso/{n}.webp"), **recortes[n]} for n in ("mesa", "barra", "cabecote")}}
 
 
+# ---------------------------------------------------------------- loja
+
+centavos = lambda v: round(v * 100)
+
+
+def conferir_loja():
+    """O preço da loja tem que ser o mesmo da estante, e a loja de verdade não abre sem quem responde por ela."""
+    if LOJA["modo"] not in ("desligada", "teste", "ligada"):
+        sys.exit("loja.json: modo tem que ser desligada, teste ou ligada")
+    for slug, v in LOJA["produtos"].items():
+        p = POR_SLUG.get(slug) or sys.exit(f"loja.json: não existe a peça {slug}")
+        precos = [o["preco"] for o in v["opcoes"]["lista"]] if "opcoes" in v else [v["preco"]]
+        if p.get("preco") not in precos:
+            sys.exit(f'{slug}: o preço em pecas.json ({p.get("preco")}) não é o da loja ({precos})')
+        if p.get("exemplo") or p.get("sob_medida"):
+            sys.exit(f"{slug}: peça de exemplo ou sob medida não vende pelo site")
+    faltam = [k for k in ("nome", "documento", "endereco", "email") if not LOJA["vendedor"].get(k)]
+    if LOJA["modo"] == "ligada" and faltam:
+        sys.exit(f"loja.json: para ligar a loja falta preencher vendedor: {', '.join(faltam)}")
+
+
+def produtos_loja(fotos):
+    """As mesmas peças para o servidor (que cobra) e para o navegador (que mostra)."""
+    servidor, navegador = {}, {}
+    for slug, v in LOJA["produtos"].items():
+        p = POR_SLUG[slug]
+        op = v.get("opcoes") and {"lista": [{"id": o["id"], "nome": o["nome"], "preco": centavos(o["preco"]), "pecas": o["pecas"]} for o in v["opcoes"]["lista"]]}
+        preco = centavos(v["preco"]) if "preco" in v else None
+        campo = v.get("nome") and {"maximo": v["nome"]["maximo"], "liso": v["nome"]["liso"]}
+        selos = v.get("selos") and {s["id"]: s["nome"] for s in v["selos"]["lista"]}
+        servidor[slug] = {"slug": slug, "nome": p["nome"], "preco": preco, "pronta": bool(v.get("pronta")), "caixa": v["caixa"], "volume": v["volume"], "gramas": v["gramas"],
+                          **({"opcoes": op} if op else {}), **({"campo": campo} if campo else {}), **({"selos": {"lugares": len(v["selos"]["lugares"]), "lista": selos}} if selos else {})}
+        foto = fotos.pegar(v["foto"])
+        navegador[slug] = {"nome": p["nome"], "url": endereco(p), "foto": foto["avif"][0][1], "preco": preco, "pronta": bool(v.get("pronta")),
+                           **({"opcoes": op["lista"]} if op else {}), **({"campo": campo} if campo else {}), **({"selos": selos} if selos else {})}
+    return servidor, navegador
+
+
+def dados_servidor(produtos):
+    """fonte/servidor/dados.js: o que o servidor da loja precisa saber. Refeito a cada build."""
+    d = {"nome": SITE["nome"], "site": SITE["url"], "dominio": SITE["url"].split("//")[1], "modo": LOJA["modo"], "cidade": SITE["cidade"], "uf": SITE["uf"], "cep": LOJA["cep_origem"],
+         "vendedor": all(LOJA["vendedor"].get(k) for k in ("nome", "documento", "endereco")), "maximo": LOJA["maximo_por_peca"], "prazo": {"pronta": LOJA["prazo_pronta"], "encomenda": LOJA["prazo_encomenda"]},
+         "sinop": {k: centavos(v) for k, v in LOJA["sinop"].items()}, "caixas": LOJA["caixas"], "produtos": produtos}
+    texto = "/* Feito por fonte/build.py a partir de fonte/dados/loja.json e pecas.json. Não edite aqui. */\nexport const LOJA = " + json.dumps(d, ensure_ascii=False, indent=1) + ";\n"
+    alvo = FONTE / "servidor" / "dados.js"
+    if not alvo.exists() or ler(alvo) != texto:
+        alvo.write_text(texto, encoding="utf-8")
+
+
+def dados_navegador(produtos):
+    return {"modo": LOJA["modo"], "zap": SITE["whatsapp"], "maximo": LOJA["maximo_por_peca"], "prazo": {"pronta": LOJA["prazo_pronta"], "encomenda": LOJA["prazo_encomenda"]},
+            "sinop": {k: centavos(v) for k, v in LOJA["sinop"].items()}, "cidade": SITE["cidade"], "produtos": produtos}
+
+
+def vendedor(campo):
+    """Os dados de quem vende. Na loja em teste, o que falta aparece marcado."""
+    v = LOJA["vendedor"].get(campo)
+    nomes = {"nome": "nome completo ou razão social", "documento": "CPF ou CNPJ", "endereco": "endereço", "email": "e-mail"}
+    return escape(v) if v else f'<mark class="falta">falta preencher: {nomes[campo]}</mark>'
+
+
 # ---------------------------------------------------------------- modelos
 
 def msg_peca(p):
@@ -325,6 +394,18 @@ def msg_outra(p):
 def fatos_peca(p):
     """Linhas da ficha: tamanho, material, prazo, entrega e pagamento."""
     pronta = bool(p.get("preco"))
+    v = VENDE.get(p["slug"])
+    if v:
+        n = LOJA["prazo_pronta"] if v.get("pronta") else LOJA["prazo_encomenda"]
+        linhas = [
+            ("regua", f'{p["medida"]}, como na foto.') if p.get("medida") else None,
+            ("cores", f'{p["material"]}. Quer em outra cor? <a href="{wa(msg_outra(p))}">Peça no WhatsApp</a>.'),
+            ("calendario", f'Pronta entrega: sai em até {uteis(n)}.' if v.get("pronta") else f'Feita para você: sai em até {uteis(n)}.'),
+            ("caminhao", f'Mandamos pelos Correios para todo o Brasil. Em {SITE["cidade"]}, entregamos ou você retira.'),
+            ("cartao", "Pix ou cartão, pelo Mercado Pago."),
+            ("volta", 'Você tem 7 dias para desistir, contados da entrega. <a href="/trocas-e-devolucoes/">Como funciona</a>.'),
+        ]
+        return "\n".join(f"<li>{ICONES[i]}<span>{t}</span></li>" for i, t in filter(None, linhas))
     linhas = [
         ("regua", f'{p["medida"]}, como na foto.') if p.get("medida") else None,
         ("cores", f'{p["material"]}. Fazemos também <a href="/#cores">em outra cor</a>.') if pronta
@@ -372,10 +453,11 @@ class Montador:
 
     def cartao(self, p, tam="(min-width: 1100px) 280px, (min-width: 700px) 30vw, 45vw", titulo="h3"):
         f = p["fotos"][0]
-        return (f'<li class="peca" data-grupo="{p["grupo"]}"><a class="peca__link" href="{endereco(p)}">'
+        vende = p["slug"] in VENDE
+        return (f'<li class="peca" data-grupo="{p["grupo"]}"{" data-vende" if vende else ""}><a class="peca__link" href="{endereco(p)}">'
                 + self.fotos.tag(f["arquivo"], f["alt"], tam, "peca__foto", False, 1080)
                 + ('<span class="peca__nova">Nova</span>' if nova(p) else "")
-                + f'<div class="peca__etiqueta"><{titulo} class="peca__nome">{p["nome"]}</{titulo}>{preco_html(p)}</div></a></li>')
+                + f'<div class="peca__etiqueta"><{titulo} class="peca__nome">{p["nome"]}</{titulo}>{preco_html(p)}{f'<span class="peca__vende">{ICONES["sacola"]}Compra no site</span>' if vende else ""}</div></a></li>')
 
     def cartoes(self, quais, titulo="h3"):
         if quais == "todas":
@@ -402,7 +484,7 @@ class Montador:
             f'<ul class="grade-pecas">{self.cartoes(g, "h3")}{vaga}</ul></section>' for g, v in GRUPOS.items() if self.do_grupo(g))
 
     def filtros(self):
-        return '<button type="button" class="filtro" data-filtro="" aria-pressed="true">Todas</button>' + "".join(
+        return '<button type="button" class="filtro" data-filtro="" aria-pressed="true">Todas</button>' + ('<button type="button" class="filtro" data-filtro="comprar" aria-pressed="false">Compra no site</button>' if VENDE else "") + "".join(
             f'<button type="button" class="filtro" data-filtro="{g}" aria-pressed="false">{v["nome"]}</button>' for g, v in GRUPOS.items() if self.do_grupo(g))
 
     def tipos(self, args):
@@ -415,9 +497,45 @@ class Montador:
                          + f'<span class="tipo-porta__nome">{GRUPOS[g]["titulo"]}</span><span class="tipo-porta__conta">{n} {"peça" if n == 1 else "peças"}</span></a></li>')
         return "\n".join(saida)
 
+    def compra(self, p):
+        """O formulário de compra da página da peça: opção, nome, selos, quantidade e frete."""
+        v, partes = VENDE[p["slug"]], []
+        if v.get("nome"):
+            c = v["nome"]; a = PREVIAS[c["previa"]]
+            dados = escape(json.dumps({"peca": c["previa"], **a}, ensure_ascii=False, separators=(",", ":")))
+            partes.append(
+                f'<figure class="previa-nome" data-previa="{dados}">' + self.fotos.tag(f'previa-nome-{c["previa"]}', "", "(min-width: 1000px) 480px, 92vw")
+                + '<canvas aria-hidden="true"></canvas><figcaption>Simulação do nome na peça.</figcaption></figure>'
+                f'<div class="campo"><div class="campo__cima"><label class="campo__rotulo" for="c-nome">{c["rotulo"]}</label><span class="campo__conta" data-letras aria-hidden="true"></span></div>'
+                f'<input class="campo__entrada campo__entrada--nome" id="c-nome" name="nome" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="{c["exemplo"]}" aria-describedby="c-nome-dica">'
+                f'<p class="campo__dica" id="c-nome-dica" data-nome-dica data-normal="Sai em maiúsculas, do jeito que está escrito aqui. Até {c["maximo"]} letras." aria-live="polite">Sai em maiúsculas, do jeito que está escrito aqui. Até {c["maximo"]} letras.</p>'
+                f'<label class="marca-caixa"><input type="checkbox" name="liso"><span>{c["liso"]}</span></label></div>')
+        if v.get("opcoes"):
+            o = v["opcoes"]
+            partes.append(f'<fieldset class="campo"><legend class="campo__rotulo">{o["titulo"]}</legend><div class="kits">' + "".join(
+                f'<label class="kit"><input type="radio" name="opcao" value="{x["id"]}"{" checked" if x["id"] == o["inicial"] else ""}><span class="kit__caixa"><span class="kit__nome">{x["nome"]}</span><span class="kit__preco">{reais(x["preco"])}</span></span></label>'
+                for x in o["lista"]) + "</div></fieldset>")
+        if v.get("selos"):
+            s = v["selos"]
+            partes.append(f'<fieldset class="campo"><legend class="campo__rotulo">{s["titulo"]}</legend><div class="selos">' + "".join(
+                f'<label class="selo"><span class="selo__disco" aria-hidden="true">{ICONES["selo-" + s["inicial"][i]]}</span><span class="sr">{lugar}</span><select class="campo__entrada" name="selo">'
+                + "".join(f'<option value="{x["id"]}"{" selected" if x["id"] == s["inicial"][i] else ""}>{x["nome"]}</option>' for x in s["lista"]) + "</select></label>"
+                for i, lugar in enumerate(s["lugares"])) + "</div></fieldset>")
+        inicial = next((x["preco"] for x in v["opcoes"]["lista"] if x["id"] == v["opcoes"]["inicial"]), 0) if v.get("opcoes") else v["preco"]
+        return (f'<form class="compra" id="comprar" data-compra="{p["slug"]}" novalidate>' + "".join(partes)
+                + f'<div class="compra__fechar"><div class="qtd" role="group" aria-label="Quantidade"><button type="button" data-menos aria-label="Tirar uma" disabled>{ICONES["menos"]}</button><output>1</output><button type="button" data-mais aria-label="Pôr mais uma">{ICONES["mais"]}</button></div>'
+                f'<button class="botao botao--primario" type="submit">Comprar<span class="compra__total" data-total>{reais(inicial)}</span></button></div>'
+                f'<button class="botao botao--contorno botao--largo" type="button" data-por>{ICONES["sacola"]}Pôr na sacola</button>'
+                '<p class="aviso-erro" role="alert" hidden></p>'
+                f'<noscript><p class="aviso-erro">Para comprar pelo site, ligue o JavaScript do navegador. Ou peça pelo WhatsApp, aqui embaixo.</p></noscript></form>'
+                f'<form class="calcula" data-frete novalidate><label class="campo__rotulo" for="c-cep">Quanto fica a entrega?</label><div class="calcula__linha"><input class="campo__entrada" id="c-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Seu CEP"><button class="botao botao--contorno botao--pequeno" type="submit">Calcular</button></div>'
+                '<div data-frete-saida aria-live="polite"></div></form>'
+                f'<p class="compra__zap"><a class="link-forte" href="{wa(msg_peca(p))}">Prefiro combinar pelo WhatsApp</a></p>')
+
     def duvidas(self, qual):
         ids = qual.split(",")
-        itens = [d for d in DUVIDAS if qual == "todas" or (qual == "inicio" and d.get("inicio")) or d["id"] in ids]
+        itens = [{**d, "resposta": d["resposta_loja"]} if ABERTA and d.get("resposta_loja") else d for d in DUVIDAS if ABERTA or not d.get("loja")]
+        itens = [d for d in itens if qual == "todas" or (qual == "inicio" and d.get("inicio")) or d["id"] in ids]
         return "\n".join(
             f'<details class="sanfona" id="duvida-{d["id"]}"><summary class="sanfona__pergunta">{d["pergunta"]}'
             f'<span class="sanfona__icone" aria-hidden="true"></span></summary>'
@@ -479,6 +597,12 @@ class Montador:
             return self.vitrine()
         if nome == "total_pecas":
             return str(len(PECAS))
+        if nome == "vendedor":
+            return vendedor(resto)
+        if nome == "copia":
+            return self.fotos.copiar(resto)
+        if nome == "prazo":
+            return uteis(LOJA["prazo_" + resto])
         if nome == "bolinhas":
             n = int(resto)
             bolas = "".join('<i class="cheia"></i>' if i < n else "<i></i>" for i in range(3))
@@ -510,6 +634,8 @@ class Montador:
         sys.exit(f"Marcação desconhecida: {{% {conteudo} %}}")
 
     def montar(self, texto, ctx):
+        # {% se_loja %} ... {% senao %} ... {% fim %}: um texto com a loja aberta, outro (ou nada) com ela desligada
+        texto = re.sub(r"\{%\s*se_loja\s*%\}(.*?)(?:\{%\s*senao\s*%\}(.*?))?\{%\s*fim\s*%\}", lambda m: m.group(1) if ABERTA else m.group(2) or "", texto, flags=re.S)
         texto = re.sub(r"\{%(.*?)%\}", lambda m: self.tag(m.group(1), ctx), texto, flags=re.S)
 
         def var(m):
@@ -518,6 +644,12 @@ class Montador:
                 sys.exit(f"Variável sem valor: {{{{{chave}}}}}")
             return str(ctx[chave])
         return re.sub(r"\{\{\s*([\w]+)\s*\}\}", var, texto)
+
+
+FAIXA_TESTE = ('<p class="faixa-teste" role="note"><strong>Loja em teste.</strong> Nenhum pedido aqui é de verdade e nada é cobrado. <a href="/painel/">Ver o painel de pedidos</a></p>')
+BOTAO_SACOLA = f'<button class="topo__sacola" type="button" data-abrir-sacola data-n="0" aria-label="Abrir a sacola" hidden>{ICONES["sacola"]}<span class="topo__conta" data-conta aria-hidden="true">0</span></button>'
+RODAPE_LOJA = ('<ul class="rodape__links rodape__loja" aria-label="Sobre a compra"><li><a href="/pedido/">Acompanhar pedido</a></li><li><a href="/entrega-e-prazos/">Entrega e prazos</a></li>'
+               '<li><a href="/trocas-e-devolucoes/">Trocas e devoluções</a></li><li><a href="/privacidade/">Privacidade</a></li></ul>')
 
 
 def ler_pagina(arquivo):
@@ -567,7 +699,12 @@ def ld_faq(itens):
 def ld_produto(p, url, imagens):
     bloco = {"@type": "Product", "@id": url + "#peca", "name": p["nome"], "description": f'{p["texto"]} {p["detalhe"]}',
              "image": imagens, "url": url, "brand": {"@type": "Brand", "name": SITE["nome"]}, "category": GRUPOS[p["grupo"]]["titulo"]}
-    if p.get("preco"):
+    v = VENDE.get(p["slug"])
+    if v and v.get("opcoes"):
+        precos = [o["preco"] for o in v["opcoes"]["lista"]]
+        bloco["offers"] = {"@type": "AggregateOffer", "url": url, "lowPrice": f"{min(precos):.2f}", "highPrice": f"{max(precos):.2f}", "offerCount": len(precos), "priceCurrency": "BRL",
+                           "availability": "https://schema.org/InStock", "seller": {"@id": SITE["url"] + "/#negocio"}}
+    elif p.get("preco"):
         bloco["offers"] = {"@type": "Offer", "url": url, "price": f'{p["preco"]:.2f}', "priceCurrency": "BRL",
                            "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                            "seller": {"@id": SITE["url"] + "/#negocio"}}
@@ -575,6 +712,9 @@ def ld_produto(p, url, imagens):
         lotes = tabela_chaveiro()
         bloco["offers"] = {"@type": "AggregateOffer", "url": url, "lowPrice": f"{lotes[0][1]}.00", "highPrice": f"{lotes[-1][2]}.00",
                            "offerCount": len(lotes), "priceCurrency": "BRL", "availability": "https://schema.org/InStock"}
+    if v and LOJA["modo"] == "ligada":
+        bloco["offers"]["hasMerchantReturnPolicy"] = {"@type": "MerchantReturnPolicy", "applicableCountry": "BR", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 7,
+                                                      "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn"}
     return bloco
 
 
@@ -601,6 +741,9 @@ def principal():
 
     fotos = Fotos()
     simulador = dados_simulador()
+    conferir_loja()
+    no_servidor, no_navegador = produtos_loja(fotos)
+    dados_servidor(no_servidor)
 
     # Fontes, ícones e arquivos com nome versionado (cache longo no navegador).
     fontes = {}
@@ -617,7 +760,7 @@ def principal():
 
     for arquivo in sorted((FONTE / "icones").glob("*")):
         shutil.copy(arquivo, SAIDA / arquivo.name)
-    css = minificar_css(com_fontes(ler(FONTE / "css" / "lilla.css")))
+    css = minificar_css(com_fontes(ler(FONTE / "css" / "lilla.css") + (ler(FONTE / "css" / "loja.css") if ABERTA else "")))
     # O vaso e o chaveiro usam a mesma base 3D: cada página leva um arquivo só, com as duas partes dentro.
     base_3d = ler(FONTE / "js" / "palco3d.js")
     com_base = lambda *nomes: enxugar_js("(() => {\n'use strict';\n" + base_3d + "".join(ler(FONTE / "js" / n) for n in nomes) + "})();\n")
@@ -629,6 +772,13 @@ def principal():
         "js_vaso": ("js/vaso", com_base("vaso-forma.js", "vaso2d.js", "vaso.js"), "js"),
         "js_chaveiro": ("js/chaveiro", com_base("chaveiro.js"), "js"),
     }
+    if ABERTA:
+        em_js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+        icones_js = {n: ICONES[n] for n in ("menos", "mais", "lixeira", "fechar", "check", "qr", "cartao", "copiar", "local", "caminhao", "casa", "mensagem", "relogio", "sacola", "cadeado", "selo-tv", "selo-ar", "selo-som", "selo-luz")}
+        arquivos["js_loja"] = ("js/loja", enxugar_js(ler(FONTE / "js" / "loja.js").replace("__DADOS__", em_js(dados_navegador(no_navegador))).replace("__ICONES__", em_js(icones_js))), "js")
+        arquivos["css_compra"] = ("css/compra", minificar_css(ler(FONTE / "css" / "compra.css")), "css")
+        for n in ("nome", "finalizar", "pedido", "painel"):
+            arquivos[f"js_{n}"] = (f"js/{n}", enxugar_js(ler(FONTE / "js" / f"{n}.js")), "js")
     nomes = {}
     for chave, (caminho, conteudo, tipo) in arquivos.items():
         nomes[chave] = f"/{caminho}.{hash_curto(conteudo)}.{tipo}"
@@ -656,7 +806,12 @@ def principal():
             "wa_padrao": wa(meta.get("mensagem") or SITE["msg_padrao"]),
             "css": nomes["css"],
             "js_site": nomes["js_site"],
-            "js_extra": "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in (("js_vaso", "vaso"), ("js_chaveiro", "chaveiro"), ("js_sim", "simulador"), ("js_cores", "cores")) if meta.get(campo) == "sim"),
+            "css_extra": f'<link rel="stylesheet" href="{nomes["css_compra"]}">' if meta.get("estilo") == "compra" else "",
+            "faixa_teste": FAIXA_TESTE if LOJA["modo"] == "teste" else "",
+            "botao_sacola": BOTAO_SACOLA if ABERTA else "",
+            "rodape_loja": RODAPE_LOJA if ABERTA else "",
+            "js_extra": "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in ((("js_loja", "caminho"), ("js_nome", "previa"), ("js_finalizar", "finalizar"), ("js_pedido", "acompanhar"), ("js_painel", "painel")) if ABERTA else ()) if campo == "caminho" or meta.get(campo) == "sim")
+                        + "".join(f'<script src="{nomes[js]}" defer></script>' for js, campo in (("js_vaso", "vaso"), ("js_chaveiro", "chaveiro"), ("js_sim", "simulador"), ("js_cores", "cores")) if meta.get(campo) == "sim"),
             "cor_tema": "#2A0A1A" if meta.get("topo") == "noite" else "#CDBADD",
             "classe_topo": " topo--noite" if meta.get("topo") == "noite" else "",
             "robos": '<meta name="robots" content="noindex">' if meta.get("indexar") == "nao" else "",
@@ -688,6 +843,8 @@ def principal():
     # Páginas de fonte/paginas
     for arquivo in sorted((FONTE / "paginas").glob("*.html")):
         meta, corpo = ler_pagina(arquivo)
+        if meta.get("loja") == "sim" and not ABERTA or meta.get("loja") == "teste" and LOJA["modo"] != "teste":
+            continue
         blocos = []
         if meta["caminho"] == "/":
             blocos.append({"@type": "WebSite", "@id": SITE["url"] + "/#site", "url": SITE["url"] + "/", "name": SITE["nome"], "alternateName": ["lillaem3d", "Lilla em 3D Sinop"], "inLanguage": "pt-BR",
@@ -701,7 +858,7 @@ def principal():
                            "offers": {"@type": "AggregateOffer", "lowPrice": f"{de}.00", "highPrice": f"{ate}.00", "offerCount": len(CORES["pla"]), "priceCurrency": "BRL",
                                       "availability": "https://schema.org/InStock", "url": SITE["url"] + "/vaso/"}})
         if meta.get("faq") == "sim":
-            blocos.append(ld_faq(DUVIDAS))
+            blocos.append(ld_faq([{**d, "resposta": d["resposta_loja"]} if ABERTA and d.get("resposta_loja") else d for d in DUVIDAS if ABERTA or not d.get("loja")]))
         if arquivo.stem == "pecas":
             blocos.append({"@type": "ItemList", "name": "Peças da Lilla em 3D", "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "url": SITE["url"] + endereco(p), "name": p["nome"]} for i, p in enumerate(PECAS)]})
@@ -742,13 +899,28 @@ def principal():
             "parecidas": "\n".join(montador.cartao(x) for x in parecidas),
             "chamada": "nao",
         }
+        if p["slug"] in VENDE:
+            v = VENDE[p["slug"]]
+            inicial = next((o for o in v["opcoes"]["lista"] if o["id"] == v["opcoes"]["inicial"]), None) if v.get("opcoes") else None
+            valor = reais(inicial["preco"] if inicial else v["preco"])
+            meta.update({
+                "previa": "sim" if v.get("nome") else "nao", "classe": "pagina-peca pagina-compra",
+                "preco_peca": f'<span class="preco" data-preco>{valor}</span>' + (f' <span class="ficha-peca__cada" data-cada>{inicial["nome"]}, {reais(round(inicial["preco"] / inicial["pecas"], 2))} cada</span>' if inicial else ""),
+                "acoes_peca": montador.compra(p) + f'<p class="ficha-peca__detalhe">{p["detalhe"]}</p>', "detalhe_peca": "", "outra_versao": "",
+                "barra_texto": f'<span class="preco" data-preco-barra>{valor}</span>', "barra_botao": '<a class="botao botao--primario botao--pequeno" href="#comprar" data-barra-comprar tabindex="-1">Comprar</a>',
+            })
+        else:
+            meta.update({
+                "acoes_peca": f'<div class="ficha-peca__acoes" id="comprar"><a class="botao botao--primario botao--largo" href="{wa(meta["mensagem"])}">{ICONES["mensagem"]}{meta["botao_peca"]}</a><p class="ficha-peca__nota">{meta["nota_preco"]}</p></div>',
+                "barra_botao": f'<a class="botao botao--primario botao--pequeno" href="{wa(meta["mensagem"])}" tabindex="-1">{ICONES["mensagem"]}{meta["botao_barra"]}</a>',
+            })
         imagens = [SITE["url"] + fotos.pegar(f["arquivo"])["jpg"][-1][1] for f in p["fotos"]]
         publicar(meta, modelo, "peca", [ld_migalhas([("Início", "/"), ("Peças", "/pecas/"), (p["nome"], caminho)]), ld_produto(p, SITE["url"] + caminho, imagens)])
 
     # Arquivos de apoio
     shutil.copy(FONTE / "capas" / "inicio.jpg", SAIDA / "img" / "capa.jpg")  # endereço antigo, ainda guardado em prévias de link
     reg_arq.write_text(json.dumps({p: datas[p] for p in sorted(paginas)}, ensure_ascii=False, indent=1), encoding="utf-8")
-    (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n", encoding="utf-8")
+    (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\n{'Disallow: /api/' + chr(10) if ABERTA else ''}Sitemap: {SITE['url']}/sitemap.xml\n", encoding="utf-8")
     ordem = lambda p: (p != "/", p.count("/"), p)
     urls = "".join(f"<url><loc>{SITE['url']}{p}</loc><lastmod>{datas[p]["data"]}</lastmod></url>" for p in sorted(paginas, key=ordem))
     (SAIDA / "sitemap.xml").write_text(
@@ -770,7 +942,7 @@ def principal():
     }, ensure_ascii=False), encoding="utf-8")
 
     # Resumo
-    print(f"Site montado em site/: {len(paginas)} páginas")
+    print(f"Site montado em site/: {len(paginas)} páginas. Loja: {LOJA['modo']}")
     print("Faixas para 1 peça (Pix):")
     for t in FAIXAS["tamanhos"]:
         linha = []

@@ -1,0 +1,89 @@
+{
+  "_leia": "A loja do site. modo: 'desligada' (o site fica como antes, só com WhatsApp), 'teste' (tudo funciona, mas o pagamento é de mentira e aparece a faixa de aviso) ou 'ligada' (pagamento de verdade; precisa das chaves e do banco, ver fonte/servidor/LEIA.md). O preço aqui é o que o servidor cobra: mude aqui e em pecas.json. Depois rode python3 fonte/build.py.",
+  "modo": "teste",
+
+  "_vendedor": "A lei pede nome, CPF ou CNPJ e endereço de quem vende (Decreto 7.962/2013). Enquanto estiver vazio, o site mostra 'falta preencher' e a loja não liga de verdade.",
+  "vendedor": {
+    "nome": "",
+    "documento": "",
+    "endereco": "",
+    "email": ""
+  },
+
+  "_prazos": "Dias úteis até a peça ficar pronta para postar ou retirar. São os mesmos prazos que já estão nos anúncios da Shopee.",
+  "prazo_pronta": 1,
+  "prazo_encomenda": 3,
+
+  "_cep_origem": "De onde sai a encomenda, para o cálculo do frete. O CEP exato pode ir em segredo, no Cloudflare, com o nome LOJA_CEP.",
+  "cep_origem": "78550000",
+
+  "_entrega": "Dentro de Sinop. Preço em reais; 0 aparece como grátis.",
+  "sinop": {
+    "retirar": 0,
+    "entregar": 0
+  },
+
+  "_maximo": "Acima disso, a peça sai com desconto e o pedido vai pelo WhatsApp.",
+  "maximo_por_peca": 9,
+
+  "_caixas": "Comprimento, largura e altura em cm, e o peso da caixa vazia com o enchimento, em gramas. Da menor para a maior.",
+  "caixas": [
+    [17, 12, 4, 40],
+    [20, 15, 10, 90],
+    [20, 15, 15, 110],
+    [30, 20, 20, 200],
+    [40, 30, 30, 350]
+  ],
+
+  "_produtos": "Só peça de desenho próprio. caixa: a menor caixa em que cabe (0 é a primeira da lista). volume: cm3 que ocupa dentro da caixa, já com o enchimento. gramas: peso da peça. foto: a quadrada, para a sacola. pecas: quantas peças vão em cada opção.",
+  "produtos": {
+    "mini-jesus-com-ovelhinha": {
+      "foto": "nicho-mini-jesus",
+      "pronta": true,
+      "opcoes": {
+        "titulo": "Quantos você quer?",
+        "lista": [
+          { "id": "1", "nome": "1 peça", "preco": 15.00, "pecas": 1 },
+          { "id": "3", "nome": "Kit com 3", "preco": 34.90, "pecas": 3 },
+          { "id": "5", "nome": "Kit com 5", "preco": 49.90, "pecas": 5 }
+        ],
+        "inicial": "3"
+      },
+      "caixa": 0, "volume": 130, "gramas": 9
+    },
+    "cruz-florida-com-nome": {
+      "foto": "nicho-cruz-florida",
+      "preco": 30.00,
+      "nome": { "rotulo": "Nome gravado no pé", "maximo": 12, "liso": "Quero sem nome", "exemplo": "MARIA CLARA", "previa": "cruz" },
+      "caixa": 1, "volume": 1500, "gramas": 56
+    },
+    "suporte-de-controle-onda": {
+      "foto": "nicho-onda",
+      "preco": 35.00,
+      "nome": { "rotulo": "Nome na plaquinha", "maximo": 13, "liso": "Quero sem nome", "exemplo": "MIGUEL", "previa": "onda" },
+      "caixa": 2, "volume": 4000, "gramas": 97
+    },
+    "porta-controle-de-parede": {
+      "foto": "nicho-porta-controle",
+      "preco": 30.00,
+      "selos": {
+        "titulo": "O selo de cada lugar",
+        "lugares": ["Primeiro lugar", "Segundo lugar", "Terceiro lugar"],
+        "lista": [
+          { "id": "tv", "nome": "TV" },
+          { "id": "ar", "nome": "Ar" },
+          { "id": "som", "nome": "Som" },
+          { "id": "luz", "nome": "Luz" }
+        ],
+        "inicial": ["ar", "som", "tv"]
+      },
+      "caixa": 1, "volume": 1700, "gramas": 66
+    },
+    "estojo-com-nome": {
+      "foto": "nicho-estojo",
+      "preco": 30.00,
+      "nome": { "rotulo": "Nome na tampa", "maximo": 13, "liso": "Quero sem nome", "exemplo": "ANA LUIZA", "previa": "estojo" },
+      "caixa": 1, "volume": 900, "gramas": 70
+    }
+  }
+}

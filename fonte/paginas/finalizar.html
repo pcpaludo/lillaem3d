@@ -1,0 +1,82 @@
+<!--
+titulo: Fechar pedido | Lilla em 3D
+descricao: Escolha a entrega, preencha os seus dados e pague com Pix ou cartão.
+caminho: /finalizar/
+indexar: nao
+chamada: nao
+loja: sim
+estilo: compra
+finalizar: sim
+classe: pagina-finalizar
+-->
+<section class="container fecha" data-fechar-pedido>
+  <h1 class="fecha__titulo">Fechar pedido</h1>
+  <div class="fecha__vazia" data-vazia hidden>
+    <p>A sacola está vazia. Escolha uma peça e volte aqui.</p>
+    <a class="botao botao--primario" href="/pecas/#comprar">Ver o que comprar</a>
+  </div>
+  <div class="fecha__grade" data-cheia hidden>
+    <aside class="resumo" aria-labelledby="resumo-titulo">
+      <details class="resumo__caixa" data-resumo open>
+        <summary class="resumo__cabeca"><h2 id="resumo-titulo">Seu pedido</h2><span class="resumo__curto" data-curto></span><span class="sanfona__icone" aria-hidden="true"></span></summary>
+        <ul class="linhas" data-linhas></ul>
+        <p class="aviso-erro" role="alert" data-erro-linhas hidden></p>
+      </details>
+      <dl class="contas">
+        <div><dt>Peças</dt><dd data-pecas></dd></div>
+        <div><dt data-entrega-nome>Entrega</dt><dd data-entrega>a calcular</dd></div>
+      </dl>
+      <p class="etiqueta-total"><span>Total</span><strong data-total-geral></strong></p>
+    </aside>
+    <form class="fecha__form" id="fechar" novalidate>
+      <p class="fecha__exemplo" data-so-teste hidden><button class="botao botao--contorno botao--pequeno" type="button" data-exemplo>Preencher com dados de exemplo</button> Só aparece na loja em teste.</p>
+      <section class="passo" aria-labelledby="passo-entrega">
+        <h2 id="passo-entrega"><span class="passo__n" aria-hidden="true">1</span>Como você quer receber?</h2>
+        <div class="escolhas escolhas--duas" role="radiogroup" aria-labelledby="passo-entrega">
+          <label class="escolha"><input type="radio" name="modo" value="casa" checked><span class="escolha__caixa">{% icone caminhao %}<span><strong>Receber em casa</strong><small>Em todo o Brasil</small></span></span></label>
+          <label class="escolha"><input type="radio" name="modo" value="retirar"><span class="escolha__caixa">{% icone casa %}<span><strong>Retirar em {{cidade}}</strong><small>Combinamos o local pelo WhatsApp</small></span></span></label>
+        </div>
+        <div data-casa>
+          <div class="campos">
+            <div class="campo campo--cep">
+              <label class="campo__rotulo" for="f-cep">CEP</label>
+              <input class="campo__entrada" id="f-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" required aria-describedby="f-cep-dica">
+              <p class="campo__dica" id="f-cep-dica" data-dica="cep"><a href="https://buscacepinter.correios.com.br/" target="_blank" rel="noopener">Não sei o meu CEP</a></p>
+            </div>
+          </div>
+          <div data-opcoes aria-live="polite"></div>
+          <div class="campos" data-endereco hidden>
+            <div class="campo campo--rua"><label class="campo__rotulo" for="f-rua">Rua</label><input class="campo__entrada" id="f-rua" name="rua" type="text" autocomplete="address-line1" maxlength="120" required><p class="campo__dica" data-dica="rua"></p></div>
+            <div class="campo campo--numero"><label class="campo__rotulo" for="f-numero">Número</label><input class="campo__entrada" id="f-numero" name="numero" type="text" inputmode="numeric" autocomplete="off" maxlength="12" required><p class="campo__dica" data-dica="numero"></p></div>
+            <div class="campo"><label class="campo__rotulo" for="f-complemento">Complemento <span class="campo__opcional">(se tiver)</span></label><input class="campo__entrada" id="f-complemento" name="complemento" type="text" autocomplete="address-line2" maxlength="60"></div>
+            <div class="campo"><label class="campo__rotulo" for="f-bairro">Bairro</label><input class="campo__entrada" id="f-bairro" name="bairro" type="text" autocomplete="address-level3" maxlength="80" required><p class="campo__dica" data-dica="bairro"></p></div>
+            <div class="campo campo--cidade"><label class="campo__rotulo" for="f-cidade">Cidade</label><input class="campo__entrada" id="f-cidade" name="cidade" type="text" autocomplete="address-level2" maxlength="80" required><p class="campo__dica" data-dica="cidade"></p></div>
+          </div>
+        </div>
+        <p class="fecha__retirada" data-retirada hidden></p>
+      </section>
+      <section class="passo" aria-labelledby="passo-dados">
+        <h2 id="passo-dados"><span class="passo__n" aria-hidden="true">2</span>Seus dados</h2>
+        <div class="campos">
+          <div class="campo campo--todo"><label class="campo__rotulo" for="f-nome">Nome e sobrenome</label><input class="campo__entrada" id="f-nome" name="nome" type="text" autocomplete="name" maxlength="90" required><p class="campo__dica" data-dica="nome"></p></div>
+          <div class="campo"><label class="campo__rotulo" for="f-telefone">WhatsApp</label><input class="campo__entrada" id="f-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(66) 99999-9999" required><p class="campo__dica" data-dica="telefone" data-normal="Para combinar a entrega e avisar do envio.">Para combinar a entrega e avisar do envio.</p></div>
+          <div class="campo"><label class="campo__rotulo" for="f-email">E-mail</label><input class="campo__entrada" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required><p class="campo__dica" data-dica="email" data-normal="O Mercado Pago manda o comprovante para ele.">O Mercado Pago manda o comprovante para ele.</p></div>
+          <div class="campo" data-cpf hidden><label class="campo__rotulo" for="f-cpf">CPF</label><input class="campo__entrada" id="f-cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14"><p class="campo__dica" data-dica="cpf" data-normal="Os Correios pedem na etiqueta.">Os Correios pedem na etiqueta.</p></div>
+        </div>
+      </section>
+      <section class="passo" aria-labelledby="passo-pagar">
+        <h2 id="passo-pagar"><span class="passo__n" aria-hidden="true">3</span>Como você quer pagar?</h2>
+        <div class="escolhas" role="radiogroup" aria-labelledby="passo-pagar">
+          <label class="escolha"><input type="radio" name="pagamento" value="pix" checked><span class="escolha__caixa">{% icone qr %}<span><strong>Pix</strong><small>Cai na hora. O código aparece aqui mesmo.</small></span></span></label>
+          <label class="escolha"><input type="radio" name="pagamento" value="cartao"><span class="escolha__caixa">{% icone cartao %}<span><strong>Cartão</strong><small>Na página do Mercado Pago. As parcelas aparecem lá.</small></span></span></label>
+        </div>
+        <details class="pedido__mais"><summary>Quer deixar um recado?<span class="sanfona__icone" aria-hidden="true"></span></summary><div class="pedido__extras pedido__extras--um"><div class="campo"><label class="sr" for="f-recado">Recado</label><textarea class="campo__entrada" id="f-recado" name="recado" rows="3" maxlength="300" placeholder="Ex.: é presente, não coloque o preço"></textarea></div></div></details>
+      </section>
+      <p class="fecha__nomes" data-nomes hidden></p>
+      <p class="aviso-erro" role="alert" data-erro hidden></p>
+      <button class="botao botao--primario botao--largo fecha__pagar" type="submit"><span data-pagar>Pagar</span></button>
+      <p class="fecha__acordo">{% icone cadeado %}<span>Ao pagar, você concorda com as regras de <a href="/entrega-e-prazos/" target="_blank">entrega</a>, <a href="/trocas-e-devolucoes/" target="_blank">trocas</a> e <a href="/privacidade/" target="_blank">privacidade</a>. O número do cartão não passa pelo nosso site.</span></p>
+      <p class="fecha__zap"><a class="link-forte" data-zap href="{{wa_padrao}}">Prefiro fechar pelo WhatsApp</a></p>
+    </form>
+  </div>
+</section>

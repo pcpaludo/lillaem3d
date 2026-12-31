@@ -1,0 +1,149 @@
+/* ==================== loja: entra junto com o estilo geral quando a loja está em teste ou ligada */
+
+@font-face { font-family: "Letra cruz"; src: url(/fonts/letra-cruz.woff2) format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Letra placa"; src: url(/fonts/letra-placa.woff2) format("woff2"); font-weight: 700; font-display: block; }
+
+.faixa-teste { padding: 9px var(--margem); background: #FFE3A3; color: #3A2410; font-size: .9375rem; line-height: 1.35; text-align: center; }
+.faixa-teste a { display: inline-block; padding-block: 3px; color: inherit; font-weight: 600; }
+.falta { padding: 1px 6px; border-radius: 5px; background: #FFE3A3; color: #3A2410; }
+
+/* a sacola no topo: no celular só aparece quando tem coisa dentro, e aí o WhatsApp vira só o ícone */
+.topo__sacola { position: relative; flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--vinho); cursor: pointer; }
+.topo__sacola:hover { background: rgba(255, 255, 255, .38); }
+.topo__sacola svg { width: 27px; height: 27px; }
+.topo__conta { position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--vinho); color: #fff; font-size: .8125rem; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: lining-nums tabular-nums; box-shadow: 0 0 0 2px var(--lilas); }
+.topo__sacola[data-n="0"] .topo__conta { display: none; }
+.topo--noite .topo__sacola { color: #fff; }
+.topo--noite .topo__sacola:hover { background: rgba(255, 255, 255, .12); }
+.topo--noite .topo__conta { background: var(--lilas); color: var(--vinho-fundo); box-shadow: 0 0 0 2px #320D21; }
+.topo--noite.aberto .topo__sacola { color: var(--vinho); }
+@media (max-width: 999px) {
+  .topo__sacola[data-n="0"] { display: none !important; }
+  .topo__sacola { margin-right: -6px; }
+}
+@media (max-width: 479px) {
+  .tem-sacola .topo__cta { width: 46px; padding: 0; }
+  .tem-sacola .topo__cta span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+/* ---------- pedaços que se repetem na compra */
+button.botao--contorno { background: transparent; }
+button.botao--contorno:hover { background: var(--vinho); }
+.qtd { flex: none; display: inline-flex; align-items: center; height: 52px; border: 2px solid var(--linha-campo); border-radius: 14px; background: #fff; color: var(--vinho); }
+.qtd button { display: grid; place-items: center; width: 44px; height: 100%; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; touch-action: manipulation; }
+.qtd button:hover:not(:disabled) { background: var(--bruma); }
+.qtd button:disabled { opacity: .35; cursor: default; }
+.qtd svg { width: 20px; height: 20px; }
+.qtd output { min-width: 26px; font-weight: 700; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
+.qtd--pequena { height: 40px; border-width: 1.5px; border-color: var(--linha-forte); border-radius: 11px; }
+.qtd--pequena button { width: 40px; }
+.qtd--pequena svg { width: 18px; height: 18px; }
+
+.aviso-erro { padding: 12px 14px; border-radius: 12px; background: #FBE4E0; color: #7A1E12; font-weight: 500; line-height: 1.4; }
+.aviso-erro a { color: inherit; font-weight: 700; }
+
+.campo__cima { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.campo__conta { color: var(--suave); font-size: .9375rem; font-variant-numeric: lining-nums tabular-nums; }
+.campo__entrada--nome { text-transform: uppercase; font-weight: 600; letter-spacing: .02em; }
+.campo__entrada--nome::placeholder { font-weight: 400; }
+.campo__entrada:disabled { border-color: var(--linha-forte); background: var(--bruma); color: var(--suave); }
+.campo__entrada[aria-invalid="true"] { border-color: #A8321F; }
+.campo__dica { color: var(--suave); font-size: .9375rem; line-height: 1.4; }
+.campo__dica--erro { color: #8A2413; font-weight: 600; }
+.marca-caixa { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; width: fit-content; cursor: pointer; }
+.marca-caixa input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--vinho); cursor: pointer; }
+
+/* ---------- a página da peça que vende pelo site */
+@media (min-width: 1000px) { .pagina-compra .ficha-peca__lado { position: static; } }
+.ficha-peca__cada { color: var(--suave); font-size: 1.0625rem; font-weight: 400; }
+.compra { display: grid; gap: 20px; margin-top: 24px; scroll-margin-top: 84px; }
+.compra__fechar { display: flex; gap: 10px; }
+.compra__fechar .botao { flex: 1; justify-content: space-between; min-width: 0; font-size: 1.125rem; }
+.compra__total { font-variant-numeric: lining-nums; white-space: nowrap; }
+.compra .botao--largo { margin-top: -8px; }
+.compra__zap { margin-top: 18px; }
+.compra__zap a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.previa-nome { position: relative; overflow: hidden; border-radius: 16px; background: var(--bruma); }
+.previa-nome img { width: 100%; }
+.previa-nome canvas { position: absolute; top: 0; left: 0; width: 100%; height: auto; pointer-events: none; }
+.previa-nome figcaption { padding: 8px 12px 9px; background: var(--bruma); color: var(--suave); font-size: .875rem; line-height: 1.3; }
+
+.kits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kit { position: relative; }
+.kit input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kit__caixa { display: grid; gap: 2px; align-content: center; min-height: 68px; padding: 9px 12px; border: 2px solid var(--linha-campo); border-radius: 12px; line-height: 1.25; transition: background-color .15s, color .15s, border-color .15s; }
+.kit__preco { font-weight: 700; font-variant-numeric: lining-nums; }
+.kit input:checked + .kit__caixa { border-color: var(--vinho); background: var(--vinho); color: #fff; }
+.kit input:focus-visible + .kit__caixa { box-shadow: var(--foco); }
+
+/* os três lugares do porta-controle, com o selo roxo de cada um */
+.selos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.selo { display: grid; justify-items: center; gap: 10px; padding: 14px 10px 10px; border-radius: 14px; background: var(--bruma); }
+.selo__disco { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #4A2779; color: #fff; box-shadow: 0 2px 5px rgba(42, 10, 26, .28); }
+.selo__disco svg { width: 30px; height: 30px; }
+.selo select { min-height: 46px; padding: 8px 10px; background-color: #fff; text-align-last: center; }
+
+.calcula { display: grid; gap: 8px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--linha-forte); }
+.calcula__linha { display: flex; gap: 8px; }
+.calcula__linha .campo__entrada { flex: 1; min-width: 0; min-height: 46px; }
+.calcula__lugar { margin-top: 6px; color: var(--suave); font-size: .9375rem; }
+.calcula__lista li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linha); line-height: 1.35; }
+.calcula__lista li > strong { flex: none; color: var(--vinho); font-variant-numeric: lining-nums; }
+.calcula__exemplo, .calcula__espera { margin-top: 6px; color: var(--suave); font-size: .9375rem; }
+.ficha-peca__detalhe { margin-top: 14px; padding-top: 20px; border-top: 1px solid var(--linha-forte); }
+
+.peca__vende { display: inline-flex; align-items: center; gap: 6px; color: var(--lilas-forte); font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+.peca__vende svg { flex: none; width: 17px; height: 17px; }
+
+/* ---------- a gaveta da sacola */
+.sem-rolar { overflow: hidden; }
+.sacola { position: fixed; inset: 0 0 0 auto; width: min(440px, 100vw); max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--papel); color: var(--texto); box-shadow: -30px 0 60px -20px rgba(42, 10, 26, .5); }
+.sacola::backdrop { background: rgba(42, 10, 26, .5); }
+.sacola[open] { animation: sacola-entra .26s cubic-bezier(.2, .8, .2, 1); }
+@keyframes sacola-entra { from { transform: translateX(60px); opacity: 0; } }
+.sacola__caixa { display: flex; flex-direction: column; height: 100%; }
+.sacola__topo { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 66px; padding: 8px 10px 8px 20px; background: var(--lilas); }
+.sacola__topo h2 { font-size: 1.5rem; }
+.sacola__fechar { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--vinho); cursor: pointer; }
+.sacola__fechar svg { width: 26px; height: 26px; }
+.sacola__corpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 12px; }
+.sacola__novo { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--bruma); color: var(--vinho); font-weight: 600; }
+.sacola__corpo .aviso-erro { margin-top: 12px; }
+.sacola__pe { flex: none; display: grid; gap: 10px; padding: 16px 20px calc(18px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 0 var(--linha); }
+.sacola__total { display: flex; align-items: baseline; justify-content: space-between; font-weight: 600; }
+.sacola__total strong { color: var(--vinho); font-family: var(--serif); font-size: 1.6rem; font-variant-numeric: lining-nums; }
+.sacola__nota { margin-top: -8px; color: var(--suave); font-size: .9375rem; }
+.sacola__vazia { position: absolute; inset: 66px 0 0; display: grid; align-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; }
+
+.linha { display: flex; gap: 14px; padding: 16px 0; }
+.linha + .linha { border-top: 1px solid var(--linha); }
+.linha__foto { flex: none; }
+.linha__foto img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; background: var(--lilas); }
+.linha__meio { flex: 1; min-width: 0; }
+.linha__nome { display: block; color: var(--vinho); font-weight: 600; line-height: 1.28; text-decoration: none; }
+.linha__nome:hover { text-decoration: underline; }
+.linha__escolha { display: block; margin-top: 2px; color: var(--suave); font-size: .9375rem; line-height: 1.35; overflow-wrap: anywhere; }
+.linha__pe { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.linha__preco { color: var(--vinho); font-size: 1.0625rem; font-variant-numeric: lining-nums; }
+
+/* ---------- entrega, trocas e privacidade */
+.texto-corrido { max-width: 68ch; }
+.texto-corrido h2 { margin-top: 38px; font-size: clamp(1.4rem, 1.2rem + .9vw, 1.8rem); }
+.texto-corrido h2:first-child { margin-top: 0; }
+.texto-corrido p, .texto-corrido ul, .texto-corrido ol { margin-top: 12px; }
+.texto-corrido ul li, .texto-corrido ol li { position: relative; padding: 5px 0 5px 24px; }
+.texto-corrido ul li::before { content: ""; position: absolute; left: 4px; top: 1.05em; width: 8px; height: 8px; border-radius: 50%; background: var(--lilas-meio); }
+.texto-corrido ol { counter-reset: passo; }
+.texto-corrido ol li { counter-increment: passo; padding-left: 34px; }
+.texto-corrido ol li::before { content: counter(passo) "."; position: absolute; left: 4px; color: var(--lilas-forte); font-weight: 700; font-variant-numeric: lining-nums; }
+.quem-vende { display: grid; gap: 10px; margin-top: 16px; padding: 18px 20px; border-radius: 16px; background: var(--bruma); }
+.quem-vende div { display: grid; gap: 1px; }
+.quem-vende dt { color: var(--suave); font-size: .9375rem; }
+.quem-vende dd { font-weight: 600; overflow-wrap: anywhere; }
+
+.rodape__loja { padding-top: 12px; border-top: 1px solid rgba(233, 221, 238, .2); }
+@media (min-width: 900px) { .rodape__loja { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 28px; } }
+
+.estante-loja { display: flex; gap: 10px; align-items: flex-start; padding: 2px 2px 12px; color: var(--vinho); font-size: .9375rem; font-weight: 500; line-height: 1.4; }
+.estante-loja svg { flex: none; width: 20px; height: 20px; color: var(--lilas-forte); }
