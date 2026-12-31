@@ -10,7 +10,7 @@
   const RASCUNHO = 'lilla-rascunho';
   let cotacao = null, escolha = '', vez = 0, enviando = false, cepCotado = '';
   /* finalizar-presente.js entra por aqui: o desconto do cupom, o que vai a mais no pedido e o que volta se a página recarregar */
-  const X = (L.fechar = { desconto: () => 0, texto: () => '', corpo: [], antes: [], rascunho: [], voltar: [], erros: {}, form, caixa, opcao: () => opcao(), repintar: () => pintarResumo(), rascunhar: () => rascunhar() });
+  const X = (L.fechar = { desconto: () => 0, texto: () => '', corpo: [], antes: [], feito: [], rascunho: [], erros: {}, form, caixa, opcao: () => opcao(), repintar: () => pintarResumo(), rascunhar: () => rascunhar() });
 
   const guardar = (k, v) => { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (x) { /* sem memória: só não lembra */ } };
   const lembrar = (k) => { try { return sessionStorage.getItem(k); } catch (x) { return null; } };
@@ -33,7 +33,7 @@
     $('[data-linha-desconto]').hidden = !desconto;
     $('[data-desconto]').textContent = desconto ? '- ' + reais(desconto) : '';
     $('[data-total-geral]').textContent = reais(total);
-    $('[data-curto]').textContent = n + (n === 1 ? ' item, ' : ' itens, ') + reais(total);
+    $('[data-curto]').textContent = n + (n === 1 ? ' item' : ' itens');
     rotulo.textContent = o ? 'Pagar ' + reais(total) + (f.pagamento.value === 'pix' ? ' com Pix' : ' com cartão') : 'Pagar';
     $('[data-zap]').href = L.zap(sacola.mensagem(v) + (o ? '\nEntrega: ' + o.nome + (cotacao && !retirar() ? ', CEP ' + L.mascaraCep(cotacao.lugar.cep) : '') : '') + X.texto());
     const fotos = v.slice(0, 4).map((x) => '<img src="' + L.PRODUTOS[x.slug].foto + '" alt="" width="40" height="40">').join('') + (v.length > 4 ? '<b>+' + (v.length - 4) + '</b>' : '');
@@ -45,13 +45,14 @@
   function pintarNomes(v) {
     const com = v.filter((x) => x.nome);
     $('[data-nomes]').hidden = !com.length;
-    $('[data-nomes]').innerHTML = com.length ? '<h2>' + (com.length > 1 ? 'Confira os nomes, letra por letra' : 'Confira o nome, letra por letra') + '</h2><ul>' + com.map((x) => '<li><img src="' + L.PRODUTOS[x.slug].foto + '" alt="" width="56" height="56"><p><span>' + e(L.PRODUTOS[x.slug].nome) + (x.qtd > 1 ? ', ' + x.qtd + ' peças' : '') + '</span><strong>' + e(x.nome) + '</strong></p></li>').join('') + '</ul><p>Gravamos do jeito que está aqui. Se errou, tire a peça da sacola e escolha de novo.</p>' : '';
+    $('[data-nomes]').innerHTML = com.length ? '<h2>' + (com.length > 1 ? 'Confira os nomes, letra por letra' : 'Confira o nome, letra por letra') + '</h2><ul>' + com.map((x) => '<li><img src="' + L.PRODUTOS[x.slug].foto + '" alt="" width="56" height="56"><p><span>' + e(L.PRODUTOS[x.slug].nome) + (x.qtd > 1 ? ', ' + x.qtd + ' peças' : '') + '</span><strong>' + e(x.nome) + '</strong></p></li>').join('') + '</ul><p>Gravamos do jeito que está aqui. Se errou, tire a peça da sacola e escolha de novo. <button class="botao-texto" type="button" data-ver-sacola>Abrir a sacola</button></p>' : '';
   }
+  $('[data-nomes]').addEventListener('click', (ev) => { if (ev.target.closest('[data-ver-sacola]')) L.abrirGaveta(); });
 
   /** O que acontece depois de pagar, conforme a entrega escolhida. */
   function pintarDepois(v, o) {
     const pronta = v.every((x) => L.PRODUTOS[x.slug].pronta), dias = L.uteis(pronta ? DADOS.prazo.pronta : DADOS.prazo.encomenda), so = sacola.contar(v) === 1;
-    const passos = ['Abrimos a página do seu pedido. É por ela que você acompanha.', (pronta ? 'Separamos ' : 'Fazemos ') + (so ? 'a peça' : 'as peças') + ' em até ' + dias + '.',
+    const passos = ['A página do seu pedido mostra que o pagamento caiu. É por ela que você acompanha.', (pronta ? 'Separamos ' : 'Fazemos ') + (so ? 'a peça' : 'as peças') + ' em até ' + dias + '.',
       retirar() ? 'Chamamos no WhatsApp para combinar a retirada.' : !o ? 'Enviamos para o seu endereço.' : o.tipo === 'correios' ? 'Postamos nos Correios, e o código de rastreio aparece na página do pedido.' : 'Combinamos a entrega no WhatsApp.'];
     const html = passos.map((t) => '<li>' + t + '</li>').join('');
     if ($('[data-depois]').innerHTML !== html) $('[data-depois]').innerHTML = html;
@@ -181,6 +182,7 @@
     const ruins = Object.keys(REGRAS).filter((n) => !conferir(n));
     if (ruins.length) { const alvo = f[ruins[0]]; alvo.scrollIntoView({ block: 'center', behavior: 'smooth' }); alvo.focus({ preventScroll: true }); falhar(ruins.length === 1 ? 'Falta acertar um campo.' : 'Falta acertar ' + ruins.length + ' campos.'); return; }
     for (const antes of X.antes) { const texto = await antes(); if (texto) { falhar(texto); return; } }
+    if (enviando) return;
     const o = opcao(), v = sacola.ler();
     if (!o) { falhar('Escolha como quer receber.'); f.cep.focus(); return; }
     const corpo = {
@@ -198,6 +200,8 @@
       L.memoria.por('lilla-pedidos', JSON.stringify([{ p: d.numero, c: d.chave, quando: d.pedido.criado }].concat(meus.filter((m) => m.p !== d.numero)).slice(0, 8)));
       guardar('lilla-semente', null);
       sacola.limpar();
+      /* recado e presente são deste pedido: o próximo começa sem eles */
+      f.recado.value = ''; X.feito.forEach((fazer) => fazer()); rascunhar();
       const link = d.pedido.pagamento.meio === 'cartao' && d.pedido.pagamento.link;
       location.replace(link || '/pedido/?p=' + d.numero + '&c=' + encodeURIComponent(d.chave));
     } catch (x) {

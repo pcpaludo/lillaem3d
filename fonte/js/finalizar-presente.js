@@ -15,7 +15,7 @@
     fala.textContent = MAX - n <= 20 && n ? 'Faltam ' + (MAX - n) + ' letras.' : '';
   }
   function abrir() { quadro.hidden = !marca.checked; }
-  marca.addEventListener('change', () => { abrir(); if (marca.checked) recado.focus({ preventScroll: true }); X.repintar(); });
+  marca.addEventListener('change', () => { abrir(); X.repintar(); });
   recado.addEventListener('input', contar);
   recado.addEventListener('change', X.repintar);
   if (lembrado.presente) marca.checked = true;
@@ -24,6 +24,8 @@
   X.rascunho.push((v) => { v.presente = marca.checked; v.mensagem = recado.value; v.cupom = cupom ? cupom.codigo : ''; });
   X.corpo.push((corpo) => { if (marca.checked) corpo.presente = { sim: true, mensagem: mensagem() }; if (cupom) corpo.cupom = cupom.codigo; });
   X.texto = () => (marca.checked ? '\nÉ presente.' + (mensagem() ? ' No cartão: "' + mensagem() + '"' : '') : '') + (cupom ? '\nCupom: ' + cupom.codigo : '');
+
+  X.feito.push(() => { marca.checked = false; recado.value = ''; cupom = null; });
 
   /* ---------- cupom: quem diz se vale e quanto desconta é o servidor */
   const bloco = $('[data-cupom]'), pedir = $('[data-cupom-form]'), campo = pedir.elements.cupom, botao = pedir.querySelector('button'), aviso = $('[data-cupom-aviso]');

@@ -12,7 +12,8 @@ const mesDeSinop = (iso) => new Date(new Date(iso) - 144e5).toISOString().slice(
 const slugOk = (s) => typeof s === 'string' && /^[a-z0-9-]{2,80}$/.test(s);
 
 function primeiroNome(p) {
-  const n = limpar(p.cliente.nome, 90).split(' ')[0].slice(0, 24);
+  let n = limpar(p.cliente.nome, 90).split(' ')[0].slice(0, 24);
+  if (n.length > 2 && n === n.toLocaleUpperCase('pt-BR')) n = n.toLocaleLowerCase('pt-BR');
   return n ? n.charAt(0).toLocaleUpperCase('pt-BR') + n.slice(1) : 'Cliente';
 }
 
@@ -25,7 +26,7 @@ function podeAvaliar(p) {
 }
 
 /** O que a pessoa vê da avaliação que ela mesma escreveu. */
-const minha = (a) => (a ? { nota: a.nota, texto: a.texto, situacao: a.situacao === 'recusada' ? 'recusada' : a.situacao, resposta: a.situacao === 'aprovada' ? a.resposta : '' } : null);
+const minha = (a) => (a ? { nota: a.nota, texto: a.texto, situacao: a.situacao, resposta: a.situacao === 'aprovada' ? a.resposta : '' } : null);
 
 /** O que todo mundo vê: primeiro nome e mês. Nem número do pedido, nem dia. */
 const publica = (a) => ({ nome: a.nome, mes: mesDeSinop(a.criado), nota: a.nota, texto: a.texto, resposta: a.resposta || '' });

@@ -24,13 +24,13 @@
     const quantas = d.total + (d.total === 1 ? ' avaliação' : ' avaliações'), media = String(d.media).replace('.', ',');
     const s = doc.createElement('section');
     s.className = 'secao avaliacoes'; s.id = 'avaliacoes'; s.setAttribute('aria-labelledby', 'avaliacoes-titulo');
-    s.innerHTML = '<div class="container"><div class="avaliacoes__cabeca"><h2 class="titulo-secao titulo-secao--menor" id="avaliacoes-titulo" tabindex="-1">Quem comprou avaliou</h2><p class="avaliacoes__media">' + estrelas(d.media) + '<strong>' + media + '</strong><span>de 5, ' + quantas + '</span></p></div>'
+    s.innerHTML = '<div class="container"><div class="avaliacoes__cabeca"><h2 class="titulo-secao titulo-secao--menor" id="avaliacoes-titulo" tabindex="-1">Quem comprou avaliou</h2><p class="avaliacoes__media">' + estrelas(d.media) + '<strong>' + media + '</strong><span>de 5, em ' + quantas + '</span></p></div>'
       + '<ul class="avaliacoes__lista">' + d.lista.map(item).join('') + '</ul><p class="avaliacoes__mais"' + (d.mais ? '' : ' hidden') + '><button class="botao botao--contorno" type="button">Ver mais avaliações</button></p></div>';
     ficha.after(s);
     if (preco) {
       const p = doc.createElement('p');
       p.className = 'nota-peca';
-      p.innerHTML = '<a href="#avaliacoes">' + estrelas(d.media) + '<span>' + media + ', ' + quantas + '</span></a>';
+      p.innerHTML = '<a href="#avaliacoes">' + estrelas(d.media) + '<span>' + media + ' de 5, em ' + quantas + '</span></a>';
       preco.after(p);
     }
     const lista = s.querySelector('ul'), mais = s.querySelector('.avaliacoes__mais'), b = mais.querySelector('button');
@@ -46,5 +46,6 @@
       } catch (x) { b.textContent = 'Não carregou. Tentar de novo'; } finally { b.disabled = false; }
     });
   }
-  buscar();
+  /* depois do que importa para comprar */
+  if (window.requestIdleCallback) requestIdleCallback(buscar, { timeout: 2000 }); else setTimeout(buscar, 300);
 })();

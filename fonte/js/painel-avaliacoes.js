@@ -39,8 +39,11 @@
       if (!b) return;
       const ficha = b.closest('[data-id]'), acao = b.dataset.fazer;
       if (acao === 'perguntar') { const m = ficha.querySelector('.avalia__motivo'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.querySelector('button').focus(); return; }
+      const id = ficha.dataset.id, escrita = ficha.querySelector('[name="resposta"]').value, atual = dados.avaliacoes.find((a) => a.id === id);
       ficha.querySelectorAll('button').forEach((x) => { x.disabled = true; });
-      if (await mandar(ficha.dataset.id, { acao, motivo: b.dataset.motivo })) filtros.querySelector('[aria-pressed="true"]').focus(); else ficha.querySelectorAll('button').forEach((x) => { x.disabled = false; });
+      /* resposta escrita e não guardada vai junto com a publicação */
+      if (acao === 'aprovar' && atual && escrita.trim() !== atual.resposta) try { await api('painel/avaliacao', { id, acao: 'responder', resposta: escrita }); } catch (x) { falhar(x); ficha.querySelectorAll('button').forEach((y) => { y.disabled = false; }); return; }
+      if (await mandar(id, { acao, motivo: b.dataset.motivo })) filtros.querySelector('[aria-pressed="true"]').focus(); else ficha.querySelectorAll('button').forEach((x) => { x.disabled = false; });
     });
     lista.addEventListener('submit', async (ev) => {
       ev.preventDefault();
