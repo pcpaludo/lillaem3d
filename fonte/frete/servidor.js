@@ -1,6 +1,7 @@
 /* Calculadora de frete do site: GET /api/envio?cep=01310100&tamanho=p
    O preço vem na hora da SuperFrete, com a chave guardada no Cloudflare (SUPERFRETE_TOKEN). A chave nunca vai para o navegador.
-   Os tamanhos de caixa ficam em fonte/site.json (envios) e chegam aqui pelo dados.js, que o build escreve. */
+   Os tamanhos de caixa ficam em fonte/site.json (envios) e chegam aqui pelo dados.js, que o build escreve.
+   Conferido em 31/12/2026 em developers.superfrete.com: 1 PAC, 2 SEDEX, 17 Mini Envios, 3 Jadlog, 31 Loggi, 33 J&T. A SuperFrete não aceita o CEP geral da cidade (78550-000). */
 import { ENVIOS, ORIGEM, SITE } from './dados.js';
 
 const json = (d, status = 200, idade = 0) => new Response(JSON.stringify(d), {
@@ -52,7 +53,7 @@ function nomeDoEnvio(s) {
   const servico = limpar(s.name, 40), empresa = limpar(s.company?.name, 40);
   if (/^(pac|sedex)$/i.test(servico)) return servico.toUpperCase();
   if (/mini/i.test(servico)) return 'Mini Envios';
-  return empresa && !/correios/i.test(empresa) ? empresa.replace(/^JADLOG$/i, 'Jadlog').replace(/^LOGGI$/i, 'Loggi') : servico;
+  return empresa && !/correios/i.test(empresa) ? empresa.replace(/^JADLOG$/i, 'Jadlog').replace(/^LOGGI$/i, 'Loggi').replace(/^J&T.*$/i, 'J&T') : servico;
 }
 
 async function cotar(cep, tamanho, env) {
@@ -62,9 +63,9 @@ async function cotar(cep, tamanho, env) {
   if (guardado) return guardado.json();
   const r = await buscar(`${env.SUPERFRETE_API || 'https://api.superfrete.com'}/api/v0/calculator`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.SUPERFRETE_TOKEN}`, 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': `Lilla em 3D (${SITE})` },
+    headers: { Authorization: `Bearer ${env.SUPERFRETE_TOKEN}`, 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': `LillaEm3D/1.0 (${env.LOJA_EMAIL || SITE})` },
     body: JSON.stringify({
-      from: { postal_code: String(env.LOJA_CEP || '').replace(/\D/g, '') || ORIGEM }, to: { postal_code: cep }, services: '1,2,17,3,31',
+      from: { postal_code: String(env.LOJA_CEP || '').replace(/\D/g, '') || ORIGEM }, to: { postal_code: cep }, services: '1,2,17,3,31,33',
       options: { own_hand: false, receipt: false, insurance_value: 0, use_insurance_value: false },
       package: { height: altura, width: largura, length: comprimento, weight: caixa.kg },
     }),
