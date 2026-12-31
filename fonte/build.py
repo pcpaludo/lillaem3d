@@ -402,7 +402,7 @@ def acao_cartao(p):
         nomes = {s["id"]: s["nome"] for s in v["selos"]["lista"]}
         item["selos"] = v["selos"]["inicial"]
         quais = [nomes[i] for i in item["selos"]]
-        nota = f'<p class="peca__vai">Com {", ".join(quais[:-1])} e {quais[-1]}</p>'
+        nota = f'<p class="peca__vai">Selos: {", ".join(quais[:-1])} e {quais[-1]}</p>'
     dados = escape(json.dumps(item, separators=(",", ":")))
     return f'<div class="peca__acao">{nota}<button class="botao botao--cartao botao--cheio" type="button" data-por-direto="{dados}" aria-label="Pôr na sacola: {escape(p["nome"])}">{ICONES["sacola"]}Pôr na sacola</button></div>'
 
@@ -727,7 +727,7 @@ class Montador(Vitrine):
 
 
 FAIXA_TESTE = ('<aside class="faixa-teste" aria-label="Aviso"><p><strong>Loja em teste.</strong> Nenhum pedido aqui é de verdade e nada é cobrado. <a href="/painel/">Ver o painel de pedidos</a></p></aside>')
-BOTAO_SACOLA = f'<button class="topo__sacola" type="button" data-abrir-sacola data-n="0" aria-label="Abrir a sacola" hidden>{ICONES["sacola"]}<span class="topo__conta" data-conta aria-hidden="true">0</span></button>'
+BOTAO_SACOLA = f'<button class="topo__sacola" type="button" data-abrir-sacola data-n="0" aria-label="Abrir a sacola" hidden>{ICONES["sacola"]}<span class="topo__sacola-nome">Sacola</span><span class="topo__conta" data-conta aria-hidden="true">0</span></button>'
 RODAPE_LOJA = ('<ul class="rodape__links rodape__loja" aria-label="Sobre a compra"><li><a href="/pedido/">Acompanhar pedido</a></li><li><a href="/entrega-e-prazos/">Entrega e prazos</a></li>'
                '<li><a href="/trocas-e-devolucoes/">Trocas e devoluções</a></li><li><a href="/privacidade/">Privacidade</a></li></ul>')
 

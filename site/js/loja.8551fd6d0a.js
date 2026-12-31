@@ -403,6 +403,7 @@ plana.hidden = !emLinha || !ficam.length;
 nada.hidden = ficam.length > 0;
 if (!ficam.length) nada.querySelector('a').href = L.zap('Olá! Procurei no site e não achei: ' + estado.busca + '. Vocês fazem?');
 limpar.hidden = !achou;
+doc.querySelectorAll('.topo-prateleiras a[href^="/pecas/#"]').forEach((a) => { if (a.hash === '#' + estado.grupo) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
 contador.textContent = conta(ficam.length);
 ordem.value = estado.ordem;
 if (gravar) {
@@ -416,7 +417,7 @@ filtros.hidden = barra.hidden = false;
 filtros.addEventListener('click', (ev) => { const b = ev.target.closest('[data-filtro]'); if (b) { estado.grupo = b.dataset.filtro; arrumar(true); } });
 ordem.addEventListener('change', () => { estado.ordem = ordem.value; arrumar(true); });
 limpar.addEventListener('click', () => { estado.busca = ''; const c = doc.getElementById('busca-campo'); if (c) c.value = ''; arrumar(true); ordem.focus({ preventScroll: true }); });
-window.addEventListener('hashchange', () => { doEndereco(); arrumar(); });
+window.addEventListener('hashchange', () => { doEndereco(); arrumar(); if (filtros.getBoundingClientRect().top < 62) filtros.scrollIntoView({ block: 'start' }); });
 doEndereco();
 if (estado.busca) { const c = doc.getElementById('busca-campo'); if (c) c.value = estado.busca; }
 arrumar();
