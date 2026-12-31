@@ -402,6 +402,79 @@ def vendedor(campo):
     return escape(v) if v else f'<mark class="falta">falta preencher: {nomes[campo]}</mark>'
 
 
+# ---------------------------------------------------------------- vitrine da loja aberta (fonte/js/loja-vitrine.js e fonte/css/loja-vitrine.css)
+
+def falta_escolher(v):
+    """O que a pessoa decide antes de pôr na sacola. Vazio: a peça vai direto do cartão, como na foto."""
+    return "nome" if v.get("nome") else "kit" if v.get("opcoes") else ""
+
+
+def preco_cartao(p):
+    """O preço que aparece no cartão, em centavos, para ordenar a estante. Peça sem preço fica no fim."""
+    if p.get("exemplo"):
+        return ""
+    return faixa_vaso()[0] * 100 if p["slug"] == "vaso" else centavos(p["preco"]) if p.get("preco") else tabela_chaveiro()[0][1] * 100 if p.get("tabela") else ""
+
+
+def acao_cartao(p):
+    """O botão do cartão da peça que vende pelo site: vai direto para a sacola ou leva à escolha."""
+    v = VENDE.get(p["slug"])
+    if not v:
+        return ""
+    falta = falta_escolher(v)
+    if falta:
+        return f'<div class="peca__acao"><a class="botao botao--cartao" href="{endereco(p)}#comprar" aria-label="Escolher o {falta}: {escape(p["nome"])}">Escolher o {falta}</a></div>'
+    item, nota = {"slug": p["slug"]}, ""
+    if v.get("selos"):
+        nomes = {s["id"]: s["nome"] for s in v["selos"]["lista"]}
+        item["selos"] = v["selos"]["inicial"]
+        quais = [nomes[i] for i in item["selos"]]
+        nota = f'<p class="peca__vai">Selos: {", ".join(quais[:-1])} e {quais[-1]}</p>'
+    dados = escape(json.dumps(item, separators=(",", ":")))
+    return f'<div class="peca__acao">{nota}<button class="botao botao--cartao botao--cheio" type="button" data-por-direto="{dados}" aria-label="Pôr na sacola: {escape(p["nome"])}">{ICONES["sacola"]}Pôr na sacola</button></div>'
+
+
+def indice_busca(fotos):
+    """O que a busca do topo conhece: só as peças publicadas, com nome, preço, foto pequena e as palavras do texto."""
+    saida = []
+    for p in PECAS:
+        g = GRUPOS[p["grupo"]]
+        palavras = re.findall(r"[a-z0-9]{3,}", sem_acento(re.sub(r"<[^>]+>", " ", " ".join((p["nome"], p["curto"], g["nome"], g["titulo"], p["texto"])))))
+        saida.append({"s": p["slug"], "nome": p["nome"], "preco": re.sub(r"<[^>]+>", "", preco_html(p)), "foto": fotos.miniatura(p["fotos"][0]["arquivo"]), "url": endereco(p), "tem": " ".join(dict.fromkeys(palavras))})
+    return saida
+
+
+class Vitrine:
+    """As partes da loja aberta que as páginas chamam com {% loja_... %}. O Montador herda daqui."""
+
+    def loja_balcao(self):
+        """A primeira tela: cada peça que se compra na hora no seu vão, com etiqueta de preço e botão."""
+        saida = []
+        for i, slug in enumerate(VENDE):
+            p = POR_SLUG[slug]
+            saida.append(f'<li class="nicho nicho--loja"><a class="nicho__link" href="{endereco(p)}"><span class="nicho__vao">'
+                         + self.fotos.tag(VENDE[slug]["foto"], p["fotos"][0]["alt"], "(min-width: 1000px) 190px, (min-width: 700px) 30vw, 45vw", "nicho__foto", i < 2, 540)
+                         + f'</span><span class="nicho__etiqueta"><span class="nicho__nome">{p["curto"]}</span><span class="nicho__preco">{p.get("preco_texto") or reais(p["preco"])}</span></span></a>{acao_cartao(p)}</li>')
+        return "\n".join(saida)
+
+    def loja_menu(self):
+        """As prateleiras no topo e no menu do celular."""
+        return '<li><a href="/pecas/#comprar">Compra na hora</a></li>' + "".join(f'<li><a href="/pecas/#{g}">{v["nome"]}</a></li>' for g, v in GRUPOS.items() if self.do_grupo(g))
+
+    def loja_nomes(self):
+        """As peças com nome gravado, juntas: a pessoa escreve uma vez e vê o nome em todas (fonte/js/nome.js pinta)."""
+        saida = []
+        for slug, v in VENDE.items():
+            if not v.get("nome"):
+                continue
+            p, c = POR_SLUG[slug], v["nome"]
+            dados = escape(json.dumps({"peca": c["previa"], **PREVIAS[c["previa"]]}, ensure_ascii=False, separators=(",", ":")))
+            saida.append(f'<li class="grava"><figure class="previa-nome" data-previa="{dados}">' + self.fotos.tag(f'previa-nome-{c["previa"]}', "", "(min-width: 900px) 380px, 92vw")
+                         + f'<canvas aria-hidden="true"></canvas></figure><div class="grava__etiqueta"><h3 class="grava__nome">{p["nome"]}</h3><span class="preco">{reais(v["preco"])}</span></div>'
+                         f'<a class="botao botao--cartao" href="{endereco(p)}#comprar" aria-label="Escolher: {escape(p["nome"])}">Escolher</a></li>')
+        return "\n".join(saida)
+
+
 # ---------------------------------------------------------------- modelos
 
 def msg_peca(p):
@@ -449,7 +522,7 @@ def fatos_peca(p):
     return "\n".join(f"<li>{ICONES[i]}<span>{t}</span></li>" for i, t in filter(None, linhas))
 
 
-class Montador:
+class Montador(Vitrine):
     def __init__(self, fotos, simulador):
         self.fotos = fotos
         self.simulador = simulador
@@ -485,10 +558,11 @@ class Montador:
     def cartao(self, p, tam="(min-width: 1100px) 280px, (min-width: 700px) 30vw, 45vw", titulo="h3"):
         f = p["fotos"][0]
         vende = p["slug"] in VENDE
-        return (f'<li class="peca" data-grupo="{p["grupo"]}"{" data-vende" if vende else ""}><a class="peca__link" href="{endereco(p)}">'
+        ordem = f' data-slug="{p["slug"]}" data-valor="{preco_cartao(p)}" data-novo="{p.get("novo", "")}"' if ABERTA else ""
+        return (f'<li class="peca" data-grupo="{p["grupo"]}"{" data-vende" if vende else ""}{ordem}><a class="peca__link" href="{endereco(p)}">'
                 + self.fotos.tag(f["arquivo"], f["alt"], tam, "peca__foto", False, 1080)
                 + ('<span class="peca__nova">Nova</span>' if nova(p) else "")
-                + f'<div class="peca__etiqueta"><{titulo} class="peca__nome">{p["nome"]}</{titulo}>{preco_html(p)}{f'<span class="peca__vende">{ICONES["sacola"]}Compra no site</span>' if vende else ""}</div></a></li>')
+                + f'<div class="peca__etiqueta"><{titulo} class="peca__nome">{p["nome"]}</{titulo}>{preco_html(p)}</div></a>{acao_cartao(p)}</li>')
 
     def cartoes(self, quais, titulo="h3"):
         if quais == "todas":
@@ -515,7 +589,7 @@ class Montador:
             f'<ul class="grade-pecas">{self.cartoes(g, "h3")}{vaga}</ul></section>' for g, v in GRUPOS.items() if self.do_grupo(g))
 
     def filtros(self):
-        return '<button type="button" class="filtro" data-filtro="" aria-pressed="true">Todas</button>' + ('<button type="button" class="filtro" data-filtro="comprar" aria-pressed="false">Compra no site</button>' if VENDE else "") + "".join(
+        return '<button type="button" class="filtro" data-filtro="" aria-pressed="true">Todas</button>' + ('<button type="button" class="filtro" data-filtro="comprar" aria-pressed="false">Compra na hora</button>' if VENDE else "") + "".join(
             f'<button type="button" class="filtro" data-filtro="{g}" aria-pressed="false">{v["nome"]}</button>' for g, v in GRUPOS.items() if self.do_grupo(g))
 
     def tipos(self, args):
@@ -604,6 +678,8 @@ class Montador:
             return self.foto(shlex.split(resto))
         if nome == "nicho":
             return self.nicho(shlex.split(resto))
+        if nome in ("loja_balcao", "loja_menu", "loja_nomes"):
+            return getattr(self, nome)()
         if nome == "pecas":
             args = resto.split()
             return self.cartoes(args[0] if args else "todas", args[1] if len(args) > 1 else "h3")
@@ -682,7 +758,7 @@ class Montador:
 
 
 FAIXA_TESTE = ('<aside class="faixa-teste" aria-label="Aviso"><p><strong>Loja em teste.</strong> Nenhum pedido aqui é de verdade e nada é cobrado. <a href="/painel/">Ver o painel de pedidos</a></p></aside>')
-BOTAO_SACOLA = f'<button class="topo__sacola" type="button" data-abrir-sacola data-n="0" aria-label="Abrir a sacola" hidden>{ICONES["sacola"]}<span class="topo__conta" data-conta aria-hidden="true">0</span></button>'
+BOTAO_SACOLA = f'<button class="topo__sacola" type="button" data-abrir-sacola data-n="0" aria-label="Abrir a sacola" hidden>{ICONES["sacola"]}<span class="topo__sacola-nome">Sacola</span> <span class="topo__conta" data-conta aria-hidden="true">0</span></button>'
 RODAPE_LOJA = ('<ul class="rodape__links rodape__loja" aria-label="Sobre a compra"><li><a href="/pedido/">Acompanhar pedido</a></li><li><a href="/entrega-e-prazos/">Entrega e prazos</a></li>'
                '<li><a href="/trocas-e-devolucoes/">Trocas e devoluções</a></li><li><a href="/privacidade/">Privacidade</a></li></ul>')
 
@@ -819,6 +895,7 @@ def principal():
         arquivos["js_painel"] = ("js/painel", enxugar_js(junto("js", "painel") + "\n" + ler(FONTE / "js" / "painel.js")), "js")
         arquivos["js_loja"] = (arquivos["js_loja"][0], arquivos["js_loja"][1] + enxugar_js(junto("js", "loja").replace("__FORMA_VASO__", FORMA_VASO)), "js")
         arquivos["css_compra"] = (arquivos["css_compra"][0], arquivos["css_compra"][1] + minificar_css(junto("css", "compra")), "css")
+        arquivos["js_loja"] = ("js/loja", arquivos["js_loja"][1].replace("__INDICE__", em_js(indice_busca(fotos))), "js")
     nomes = {}
     for chave, (caminho, conteudo, tipo) in arquivos.items():
         nomes[chave] = f"/{caminho}.{hash_curto(conteudo)}.{tipo}"
@@ -885,6 +962,8 @@ def principal():
     # Páginas de fonte/paginas
     for arquivo in sorted((FONTE / "paginas").glob("*.html")):
         meta, corpo = ler_pagina(arquivo)
+        if ABERTA:  # titulo_loja, topo_loja...: valem no lugar do campo de mesmo nome com a loja aberta
+            meta.update({k[:-5]: v for k, v in meta.items() if k.endswith("_loja")})
         if meta.get("loja") == "sim" and not ABERTA or meta.get("loja") == "teste" and LOJA["modo"] != "teste":
             continue
         blocos = []

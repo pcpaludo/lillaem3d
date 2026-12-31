@@ -1,3 +1,64 @@
+{% se_loja %}
+<aside class="fatos-loja" aria-label="Como vendemos">
+  <ul class="container">
+    <li>{% icone caminhao %}<span>Correios para todo o Brasil</span></li>
+    <li>{% icone cartao %}<span>Pix ou cartão</span></li>
+    <li>{% icone volta %}<span>7 dias para desistir</span></li>
+  </ul>
+</aside>
+<header class="topo topo--loja{{classe_topo}}" id="topo-site">
+  <div class="container topo__barra">
+    <a class="marca" href="/" aria-label="Lilla em 3D, página inicial">
+      {% parte marca flor_a=#BEABC9 flor_b=#9479B0 flor_c=#4E1A33 %}
+      <span class="marca__nome">Lilla em 3D</span>
+    </a>
+    <button class="topo__lupa" type="button" aria-expanded="false" aria-controls="busca-site"><span class="topo__lupa-abrir">{% icone lupa %}</span><span class="topo__lupa-fechar">{% icone fechar %}</span><span class="sr">Buscar peça</span></button>
+    <form class="busca" id="busca-site" role="search" action="/pecas/" method="get" data-busca-site>
+      <label class="sr" for="busca-campo">Buscar peça</label>
+      <input class="busca__campo" id="busca-campo" name="busca" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-lista" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" maxlength="60" placeholder="Buscar peça">
+      <button class="busca__ir" type="submit"><span class="sr">Buscar</span>{% icone lupa %}</button>
+      <div class="busca__caixa" data-busca-caixa hidden>
+        <ul class="busca__lista" id="busca-lista" role="listbox" aria-label="Peças encontradas"></ul>
+        <p class="busca__nada" data-busca-nada hidden></p>
+      </div>
+      <p class="sr" role="status" data-busca-aviso></p>
+    </form>
+    <a class="topo__zap" href="{{wa_padrao}}">{% icone mensagem %}WhatsApp</a>
+    {{botao_sacola}}
+    <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-movel">
+      <span class="topo__menu-abrir">{% icone menu %}</span><span class="topo__menu-fechar">{% icone fechar %}</span>
+      <span class="sr">Menu</span>
+    </button>
+  </div>
+  <div class="menu-movel" id="menu-movel" hidden>
+    <nav class="container" aria-label="Menu">
+      <ul class="menu-loja">
+        {% loja_menu %}
+        <li><a href="/pecas/"{{atual_pecas}}>Todas as peças</a></li>
+      </ul>
+      <ul class="menu-loja menu-loja--mais">
+        <li><a href="/vaso/"{{atual_vaso}}>Monte o seu vaso</a></li>
+        <li><a href="/#simulador">Simular o preço</a></li>
+        <li><a href="/brindes/"{{atual_brindes}}>Brindes</a></li>
+        <li><a href="/reposicao/"{{atual_reposicao}}>Reposição</a></li>
+        <li><a href="/materiais/"{{atual_materiais}}>Materiais e cores</a></li>
+        <li><a href="/como-pedir/"{{atual_como_pedir}}>Como pedir</a></li>
+        <li><a href="/pedido/">Acompanhar pedido</a></li>
+        <li><a href="{{wa_padrao}}">WhatsApp</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<nav class="topo-prateleiras" aria-label="Prateleiras">
+  <ul class="container">
+    {% loja_menu %}
+    <li><a href="/vaso/"{{atual_vaso}}>Monte o seu vaso</a></li>
+    <li><a href="/brindes/"{{atual_brindes}}>Brindes</a></li>
+    <li><a href="/reposicao/"{{atual_reposicao}}>Reposição</a></li>
+    <li><a href="/como-pedir/"{{atual_como_pedir}}>Como pedir</a></li>
+  </ul>
+</nav>
+{% senao %}
 <header class="topo{{classe_topo}}" id="topo-site">
   <div class="container topo__barra">
     <a class="marca" href="/" aria-label="Lilla em 3D, página inicial">
@@ -37,3 +98,4 @@
     </nav>
   </div>
 </header>
+{% fim %}
