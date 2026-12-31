@@ -9,6 +9,8 @@ const TABELAS = [
   'CREATE INDEX IF NOT EXISTS pedidos_situacao ON pedidos (situacao, criado)',
   'CREATE INDEX IF NOT EXISTS pedidos_criado ON pedidos (criado)',
   'CREATE TABLE IF NOT EXISTS limites (chave TEXT PRIMARY KEY, vezes INTEGER NOT NULL, ate INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS guarda (chave TEXT PRIMARY KEY, valor TEXT NOT NULL, mudou TEXT NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS numeros (chave TEXT PRIMARY KEY, n INTEGER NOT NULL)',
 ];
 let prontas = false;
 
@@ -73,6 +75,24 @@ class Banco {
   }
 
   async zerar(chave) { await this.db.prepare('DELETE FROM limites WHERE chave = ?').bind(chave).run(); }
+
+  /* Guarda geral, por chave: cupons, estoque, avaliações e o que mais a loja precisar lembrar. */
+  async ler(chave) { const l = await this.db.prepare('SELECT valor FROM guarda WHERE chave = ?').bind(chave).first(); return l ? JSON.parse(l.valor) : null; }
+
+  async por(chave, valor) { await this.db.prepare('INSERT INTO guarda (chave, valor, mudou) VALUES (?1, ?2, ?3) ON CONFLICT (chave) DO UPDATE SET valor = ?2, mudou = ?3').bind(chave, JSON.stringify(valor), new Date().toISOString()).run(); }
+
+  async tirar(chave) { await this.db.prepare('DELETE FROM guarda WHERE chave = ?').bind(chave).run(); }
+
+  /** Tudo o que começa com o prefixo, do mais novo para o mais velho: [{ chave, valor }]. */
+  async lista(prefixo, limite = 200) {
+    const r = await this.db.prepare("SELECT chave, valor FROM guarda WHERE substr(chave, 1, ?1) = ?2 ORDER BY mudou DESC LIMIT ?3").bind(prefixo.length, prefixo, limite).all();
+    return r.results.map((l) => ({ chave: l.chave, valor: JSON.parse(l.valor) }));
+  }
+
+  /** Conta que duas pessoas podem mexer ao mesmo tempo sem se atrapalhar. Devolve o novo valor. */
+  async somar(chave, quanto) { const l = await this.db.prepare('INSERT INTO numeros (chave, n) VALUES (?1, ?2) ON CONFLICT (chave) DO UPDATE SET n = n + ?2 RETURNING n').bind(chave, quanto).first(); return l.n; }
+
+  async numeros(prefixo) { const r = await this.db.prepare('SELECT chave, n FROM numeros WHERE substr(chave, 1, ?1) = ?2').bind(prefixo.length, prefixo).all(); return Object.fromEntries(r.results.map((l) => [l.chave, l.n])); }
 }
 
 /** Lugar temporário da loja em teste: some sozinho em até três dias e não serve para venda de verdade. */
@@ -128,6 +148,21 @@ class Temporario {
   }
 
   async zerar(chave) { await this.cofre.delete(this._url(`limite/${encodeURIComponent(chave)}`)); }
+
+  /* A mesma guarda geral do banco, num arquivo só. É para teste: duas gravações no mesmo instante podem se atropelar. */
+  async _tudo(qual) { return (await this._pegar(`guarda/${qual}`)) || {}; }
+
+  async ler(chave) { return (await this._tudo('valores'))[chave]?.v ?? null; }
+
+  async por(chave, valor) { const t = await this._tudo('valores'); t[chave] = { v: valor, m: Date.now() }; await this._por('guarda/valores', t); }
+
+  async tirar(chave) { const t = await this._tudo('valores'); delete t[chave]; await this._por('guarda/valores', t); }
+
+  async lista(prefixo, limite = 200) { return Object.entries(await this._tudo('valores')).filter(([c]) => c.startsWith(prefixo)).sort((a, b) => b[1].m - a[1].m).slice(0, limite).map(([chave, x]) => ({ chave, valor: x.v })); }
+
+  async somar(chave, quanto) { const t = await this._tudo('numeros'); t[chave] = (t[chave] || 0) + quanto; await this._por('guarda/numeros', t); return t[chave]; }
+
+  async numeros(prefixo) { return Object.fromEntries(Object.entries(await this._tudo('numeros')).filter(([c]) => c.startsWith(prefixo))); }
 }
 
 export async function abrirArmazem(env) {

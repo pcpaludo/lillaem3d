@@ -7,6 +7,7 @@ import { abrirArmazem } from './armazem.js';
 import { aplicarPagamento, conferirPagamento, criarPedido, pagarDeNovo, paraCliente, receberAviso } from './pedidos.js';
 import { assinaturaValida, simulado } from './pagamento.js';
 import * as painel from './painel.js';
+import { MODULOS, ROTAS_EXTRAS } from './extras.js';
 
 /** Quem está chamando, sem guardar o endereço de internet da pessoa: vira um código que muda todo dia. */
 async function quemChama(pedido, env) {
@@ -112,10 +113,22 @@ export async function atender(pedido, env) {
   try {
     if (LOJA.modo === 'desligada') throw new Aviso('A loja está fechada. Chame no WhatsApp.', 503);
     if (LOJA.modo === 'teste' && url.host === LOJA.dominio) throw new Aviso('A loja ainda está em teste. Feche o pedido pelo WhatsApp.', 503);
-    const fazer = Object.hasOwn(ROTAS, rota) ? ROTAS[rota] : null;
+    const fazer = Object.hasOwn(ROTAS, rota) ? ROTAS[rota] : Object.hasOwn(ROTAS_EXTRAS, rota) ? ROTAS_EXTRAS[rota] : null;
     if (!fazer) throw new Aviso('Não existe.', 404);
     if (pedido.method === 'POST' && rota !== 'POST mercadopago') conferirOrigem(pedido);
     const ctx = { pedido, url, env, site: url.origin, corpo: () => lerCorpo(pedido), quem: await quemChama(pedido, env), grupo: grupoDeTeste(pedido), armazem: await abrirArmazem(env) };
+    /* na loja em teste sem senha, cada link de teste tem a própria sala: cupom e estoque de um não aparecem para o outro */
+    const sala = LOJA.modo === 'teste' ? `${ctx.grupo}|` : '', a = ctx.armazem, sem = (c) => c.slice(sala.length);
+    ctx.guarda = {
+      ler: (c) => a.ler(sala + c), por: (c, v) => a.por(sala + c, v), tirar: (c) => a.tirar(sala + c), somar: (c, n) => a.somar(sala + c, n),
+      lista: async (p, n) => (await a.lista(sala + p, n)).map((x) => ({ ...x, chave: sem(x.chave) })),
+      numeros: async (p) => Object.fromEntries(Object.entries(await a.numeros(sala + p)).map(([c, n]) => [sem(c), n])),
+    };
+    ctx.limitar = (nome, vezes, segundos) => limitar(ctx, nome, vezes, segundos);
+    ctx.exigirPainel = () => painel.exigirEntrada(pedido, env);
+    ctx.pedidoDaPessoa = () => pedidoDaPessoa(url, ctx);
+    ctx.antesDeCriar = async (p, corpo) => { for (const m of MODULOS) await m.antesDeCriar?.(p, corpo, ctx); };
+    a.aoMudar = async (de, p) => { for (const m of MODULOS) try { await m.aoMudar?.(de, p, ctx); } catch (e) { console.error('aoMudar', p.numero, e.stack || e.message); } };
     return await fazer(ctx);
   } catch (e) {
     if (e instanceof Aviso) return json({ erro: e.message, ...e.extra }, e.status);

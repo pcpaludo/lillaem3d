@@ -3,6 +3,7 @@ import { LOJA } from './dados.js';
 import { Aviso, agora, aleatorio, cpfValido, limpar, novoNumero, soDigitos } from './util.js';
 import { conferirItens } from './precos.js';
 import { conferirEntrega } from './frete.js';
+import { MODULOS } from './extras.js';
 import { cancelarPix, criarCartao, criarPix, lerPagamento, procurarPagamento, simulado } from './pagamento.js';
 
 export const SITUACOES = ['aguardando', 'pago', 'producao', 'pronto', 'enviado', 'entregue', 'cancelado', 'devolvido'];
@@ -26,9 +27,14 @@ export async function mudar(armazem, numero, fazer) {
   for (let i = 0; i < 4; i++) {
     const p = await armazem.achar(numero);
     if (!p) throw new Aviso('Pedido não encontrado.', 404);
+    const de = p.situacao;
     if ((await fazer(p)) === false) return p;
     p.atualizado = agora();
-    if (await armazem.salvar(p)) return armazem.achar(numero);
+    if (await armazem.salvar(p)) {
+      const novo = await armazem.achar(numero);
+      if (novo.situacao !== de) await armazem.aoMudar?.(de, novo);
+      return novo;
+    }
   }
   throw new Aviso('O pedido está sendo mexido por outra pessoa. Tente de novo.', 409);
 }
@@ -45,7 +51,7 @@ async function gerarPagamento(p, meio, env, site) {
   }
 }
 
-export async function criarPedido(corpo, { armazem, env, site, grupo }) {
+export async function criarPedido(corpo, { armazem, env, site, grupo, antesDeCriar }) {
   const repete = /^[\w-]{16,60}$/.test(corpo.repete || '') ? corpo.repete : null;
   if (repete) {
     /* clique duplo ou internet que caiu na volta: devolve o mesmo pedido em vez de criar outro */
@@ -56,15 +62,17 @@ export async function criarPedido(corpo, { armazem, env, site, grupo }) {
   const { linhas, subtotal } = conferirItens(corpo.itens);
   const entrega = await conferirEntrega(corpo.entrega, linhas, env);
   const cliente = conferirCliente(corpo.cliente, entrega);
-  const total = subtotal + entrega.preco;
-  if (Number.isInteger(corpo.total) && corpo.total !== total) {
-    throw new Aviso('O valor mudou desde que você abriu a página. Confira o total antes de pagar.', 409, { campo: 'total', subtotal, frete: entrega.preco, total });
-  }
   const base = {
     chave: aleatorio(16), ...(repete ? { repete } : {}), ...(grupo ? { grupo } : {}), modo: LOJA.modo, criado: agora(), atualizado: agora(), situacao: 'aguardando',
-    cliente, itens: linhas, subtotal, frete: entrega.preco, total, entrega, recado: limpar(corpo.recado, 300), nota: '', rastreio: '', tentativas: 0,
+    cliente, itens: linhas, subtotal, frete: entrega.preco, desconto: 0, total: subtotal + entrega.preco, entrega, recado: limpar(corpo.recado, 300), nota: '', rastreio: '', tentativas: 0,
     historico: [{ quando: agora(), situacao: 'aguardando', por: 'cliente' }], pagamento: { meio, estado: 'pendente' },
   };
+  await antesDeCriar?.(base, corpo);
+  base.desconto = Math.min(Math.max(0, Math.round(base.desconto || 0)), subtotal);
+  base.total = subtotal + entrega.preco - base.desconto;
+  if (Number.isInteger(corpo.total) && corpo.total !== base.total) {
+    throw new Aviso('O valor mudou desde que você abriu a página. Confira o total antes de pagar.', 409, { campo: 'total', subtotal, frete: entrega.preco, desconto: base.desconto, total: base.total });
+  }
   for (let i = 0; i < 5; i++) {
     const p = { ...base, numero: novoNumero() };
     if (!(await armazem.criar(p))) {
@@ -151,7 +159,7 @@ export function paraCliente(p) {
     cliente: { nome: p.cliente.nome.split(' ')[0], email: p.cliente.email, telefone: p.cliente.telefone },
     entrega: { tipo: e.tipo, nome: e.nome, ate: e.ate, preparo: e.preparo, endereco: e.endereco },
     pagamento: { meio: g.meio, estado, simulado: g.simulado, ...(p.situacao === 'aguardando' && estado !== 'vencido' ? { copia: g.copia, qr: g.qr, link: g.link, expira: g.expira } : {}), pagoEm: g.pagoEm },
-    rastreio: p.rastreio, historico: p.historico.map(({ quando, situacao }) => ({ quando, situacao })),
+    desconto: p.desconto || 0, ...Object.assign({}, ...MODULOS.map((m) => m.paraCliente?.(p) || {})), rastreio: p.rastreio, historico: p.historico.map(({ quando, situacao }) => ({ quando, situacao })),
   };
 }
 

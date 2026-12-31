@@ -1,6 +1,6 @@
 """Prova o servidor da loja contra os serviços de mentira. uso: servidor.py http://localhost:8789"""
 import sys,json,hmac,hashlib,time,urllib.request,urllib.error,random
-B=sys.argv[1]; M='http://127.0.0.1:9911/controle/'; SEG='segredo-do-aviso'; SENHA='senha-de-teste-123'
+B=sys.argv[1]; M=f"http://127.0.0.1:{__import__('os').environ.get('MOCK','9911')}/controle/"; SEG='segredo-do-aviso'; SENHA='senha-de-teste-123'
 op=urllib.request.build_opener(urllib.request.ProxyHandler({}))
 def pede(met,url,corpo=None,h=None,cru=None):
     d=cru if cru is not None else (json.dumps(corpo).encode() if corpo is not None else None); hh={'Content-Type':'application/json','Origin':B,'CF-Connecting-IP':h.pop('_ip') if h and '_ip' in h else ip()} if d is not None or met=='POST' else {'CF-Connecting-IP':h.pop('_ip') if h and '_ip' in h else ip()}

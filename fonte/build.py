@@ -764,7 +764,7 @@ def principal():
 
     for arquivo in sorted((FONTE / "icones").glob("*")):
         shutil.copy(arquivo, SAIDA / arquivo.name)
-    css = minificar_css(com_fontes(ler(FONTE / "css" / "lilla.css") + (ler(FONTE / "css" / "loja.css") if ABERTA else "")))
+    css = minificar_css(com_fontes(ler(FONTE / "css" / "lilla.css") + ("".join(ler(f) for f in sorted((FONTE / "css").glob("loja*.css"))) if ABERTA else "")))
     # O vaso e o chaveiro usam a mesma base 3D: cada página leva um arquivo só, com as duas partes dentro.
     base_3d = ler(FONTE / "js" / "palco3d.js")
     com_base = lambda *nomes: enxugar_js("(() => {\n'use strict';\n" + base_3d + "".join(ler(FONTE / "js" / n) for n in nomes) + "})();\n")
@@ -781,8 +781,13 @@ def principal():
         icones_js = {n: ICONES[n] for n in ("menos", "mais", "lixeira", "fechar", "check", "qr", "cartao", "copiar", "local", "caminhao", "casa", "mensagem", "relogio", "sacola", "cadeado", "selo-tv", "selo-ar", "selo-som", "selo-luz")}
         arquivos["js_loja"] = ("js/loja", enxugar_js(ler(FONTE / "js" / "loja.js").replace("__DADOS__", em_js(dados_navegador(no_navegador))).replace("__ICONES__", em_js(icones_js))), "js")
         arquivos["css_compra"] = ("css/compra", minificar_css(ler(FONTE / "css" / "compra.css")), "css")
-        for n in ("nome", "finalizar", "pedido", "painel"):
-            arquivos[f"js_{n}"] = (f"js/{n}", enxugar_js(ler(FONTE / "js" / f"{n}.js")), "js")
+        # loja-*.js, finalizar-*.js, pedido-*.js, loja-*.css e compra-*.css entram depois do arquivo principal; painel-*.js entra antes.
+        junto = lambda pasta, n: "".join("\n" + ler(f) for f in sorted((FONTE / pasta).glob(f"{n}-*.{pasta}")))
+        for n in ("nome", "finalizar", "pedido"):
+            arquivos[f"js_{n}"] = (f"js/{n}", enxugar_js(ler(FONTE / "js" / f"{n}.js") + junto("js", n)), "js")
+        arquivos["js_painel"] = ("js/painel", enxugar_js(junto("js", "painel") + "\n" + ler(FONTE / "js" / "painel.js")), "js")
+        arquivos["js_loja"] = (arquivos["js_loja"][0], arquivos["js_loja"][1] + enxugar_js(junto("js", "loja")), "js")
+        arquivos["css_compra"] = (arquivos["css_compra"][0], arquivos["css_compra"][1] + minificar_css(junto("css", "compra")), "css")
     nomes = {}
     for chave, (caminho, conteudo, tipo) in arquivos.items():
         nomes[chave] = f"/{caminho}.{hash_curto(conteudo)}.{tipo}"

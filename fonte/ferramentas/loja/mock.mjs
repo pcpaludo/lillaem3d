@@ -39,4 +39,4 @@ http.createServer(async (req, res) => {
   if (u.pathname === '/v1/payments/search') return mandar(res, { results: Object.values(estado.pagamentos).filter((p) => p.external_reference === u.searchParams.get('external_reference')), paging: {} });
   if (u.pathname === '/checkout/preferences') { const id = 'pref-' + estado.n++; estado.preferencias[id] = c; return mandar(res, { id, init_point: 'https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=' + id, sandbox_init_point: 'x' }, 201); }
   mandar(res, { message: 'rota ' + u.pathname }, 404);
-}).listen(9911, () => console.log('mock pronto'));
+}).listen(Number(process.env.MOCK || 9911), () => console.log('mock pronto'));
