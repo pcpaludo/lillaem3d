@@ -1,6 +1,8 @@
 <!--
 titulo: Imagens religiosas em impressão 3D em Sinop | Lilla em 3D
 descricao: Mini Jesus com ovelhinha, Nossa Senhora Aparecida porta-terço, Jesus sentado, presépio e cruz de mesa. Impressão 3D em Sinop, com entrega ou retirada.
+titulo_loja: Lembrancinhas religiosas e imagens de mesa | Lilla em 3D
+descricao_loja: Mini Jesus com ovelhinha em kit de 3 ou 5, cruz de mesa com nome gravado, presépio, Aparecida porta-terço e Jesus sentado. Envio para todo o Brasil.
 caminho: /religiosos/
 migalha: Religiosos
 capa: religiosos
@@ -23,7 +25,21 @@ chamada: nao
     </figure>
   </div>
 </section>
-<section class="secao" aria-labelledby="lista-titulo">
+{% se_loja %}<section class="secao" id="lembrancinhas" aria-labelledby="lembrancinhas-titulo">
+  <div class="container">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao" id="lembrancinhas-titulo">Lembrancinhas religiosas</h2>
+      <p class="intro">Para batizado, catequese, primeira comunhão e crisma. O Mini Jesus é pronta entrega e sai em até {% prazo pronta %}. A cruz leva o nome gravado no pé e sai em até {% prazo encomenda %}.</p>
+    </div>
+    <div class="tabela-rolagem"><table class="tabela">
+      <caption class="sr">Preço das lembrancinhas</caption>
+      <thead><tr><th scope="col">Lembrancinha</th><th scope="col">Preço</th><th scope="col">Cada uma</th></tr></thead>
+      <tbody>{% precos_loja mini-jesus-com-ovelhinha,cruz-florida-com-nome %}</tbody>
+    </table></div>
+    <p class="intro">Mais de 9 iguais? <a class="link-forte" href="{% wa Olá! Vim pelo site da Lilla em 3D e quero lembrancinhas religiosas. São quantas: %}">Peça o preço no WhatsApp</a>. A partir de 10, cada uma sai mais barata.</p>
+  </div>
+</section>{% fim %}
+<section class="secao{% se_loja %} secao--junta{% fim %}" aria-labelledby="lista-titulo">
   <div class="container">
     <div class="cabeca-secao"><h2 class="titulo-secao" id="lista-titulo">Peças e preços</h2></div>
     <ul class="grade-pecas">
@@ -40,8 +56,8 @@ chamada: nao
       <p class="secao__mais"><a class="botao botao--primario" href="{% wa Olá! Vim pelo site da Lilla em 3D e procuro uma imagem religiosa. Vou mandar a foto. %}">{% icone camera %}Mandar a foto</a></p>
     </div>
     <div>
-      <h2 class="titulo-secao">Lembrancinha de batizado e primeira comunhão</h2>
-      <p class="intro">O <a href="/pecas/mini-jesus-com-ovelhinha/">Mini Jesus com ovelhinha</a> já vem em kit, e a <a href="/pecas/cruz-florida-com-nome/">cruz florida</a> já sai com o nome gravado. Também fazemos lembrancinha com o nome e a data, e a partir de 10 iguais cada uma sai mais barata.</p>
+      <h2 class="titulo-secao">{% se_loja %}Lembrancinha com nome e data{% senao %}Lembrancinha de batizado e primeira comunhão{% fim %}</h2>
+      <p class="intro">{% se_loja %}Também fazemos lembrancinha com o nome e a data da festa. Mande a ideia e a quantidade, e você vê a prévia antes.{% senao %}O <a href="/pecas/mini-jesus-com-ovelhinha/">Mini Jesus com ovelhinha</a> já vem em kit, e a <a href="/pecas/cruz-florida-com-nome/">cruz florida</a> já sai com o nome gravado. Também fazemos lembrancinha com o nome e a data, e a partir de 10 iguais cada uma sai mais barata.{% fim %}</p>
       <p class="secao__mais"><a class="link-forte" href="/brindes/">Ver lembrancinhas e brindes</a></p>
     </div>
   </div>

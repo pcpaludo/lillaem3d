@@ -1,0 +1,7 @@
+/* Botão Compartilhar da página da peça e o preço dos kits na página dos religiosos. */
+.compartilhar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 10px; }
+.compartilhar__botao { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--vinho); font: inherit; font-weight: 600; cursor: pointer; }
+.compartilhar__botao[hidden] { display: none; }
+.compartilhar__botao svg { flex: none; width: 21px; height: 21px; }
+.compartilhar__aviso { color: var(--suave); font-size: .9375rem; }
+.compartilhar__link { flex: 1 1 100%; min-width: 0; }
