@@ -1,5 +1,5 @@
 """Prova os avisos (celular e e-mail) e a etiqueta contra os serviços de mentira. uso: prova_envio.py http://localhost:8841"""
-import sys,json,os,time,random,threading,urllib.request,urllib.error
+import sys,json,os,time,random,threading,subprocess,urllib.request,urllib.error
 B=sys.argv[1]; M=f"http://127.0.0.1:{os.environ.get('MOCK','9911')}/controle/"; SENHA='senha-de-teste-123'
 op=urllib.request.build_opener(urllib.request.ProxyHandler({}))
 ip=lambda: '.'.join(str(random.randint(1,250)) for _ in range(4))
@@ -54,4 +54,12 @@ ve('nada foi pago na SuperFrete',not chamadas('/api/v0/checkout')); ve('cliente 
 b=pedido(); pagar(b); ctl('falhar',{'carrinho':422}); s,d,_=etq(b['numero']); ve('recusa mostra o motivo',s==502 and 'documento recusado' in d['erro'],(s,d)); ctl('falhar',{}); s,d,_=etq(b['numero']); ve('depois da recusa tenta de novo',s==200 and d['etiqueta']['id'],(s,d)); ve('pedido segue pago',ver(b)['situacao']=='pago')
 b=pedido(); pagar(b); ctl('falhar',{'carrinho':1}); s,d,_=etq(b['numero']); ve('sem resposta vira dúvida',s==502 and 'Procure' in d['erro'] and le(b['numero'])['estado']=='duvida',(s,d)); ctl('falhar',{}); n0=len(dele(CART,b)); s,d,_=etq(b['numero']); ve('em dúvida não cria sozinho',s==409 and len(dele(CART,b))==n0,(s,d)); s,d,_=etq(b['numero'],denovo=True); ve('só cria de novo quando a pessoa confirma',s==200 and len(dele(CART,b))==n0+1,(s,d))
 b=pedido(entrega={'tipo':'retirar'}); pagar(b); s,d,_=etq(b['numero']); ve('retirada não tem etiqueta',s==409,(s,d))
+print('sem chave')
+AVISOS=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../servidor/extras/avisos.js')
+JS="""const m = await import(process.argv[1]); let foi = []; globalThis.fetch = async (u) => { foi.push(String(u)); return new Response('{}'); }; console.error = () => {};
+const roda = async (env, mais = {}) => { foi = []; const n = {}; await m.aoMudar('aguardando', { numero: 'AB2C3D', chave: 'x', modo: 'teste', situacao: 'pago', total: 3000, itens: [{ qtd: 1, nome: 'Cruz' }], entrega: { tipo: 'retirar', ate: '2027-01-08' }, cliente: { nome: 'Ana Lima', email: 'ana@cliente.test' }, pagamento: {}, ...mais }, { env, site: 'https://x.test', guarda: { somar: async (c) => (n[c] = (n[c] || 0) + 1) } }); return foi.length; };
+const E = { RESEND_API_KEY: 'k', EMAIL_DE: 'Lilla <a@b.test>' }, falso = { pagamento: { simulado: true } };
+console.log(JSON.stringify({ nada: await roda({}), curto: await roda({ AVISO_CANAL: 'lilla-pedidos' }), estranho: await roda({ AVISO_CANAL: 'canal/com/barra/comprido' }), bom: await roda({ AVISO_CANAL: 'lilla-pedidos-7f3k9q2m' }), semDe: await roda({ RESEND_API_KEY: 'k' }), cliente: await roda(E), falso: await roda(E, falso), falsoDono: await roda({ ...E, EMAIL_DONOS: 'ana@cliente.test' }, falso) }));"""
+r=subprocess.run(['node','--input-type=module','-e',JS,'file://'+os.path.abspath(AVISOS)],capture_output=True,text=True); q=json.loads(r.stdout or '{}')
+ve('sem chave nada sai',q.get('nada')==0 and q.get('semDe')==0,(q,r.stderr[-300:])); ve('canal curto ou estranho é recusado',q.get('curto')==0 and q.get('estranho')==0 and q.get('bom')==1,q); ve('pagamento de mentira só escreve para os donos',q.get('cliente')==1 and q.get('falso')==0 and q.get('falsoDono')==2,q)
 print(f'{ok} certos, {falha} errados'); sys.exit(1 if falha else 0)
