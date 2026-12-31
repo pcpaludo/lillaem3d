@@ -256,8 +256,19 @@
       if (!b) return;
       const n = qtd + (b.hasAttribute('data-mais') ? 1 : -1);
       if (n > DADOS.maximo) { dizer(maisQueOMaximo(p.nome), true); return; }
+      if (n > qtd && !cabe(true, n)) return;
       qtd = Math.max(1, n); dizer(''); pintar();
     });
+    /** Com estoque contado pelo painel (loja-estoque.js), não deixa escolher mais do que sobrou. */
+    function cabe(exato, n) {
+      const sobrou = Number(form.dataset.restam), it = item();
+      if (!sobrou) return true;
+      const pecas = (i, q) => { const o = p.opcoes && p.opcoes.find((k) => k.id === i.opcao); return q * (o ? o.pecas : 1); };
+      const ja = sacola.ler().filter((i) => i.slug === it.slug && !(exato && i.opcao === it.opcao)).reduce((s, i) => s + pecas(i, i.qtd), 0);
+      if (ja + pecas(it, n || it.qtd) <= sobrou) return true;
+      dizer((sobrou === 1 ? 'Resta 1' : 'Restam ' + sobrou) + (ja ? ', contando o que já está na sacola.' : '.'), true);
+      return false;
+    }
     function valer() {
       if (conferirNome(true)) { dizer(''); return true; }
       campo.focus();
@@ -265,12 +276,12 @@
     }
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();
-      if (!valer()) return;
+      if (!valer() || !cabe(true)) return;
       if (!sacola.por(item(), true)) { dizer(maisQueOMaximo(p.nome), true); return; }
       location.href = '/finalizar/';
     });
     form.querySelector('[data-por]').addEventListener('click', () => {
-      if (!valer()) return;
+      if (!valer() || !cabe(false)) return;
       if (!sacola.por(item())) { dizer(maisQueOMaximo(p.nome), true); return; }
       abrirGaveta(p.nome + ' na sacola.');
     });

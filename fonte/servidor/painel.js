@@ -3,6 +3,7 @@ import { LOJA } from './dados.js';
 import { Aviso, agora, base64url, hmac, iguais, json, lerCookie, limpar } from './util.js';
 import { SITUACOES, marcar, mudar } from './pedidos.js';
 import { descrever } from './precos.js';
+import { cancelarPix } from './pagamento.js';
 import { hojeSinop, iso, somarUteis } from './datas.js';
 
 const COOKIE = 'lilla_painel', DIAS = 14;
@@ -96,9 +97,9 @@ const PASSOS = {
   enviado: ['entregue', 'pronto', 'devolvido'], entregue: ['enviado', 'pronto', 'devolvido'], cancelado: ['pago', 'aguardando'], devolvido: [],
 };
 
-export async function mexer(corpo, { armazem, env, grupo }) {
+export async function mexer(corpo, { armazem, env, grupo, guarda }) {
   const numero = String(corpo.numero || '').toUpperCase();
-  const p = await mudar(armazem, numero, (x) => {
+  const p = await mudar(armazem, numero, async (x) => {
     if (semSenha(env) && (x.grupo || '') !== grupo) throw new Aviso('Pedido não encontrado.', 404);
     switch (corpo.acao) {
       case 'situacao': {
@@ -107,6 +108,7 @@ export async function mexer(corpo, { armazem, env, grupo }) {
           x.rastreio = limpar(corpo.rastreio, 40).toUpperCase().replace(/\s/g, '');
           if (x.rastreio && !/^[A-Z0-9-]{6,40}$/.test(x.rastreio)) throw new Aviso('Confira o código de rastreio.', 422, { campo: 'rastreio' });
         }
+        if (x.situacao === 'aguardando') await cancelarPix(x.pagamento, env);
         if (corpo.para === 'pago' && x.situacao === 'aguardando') {
           x.pagamento = { meio: 'fora', estado: 'aprovado', pagoEm: agora(), valor: x.total };
         }
@@ -127,5 +129,6 @@ export async function mexer(corpo, { armazem, env, grupo }) {
       default: throw new Aviso('Ação desconhecida.', 400);
     }
   });
+  if (corpo.acao === 'apagar') for (const l of p.itens) await guarda.tirar(`avaliacao|${l.slug}|${p.numero}`);
   return json({ pedido: paraPainel(p) });
 }

@@ -8,6 +8,7 @@ import { aplicarPagamento, conferirPagamento, criarPedido, pagarDeNovo, paraClie
 import { assinaturaValida, simulado } from './pagamento.js';
 import * as painel from './painel.js';
 import { MODULOS, ROTAS_EXTRAS } from './extras.js';
+import { antesDeCriar as conferirEstoque } from './extras/estoque.js';
 
 /** Quem está chamando, sem guardar o endereço de internet da pessoa: vira um código que muda todo dia. */
 async function quemChama(pedido, env) {
@@ -65,6 +66,7 @@ const ROTAS = {
     await limitar(ctx, 'pagar', 20, 1800);
     const c = await ctx.corpo();
     const p = await conferirPagamento(await pedidoDaPessoa(ctx.url, ctx), { ...ctx, forcar: true });
+    if (p.situacao === 'aguardando') await conferirEstoque(p, {}, ctx);
     return json({ pedido: paraCliente(p.situacao === 'aguardando' ? await pagarDeNovo(p, c.meio, ctx) : p) });
   },
 
@@ -118,17 +120,18 @@ export async function atender(pedido, env) {
     if (pedido.method === 'POST' && rota !== 'POST mercadopago') conferirOrigem(pedido);
     const ctx = { pedido, url, env, site: url.origin, corpo: () => lerCorpo(pedido), quem: await quemChama(pedido, env), grupo: grupoDeTeste(pedido), armazem: await abrirArmazem(env) };
     /* na loja em teste sem senha, cada link de teste tem a própria sala: cupom e estoque de um não aparecem para o outro */
-    const sala = LOJA.modo === 'teste' ? `${ctx.grupo}|` : '', a = ctx.armazem, sem = (c) => c.slice(sala.length);
-    ctx.guarda = {
+    const a = ctx.armazem, guardaDe = (grupo) => { const sala = LOJA.modo === 'teste' ? `${grupo}|` : '', sem = (c) => c.slice(sala.length); return {
       ler: (c) => a.ler(sala + c), por: (c, v) => a.por(sala + c, v), tirar: (c) => a.tirar(sala + c), somar: (c, n) => a.somar(sala + c, n),
       lista: async (p, n) => (await a.lista(sala + p, n)).map((x) => ({ ...x, chave: sem(x.chave) })),
       numeros: async (p) => Object.fromEntries(Object.entries(await a.numeros(sala + p)).map(([c, n]) => [sem(c), n])),
-    };
+    }; };
+    ctx.guarda = guardaDe(ctx.grupo);
     ctx.limitar = (nome, vezes, segundos) => limitar(ctx, nome, vezes, segundos);
     ctx.exigirPainel = () => painel.exigirEntrada(pedido, env);
     ctx.pedidoDaPessoa = () => pedidoDaPessoa(url, ctx);
     ctx.antesDeCriar = async (p, corpo) => { for (const m of MODULOS) await m.antesDeCriar?.(p, corpo, ctx); };
-    a.aoMudar = async (de, p) => { for (const m of MODULOS) try { await m.aoMudar?.(de, p, ctx); } catch (e) { console.error('aoMudar', p.numero, e.stack || e.message); } };
+    /* o aviso do Mercado Pago chega sem o link de teste: vale a sala de quem fez o pedido */
+    a.aoMudar = async (de, p) => { const dela = { ...ctx, guarda: guardaDe(p.grupo || ctx.grupo) }; for (const m of MODULOS) try { await m.aoMudar?.(de, p, dela); } catch (e) { console.error('aoMudar', p.numero, e.stack || e.message); } };
     return await fazer(ctx);
   } catch (e) {
     if (e instanceof Aviso) return json({ erro: e.message, ...e.extra }, e.status);

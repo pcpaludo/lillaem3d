@@ -3,8 +3,9 @@
 import { LOJA } from '../dados.js';
 import { Aviso, json } from '../util.js';
 import { rotas as resumo } from './resumo.js';
+import { vivos } from '../pedidos.js';
 
-const POUCAS = 5, VENDIDO = ['pago', 'producao', 'pronto', 'enviado', 'entregue'];
+const SEGURA = 2, POUCAS = 5, VENDIDO = ['pago', 'producao', 'pronto', 'enviado', 'entregue'];
 const pecaDaLoja = (slug) => (typeof slug === 'string' && Object.hasOwn(LOJA.produtos, slug) ? LOJA.produtos[slug] : null);
 const configurado = async (guarda) => (await guarda.ler('estoque')) || {};
 const numeros = async (guarda, cfg) => (Object.values(cfg).some((c) => c.controla) ? guarda.numeros('estoque:') : {});
@@ -16,15 +17,18 @@ function porPeca(itens) {
   return n;
 }
 
-export async function antesDeCriar(p, corpo, { guarda }) {
+export async function antesDeCriar(p, corpo, ctx) {
+  const { guarda } = ctx;
   const cfg = await configurado(guarda), pedidas = porPeca(p.itens);
   if (!Object.keys(pedidas).some((s) => cfg[s]?.pausada || cfg[s]?.controla)) return;
-  const tem = await numeros(guarda, cfg);
+  /* quem pediu há pouco segura a peça por SEGURA horas; pedido antigo da mesma pessoa não atrapalha ela */
+  const tem = await numeros(guarda, cfg), limite = Date.now() - SEGURA * 36e5;
+  const presas = porPeca((await vivos(p, ctx)).filter((x) => x.cliente?.telefone !== p.cliente?.telefone && Date.parse(x.atualizado) > limite).flatMap((x) => x.itens));
   for (const [slug, quer] of Object.entries(pedidas)) {
     const c = cfg[slug], nome = pecaDaLoja(slug)?.nome || slug;
     if (c?.pausada) throw new Aviso(`${nome} não está à venda pelo site agora. Tire da sacola ou chame no WhatsApp.`, 422, { slug, campo: 'estoque' });
     if (!c?.controla) continue;
-    const restam = Math.max(0, tem[`estoque:${slug}`] || 0);
+    const restam = Math.max(0, (tem[`estoque:${slug}`] || 0) - (presas[slug] || 0));
     if (quer > restam) throw new Aviso(restam ? `${restam === 1 ? 'Resta 1' : `Restam ${restam}`} de ${nome}, e o pedido leva ${quer}. Diminua a quantidade ou chame no WhatsApp.` : `${nome} esgotou. Tire da sacola ou chame no WhatsApp.`, 422, { slug, restam, campo: 'estoque' });
   }
 }

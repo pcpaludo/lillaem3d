@@ -1,22 +1,25 @@
 /* Lilla em 3D: o que o painel pausou ou está acabando. Sem nada configurado, a página fica como está. Quem decide a venda é o servidor (extras/estoque.js). */
 (function () {
   'use strict';
-  const L = window.Lilla, doc = document, form = doc.querySelector('form[data-compra]'), cartoes = Array.from(doc.querySelectorAll('.peca[data-vende]'));
+  const L = window.Lilla, doc = document, form = doc.querySelector('form[data-compra]'), cartoes = Array.from(doc.querySelectorAll('.peca[data-vende], .nicho--loja:not(.nicho--vazio), .grava'));
   if (!L || !form && !cartoes.length) return;
-  const { PRODUTOS, ICONE, e } = L, restam = (n) => (n === 1 ? 'Resta 1' : 'Restam ' + n);
+  const { PRODUTOS, ICONE, e, reais } = L, restam = (n) => (n === 1 ? 'Resta 1' : 'Restam ' + n);
   const novo = (tag, classe, html) => { const x = doc.createElement(tag); x.className = classe; x.innerHTML = html; return x; };
 
   const zapDe = (p, n) => L.zap(n === 0 ? 'Olá! Vi no site que ' + p.nome + ' esgotou. Quando tem de novo?' : 'Olá! Vi no site e quero ' + p.nome + '.');
 
   function naEstante(d) {
     cartoes.forEach((li) => {
-      const slug = li.querySelector('a').getAttribute('href').split('/').filter(Boolean).pop(), p = PRODUTOS[slug], n = d.restam[slug], fora = d.pausadas.includes(slug) || n === 0;
-      const etiqueta = li.querySelector('.peca__etiqueta'), selo = li.querySelector('.peca__vende'), acao = li.querySelector('.peca__acao');
+      const slug = li.querySelector('a').getAttribute('href').split('#')[0].split('/').filter(Boolean).pop(), p = PRODUTOS[slug], n = d.restam[slug], fora = d.pausadas.includes(slug) || n === 0;
+      const etiqueta = li.querySelector('.peca__etiqueta, .nicho__etiqueta, .grava__etiqueta'), selo = li.querySelector('.peca__vende'), acao = li.querySelector('.peca__acao'), escolher = li.matches('.grava') && li.querySelector('.botao--cartao'), preco = li.querySelector('.preco, .nicho__preco');
       if (!p || !etiqueta || !fora && !n) return;
       if (fora && selo) selo.remove();
       etiqueta.append(novo('span', 'peca__restam', n === 0 ? 'Esgotado' : fora ? 'Pelo WhatsApp' : restam(n)));
+      /* o cartão não oferece um kit maior do que o que sobrou */
+      if (!fora && p.opcoes && preco && p.opcoes.some((o) => o.pecas > n)) { const o = p.opcoes.filter((k) => k.pecas <= n).pop(); if (o) preco.textContent = o.pecas > 1 ? o.pecas + ' por ' + reais(o.preco) : reais(o.preco) + ' cada'; }
       if (!fora) return;
       li.removeAttribute('data-vende');
+      if (escolher) { escolher.href = zapDe(p, n); escolher.textContent = 'WhatsApp'; escolher.setAttribute('aria-label', 'Chame no WhatsApp: ' + p.nome); }
       /* o cartão com botão de pôr na sacola troca pelo WhatsApp */
       if (acao) acao.innerHTML = '<a class="botao botao--cartao" href="' + e(zapDe(p, n)) + '" aria-label="Chame no WhatsApp: ' + e(p.nome) + '">Chame no WhatsApp</a>';
     });
@@ -35,6 +38,7 @@
     }
     if (!n) return;
     fechar.before(novo('p', 'compra__restam', restam(n)));
+    form.dataset.restam = n; /* o loja.js não deixa passar disso */
     if (!p.opcoes) return;
     /* kit maior do que o que sobrou não pode ser escolhido */
     const radios = Array.from(form.querySelectorAll('[name="opcao"]')), cabe = (r) => p.opcoes.find((o) => o.id === r.value).pecas <= n;

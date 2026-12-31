@@ -43,14 +43,14 @@
     }).join('') + '</ul>';
   }
   const cupomDe = (p) => (p.cupom ? p.cupom.codigo || p.cupom : '');
-  /** O embrulho, com o recado pronto para copiar no cartão. */
-  const presente = (p) => (p.presente && p.presente.sim ? linhaDado('Presente', '<span data-presente>Vai embrulhado</span>' + (p.presente.mensagem ? ', com este recado:<span class="recado-presente">' + e(p.presente.mensagem) + '</span><button class="botao-texto" type="button" data-copiar="' + e(p.presente.mensagem) + '">Copiar recado</button>' : ', sem recado')) : '');
+  /** O presente, com o recado pronto para copiar no cartão. */
+  const presente = (p) => (p.presente && p.presente.sim ? linhaDado('Presente', '<span data-presente>Caixa sem preço</span>' + (p.presente.mensagem ? ', com o cartão deste recado:<span class="recado-presente">' + e(p.presente.mensagem) + '</span><button class="botao-texto" type="button" data-copiar="' + e(p.presente.mensagem) + '">Copiar recado</button>' : ', sem cartão')) : '');
   const entrega = (p) => (p.entrega.tipo === 'correios' ? p.entrega.nome + ', ' + p.entrega.endereco.cidade + ', ' + p.entrega.endereco.uf : p.entrega.nome);
   function cartao(p) {
     const s = passo(p);
     return '<article class="ficha-pedido" data-numero="' + p.numero + '"><header><strong>' + p.numero + '</strong><span>' + quando(p.criado) + '</span><span class="selo-situacao selo-situacao--' + p.situacao + '">' + SITUACAO[p.situacao] + '</span></header>' + avisos(p) + itens(p)
       + '<p class="ficha-pedido__quem">' + e(p.cliente.nome) + '<br>' + e(entrega(p)) + '</p><p class="ficha-pedido__conta">' + (p.sai && ['pago', 'producao', 'pronto'].includes(p.situacao) ? '<span' + (p.atrasado ? ' class="atrasado"' : '') + '>' + (p.atrasado ? 'Atrasado: era até ' : 'Sai até ') + dia(p.sai) + '</span>' : '<span></span>') + '<strong>' + reais(p.total) + '</strong></p>'
-      + (p.presente && p.presente.sim ? '<p class="ficha-pedido__nota">Embrulhar para presente' + (p.presente.mensagem ? ', com recado' : '') + '</p>' : '') + (p.nota ? '<p class="ficha-pedido__nota">' + e(p.nota) + '</p>' : '') + '<div class="ficha-pedido__botoes">' + (s ? '<button class="botao botao--primario botao--pequeno" type="button" data-ir="' + s[0] + '">' + s[1] + '</button>' : '') + '<button class="botao botao--contorno botao--pequeno" type="button" data-ver>Ver tudo</button></div></article>';
+      + (p.presente && p.presente.sim ? '<p class="ficha-pedido__nota">É presente: caixa sem preço' + (p.presente.mensagem ? ' e com o cartão do recado' : '') + '</p>' : '') + (p.nota ? '<p class="ficha-pedido__nota">' + e(p.nota) + '</p>' : '') + '<div class="ficha-pedido__botoes">' + (s ? '<button class="botao botao--primario botao--pequeno" type="button" data-ir="' + s[0] + '">' + s[1] + '</button>' : '') + '<button class="botao botao--contorno botao--pequeno" type="button" data-ver>Ver tudo</button></div></article>';
   }
 
   const FALTAS = {

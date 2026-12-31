@@ -3,6 +3,7 @@
 import { Aviso, agora, json, limpar, reais, soDigitos } from '../util.js';
 import { conferirItens } from '../precos.js';
 import { hojeSinop, iso } from '../datas.js';
+import { vivos } from '../pedidos.js';
 
 const VENDIDO = ['pago', 'producao', 'pronto', 'enviado', 'entregue'];
 const arrumar = (v) => limpar(v, 40).toUpperCase().replace(/\s/g, '');
@@ -36,6 +37,10 @@ async function jaComprou(telefone, { armazem, env, grupo }) {
 export async function antesDeCriar(p, corpo, ctx) {
   if (corpo.cupom === undefined || corpo.cupom === null || corpo.cupom === '') return;
   const { c, codigo, desconto } = await conferir(corpo.cupom, p.subtotal, ctx.guarda);
+  const presos = c.limite || c.primeira ? (await vivos(p, ctx)).filter((x) => x.cupom === codigo) : [];
+  const meu = presos.find((x) => x.cliente?.telefone === p.cliente.telefone);
+  if (meu && (c.limite || c.primeira)) recusar(`O cupom ${codigo} já está em outro pedido seu, que espera o pagamento. Pague por ele, ou tire o cupom daqui.`);
+  if (c.limite && presos.length + ((await ctx.guarda.numeros(`cupom-uso:${codigo}`))[`cupom-uso:${codigo}`] || 0) >= c.limite) recusar(`O cupom ${codigo} esgotou.`);
   if (c.primeira && await jaComprou(p.cliente.telefone, ctx)) recusar(`O cupom ${codigo} vale só na primeira compra. Tire o cupom para continuar.`);
   if (p.subtotal - desconto + p.frete <= 0) recusar(`Com o cupom ${codigo} não sobra valor para pagar pelo site. Chame no WhatsApp que fechamos por lá.`);
   p.cupom = codigo;

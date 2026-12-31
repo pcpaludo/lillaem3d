@@ -228,8 +228,18 @@ const b = ev.target.closest('[data-menos], [data-mais]');
 if (!b) return;
 const n = qtd + (b.hasAttribute('data-mais') ? 1 : -1);
 if (n > DADOS.maximo) { dizer(maisQueOMaximo(p.nome), true); return; }
+if (n > qtd && !cabe(true, n)) return;
 qtd = Math.max(1, n); dizer(''); pintar();
 });
+function cabe(exato, n) {
+const sobrou = Number(form.dataset.restam), it = item();
+if (!sobrou) return true;
+const pecas = (i, q) => { const o = p.opcoes && p.opcoes.find((k) => k.id === i.opcao); return q * (o ? o.pecas : 1); };
+const ja = sacola.ler().filter((i) => i.slug === it.slug && !(exato && i.opcao === it.opcao)).reduce((s, i) => s + pecas(i, i.qtd), 0);
+if (ja + pecas(it, n || it.qtd) <= sobrou) return true;
+dizer((sobrou === 1 ? 'Resta 1' : 'Restam ' + sobrou) + (ja ? ', contando o que já está na sacola.' : '.'), true);
+return false;
+}
 function valer() {
 if (conferirNome(true)) { dizer(''); return true; }
 campo.focus();
@@ -237,12 +247,12 @@ return false;
 }
 form.addEventListener('submit', (ev) => {
 ev.preventDefault();
-if (!valer()) return;
+if (!valer() || !cabe(true)) return;
 if (!sacola.por(item(), true)) { dizer(maisQueOMaximo(p.nome), true); return; }
 location.href = '/finalizar/';
 });
 form.querySelector('[data-por]').addEventListener('click', () => {
-if (!valer()) return;
+if (!valer() || !cabe(false)) return;
 if (!sacola.por(item())) { dizer(maisQueOMaximo(p.nome), true); return; }
 abrirGaveta(p.nome + ' na sacola.');
 });
@@ -366,20 +376,22 @@ if (x.name !== 'AbortError') copiar(link); // fechar a janela de compartilhar n�
 })();
 (function () {
 'use strict';
-const L = window.Lilla, doc = document, form = doc.querySelector('form[data-compra]'), cartoes = Array.from(doc.querySelectorAll('.peca[data-vende]'));
+const L = window.Lilla, doc = document, form = doc.querySelector('form[data-compra]'), cartoes = Array.from(doc.querySelectorAll('.peca[data-vende], .nicho--loja:not(.nicho--vazio), .grava'));
 if (!L || !form && !cartoes.length) return;
-const { PRODUTOS, ICONE, e } = L, restam = (n) => (n === 1 ? 'Resta 1' : 'Restam ' + n);
+const { PRODUTOS, ICONE, e, reais } = L, restam = (n) => (n === 1 ? 'Resta 1' : 'Restam ' + n);
 const novo = (tag, classe, html) => { const x = doc.createElement(tag); x.className = classe; x.innerHTML = html; return x; };
 const zapDe = (p, n) => L.zap(n === 0 ? 'Olá! Vi no site que ' + p.nome + ' esgotou. Quando tem de novo?' : 'Olá! Vi no site e quero ' + p.nome + '.');
 function naEstante(d) {
 cartoes.forEach((li) => {
-const slug = li.querySelector('a').getAttribute('href').split('/').filter(Boolean).pop(), p = PRODUTOS[slug], n = d.restam[slug], fora = d.pausadas.includes(slug) || n === 0;
-const etiqueta = li.querySelector('.peca__etiqueta'), selo = li.querySelector('.peca__vende'), acao = li.querySelector('.peca__acao');
+const slug = li.querySelector('a').getAttribute('href').split('#')[0].split('/').filter(Boolean).pop(), p = PRODUTOS[slug], n = d.restam[slug], fora = d.pausadas.includes(slug) || n === 0;
+const etiqueta = li.querySelector('.peca__etiqueta, .nicho__etiqueta, .grava__etiqueta'), selo = li.querySelector('.peca__vende'), acao = li.querySelector('.peca__acao'), escolher = li.matches('.grava') && li.querySelector('.botao--cartao'), preco = li.querySelector('.preco, .nicho__preco');
 if (!p || !etiqueta || !fora && !n) return;
 if (fora && selo) selo.remove();
 etiqueta.append(novo('span', 'peca__restam', n === 0 ? 'Esgotado' : fora ? 'Pelo WhatsApp' : restam(n)));
+if (!fora && p.opcoes && preco && p.opcoes.some((o) => o.pecas > n)) { const o = p.opcoes.filter((k) => k.pecas <= n).pop(); if (o) preco.textContent = o.pecas > 1 ? o.pecas + ' por ' + reais(o.preco) : reais(o.preco) + ' cada'; }
 if (!fora) return;
 li.removeAttribute('data-vende');
+if (escolher) { escolher.href = zapDe(p, n); escolher.textContent = 'WhatsApp'; escolher.setAttribute('aria-label', 'Chame no WhatsApp: ' + p.nome); }
 if (acao) acao.innerHTML = '<a class="botao botao--cartao" href="' + e(zapDe(p, n)) + '" aria-label="Chame no WhatsApp: ' + e(p.nome) + '">Chame no WhatsApp</a>';
 });
 }
@@ -396,6 +408,7 @@ return;
 }
 if (!n) return;
 fechar.before(novo('p', 'compra__restam', restam(n)));
+form.dataset.restam = n; /* o loja.js não deixa passar disso */
 if (!p.opcoes) return;
 const radios = Array.from(form.querySelectorAll('[name="opcao"]')), cabe = (r) => p.opcoes.find((o) => o.id === r.value).pecas <= n;
 radios.forEach((r) => { r.disabled = !cabe(r); });

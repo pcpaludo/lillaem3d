@@ -98,6 +98,7 @@ export async function aplicarPagamento(armazem, numero, r) {
     const a = p.pagamento;
     if (r.estado === 'aprovado') {
       if (r.moeda && r.moeda !== 'BRL') return false;
+      if (p.situacao === 'cancelado' && a.estado === 'aprovado' && a.id === r.id) return false;
       if (p.situacao !== 'aguardando' && p.situacao !== 'cancelado') {
         /* segundo pagamento no mesmo pedido: o painel avisa para devolver */
         if (a.id === r.id || p.sobra?.some((x) => x.id === r.id)) return false;
@@ -115,6 +116,7 @@ export async function aplicarPagamento(armazem, numero, r) {
       return true;
     }
     if (r.estado === 'devolvido') {
+      if (p.sobra?.some((x) => x.id === r.id)) { p.sobra = p.sobra.filter((x) => x.id !== r.id); return true; }
       if (p.situacao === 'devolvido' || p.situacao === 'aguardando') return false;
       p.pagamento = { ...a, estado: 'devolvido' };
       marcar(p, 'devolvido', 'pagamento');
@@ -147,6 +149,9 @@ export async function receberAviso(id, { armazem, env }) {
   await aplicarPagamento(armazem, r.pedido, r);
   return true;
 }
+
+/** Pedidos que ainda podem ser pagos: seguram peça e cupom até o Pix vencer (24 h) ou o link do cartão (72 h). */
+export const vivos = async (p, { armazem, env, grupo }) => (await armazem.listar({ situacoes: ['aguardando'], limite: 500, ...(env.DB ? {} : { grupo }) })).filter((x) => x.numero !== p.numero && (x.pagamento.expira || new Date(Date.parse(x.atualizado) + 2592e5).toISOString()) > agora());
 
 const venceu = (p) => p.pagamento.meio === 'pix' && p.pagamento.expira && p.pagamento.expira < agora();
 
