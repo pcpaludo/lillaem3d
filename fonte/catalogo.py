@@ -164,12 +164,12 @@ def etiquetas(p, v, site):
 
 def linhas_preco(slugs, vende, pecas, reais, endereco):
     """{% precos_loja a,b %}: as linhas da tabela de preço, uma por kit, tiradas de loja.json. Peça pausada some da tabela."""
-    saida = []
+    saida, junto = [], lambda v: reais(v).replace(" ", "&nbsp;")
     for slug in slugs.split(","):
         if slug not in vende:
             continue
         p, v = pecas[slug], vende[slug]
         for o in opcoes(v):
             nome = p["nome"] + (f', {o["nome"][0].lower()}{o["nome"][1:]}' if o["id"] else "")
-            saida.append(f'<tr><th scope="row"><a href="{link(endereco(p), o)}">{nome}</a></th><td>{reais(o["preco"])}</td><td>{reais(round(o["preco"] / o["pecas"], 2))}</td></tr>')
+            saida.append(f'<tr><th scope="row"><a href="{link(endereco(p), o)}">{nome}</a></th><td>{junto(o["preco"])}</td><td>{junto(round(o["preco"] / o["pecas"], 2))}</td></tr>')
     return "\n".join(saida)
