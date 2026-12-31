@@ -943,6 +943,7 @@ def principal():
         for c in [a["caminho"]] + a.get("apelidos", []):
             linhas += [f"{quote(c)} {alvo} 302", f"{quote(c)}/ {alvo} 302"]
     linhas += [f'/pecas/{p["antigo"]}{b} /pecas/{p["slug"]}/ 301' for p in PECAS if p.get("antigo") for b in ("", "/")]
+    linhas += catalogo.ATALHOS if ABERTA else []
     (SAIDA / "_redirects").write_text("\n".join(linhas) + "\n", encoding="utf-8")
     cab = ler(FONTE / "partes" / "_headers").replace("{{scripts_soltos}}", " ".join(sorted(scripts_soltos)))
     if ABERTA:

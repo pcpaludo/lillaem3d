@@ -32,6 +32,8 @@ FICHAS = {
 }
 AVISO = "LOJA EM TESTE. Não cadastre este arquivo no Google nem na Meta: as peças ainda não estão à venda. Ele fica pronto quando a loja for ligada."
 MOEDA = "BRL"
+# Endereços próprios para anúncio e bio. Levam à parte certa da página que já existe, para não haver duas páginas iguais brigando na busca.
+ATALHOS = [f"/{a}{b} {alvo} 301" for a, alvo in (("presentes-com-nome", "/presentes/#com-nome"), ("lembrancinhas-religiosas", "/religiosos/#lembrancinhas")) for b in ("", "/")]
 
 
 def limpo(texto):
