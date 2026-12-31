@@ -383,7 +383,7 @@ def medidas_loja(fotos, servidor, navegador):
 
 def dados_servidor(produtos):
     """fonte/servidor/dados.js: o que o servidor da loja precisa saber. Refeito a cada build."""
-    d = {"nome": SITE["nome"], "site": SITE["url"], "dominio": SITE["url"].split("//")[1], "modo": LOJA["modo"], "cidade": SITE["cidade"], "uf": SITE["uf"], "cep": LOJA["cep_origem"],
+    d = {"nome": SITE["nome"], "site": SITE["url"], "dominio": SITE["url"].split("//")[1], "modo": LOJA["modo"], "cidade": SITE["cidade"], "uf": SITE["uf"], "cep": LOJA["cep_origem"], "whatsapp": SITE["whatsapp"],
          "vendedor": all(LOJA["vendedor"].get(k) for k in ("nome", "documento", "endereco")), "maximo": LOJA["maximo_por_peca"], "prazo": {"pronta": LOJA["prazo_pronta"], "encomenda": LOJA["prazo_encomenda"]},
          "sinop": {k: centavos(v) for k, v in LOJA["sinop"].items()}, "caixas": LOJA["caixas"], "produtos": produtos}
     texto = "/* Feito por fonte/build.py a partir de fonte/dados/loja.json e pecas.json. Não edite aqui. */\nexport const LOJA = " + json.dumps(d, ensure_ascii=False, indent=1) + ";\n"

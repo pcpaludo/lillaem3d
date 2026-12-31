@@ -1,4 +1,4 @@
-/* Faz o papel do ViaCEP, da BrasilAPI, da SuperFrete e do Mercado Pago nos testes. Porta 9911. */
+/* Faz o papel do ViaCEP, da BrasilAPI, da SuperFrete, do Mercado Pago, do ntfy e do Resend nos testes. Porta 9911. */
 import http from 'node:http';
 const CEPS = {
   '78005370': { logradouro: 'Rua Barão de Melgaço', bairro: 'Centro Norte', localidade: 'Cuiabá', uf: 'MT' }, '78550000': { logradouro: '', bairro: '', localidade: 'Sinop', uf: 'MT' },
@@ -9,7 +9,7 @@ const estado = { pagamentos: {}, preferencias: {}, chamadas: [], falhar: {}, n: 
 const ler = (r) => new Promise((ok) => { let s = ''; r.on('data', (c) => { s += c; }); r.on('end', () => ok(s)); });
 const mandar = (res, d, st = 200) => { res.writeHead(st, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(d)); };
 http.createServer(async (req, res) => {
-  const u = new URL(req.url, 'http://x'), corpo = await ler(req), c = corpo ? JSON.parse(corpo) : null; let m;
+  const u = new URL(req.url, 'http://x'), corpo = await ler(req), c = corpo ? (u.pathname.startsWith('/ntfy/') ? corpo : JSON.parse(corpo)) : null; let m;
   if (u.pathname.startsWith('/controle/')) {
     const k = u.pathname.split('/')[2];
     if (k === 'estado') return mandar(res, estado);
@@ -38,5 +38,14 @@ http.createServer(async (req, res) => {
   if ((m = u.pathname.match(/^\/v1\/payments\/(\d+)$/))) { const p = estado.pagamentos[m[1]]; if (!p) return mandar(res, { message: 'Payment not found' }, 404); if (req.method === 'PUT') p.status = c.status; return mandar(res, p); }
   if (u.pathname === '/v1/payments/search') return mandar(res, { results: Object.values(estado.pagamentos).filter((p) => p.external_reference === u.searchParams.get('external_reference')), paging: {} });
   if (u.pathname === '/checkout/preferences') { const id = 'pref-' + estado.n++; estado.preferencias[id] = c; return mandar(res, { id, init_point: 'https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=' + id, sandbox_init_point: 'x' }, 201); }
+  /* envio: ntfy, Resend e o carrinho da SuperFrete. O estado.falhar.<nome> pode ser 1 (erro 500), 'lento' (não responde a tempo) ou um número de erro */
+  const falha = async (nome) => { const f = estado.falhar[nome]; if (!f) return false; if (f === 'lento') { await new Promise((ok) => setTimeout(ok, 15000)); mandar(res, { ok: 1 }); } else mandar(res, { message: 'fora do ar', errors: { 'to.document': ['documento recusado'] } }, f > 99 ? f : 500); return true; };
+  if (req.method === 'POST' && u.pathname.startsWith('/ntfy/')) { estado.chamadas.at(-1).h.titulo = req.headers.title; estado.chamadas.at(-1).h.abre = req.headers.click; if (await falha('ntfy')) return; return mandar(res, { id: 'aviso' + estado.n++, event: 'message' }); }
+  if (req.method === 'POST' && u.pathname === '/resend/emails') { estado.chamadas.at(-1).h.idem = req.headers['idempotency-key']; if (await falha('resend')) return; if (req.headers.authorization !== 'Bearer token-email' || !req.headers['user-agent']) return mandar(res, { name: 'restricted_api_key', message: 'recusado' }, 401); return mandar(res, { id: 'email-' + estado.n++ }); }
+  if (req.method === 'POST' && u.pathname === '/api/v0/cart') {
+    if (await falha('carrinho')) return;
+    if (req.headers.authorization !== 'Bearer token-frete' || !req.headers['user-agent']) return mandar(res, { message: 'Unauthenticated.' }, 401);
+    return mandar(res, { id: 'SF' + estado.n++, status: 'pending', price: 12.71 });
+  }
   mandar(res, { message: 'rota ' + u.pathname }, 404);
 }).listen(Number(process.env.MOCK || 9911), () => console.log('mock pronto'));
