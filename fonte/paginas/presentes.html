@@ -1,6 +1,8 @@
 <!--
 titulo: Presente personalizado em Sinop, MT | Lilla em 3D
 descricao: Chaveiro com nome, escultura, dragão articulado, porta-joias e outros presentes em impressão 3D, feitos em Sinop, MT. Entrega na cidade ou retirada.
+titulo_loja: Presente com nome: cruz, estojo e suporte | Lilla em 3D
+descricao_loja: Cruz de mesa, estojo e suporte de controle com o nome de quem ganha, já no preço. Escreva o nome, veja como fica e compre no site.
 caminho: /presentes/
 migalha: Presentes
 capa: escultura-mulher-com-passaro
@@ -24,18 +26,29 @@ chamada: nao
     </figure>
   </div>
 </section>
-<section class="secao" aria-labelledby="lista-titulo">
+{% se_loja %}<section class="secao" id="com-nome" aria-labelledby="com-nome-titulo">
+  <div class="container">
+    <div class="cabeca-secao">
+      <h2 class="titulo-secao" id="com-nome-titulo">Presentes com nome</h2>
+      <p class="intro">O nome já está no preço. Na página da peça, escreva o nome, veja como fica e compre. Cada uma é feita depois do pedido e sai em até {% prazo encomenda %}. Mandamos para todo o Brasil.</p>
+    </div>
+    <ul class="grade-pecas">
+      {% pecas cruz-florida-com-nome,estojo-com-nome,suporte-de-controle-onda %}
+    </ul>
+  </div>
+</section>{% fim %}
+<section class="secao{% se_loja %} secao--junta{% fim %}" aria-labelledby="lista-titulo">
   <div class="container">
     <div class="cabeca-secao"><h2 class="titulo-secao" id="lista-titulo">Para dar ideia</h2></div>
     <ul class="grade-pecas">
-      {% pecas mini-jesus-com-ovelhinha,vaso,escultura-mulher-com-passaro,estojo-com-nome,dragao-articulado,suporte-de-controle-onda,caveira-porta-joias,batata-frita-articulada %}
+      {% se_loja %}{% pecas mini-jesus-com-ovelhinha,vaso,escultura-mulher-com-passaro,dragao-articulado,porta-controle-de-parede,caveira-porta-joias,batata-frita-articulada %}{% senao %}{% pecas mini-jesus-com-ovelhinha,vaso,escultura-mulher-com-passaro,estojo-com-nome,dragao-articulado,suporte-de-controle-onda,caveira-porta-joias,batata-frita-articulada %}{% fim %}
     </ul>
   </div>
 </section>
 <section class="secao secao--papel" aria-labelledby="ideias-titulo">
   <div class="container">
     <div class="cabeca-secao">
-      <h2 class="titulo-secao" id="ideias-titulo">Com o nome de quem ganha</h2>
+      <h2 class="titulo-secao" id="ideias-titulo">{% se_loja %}Outras ideias com nome{% senao %}Com o nome de quem ganha{% fim %}</h2>
       <p class="intro">Nome, data, frase curta ou desenho, em até quatro cores.</p>
     </div>
     <ul class="lista-ideias">

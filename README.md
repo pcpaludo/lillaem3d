@@ -24,6 +24,7 @@ A ideia do site é uma estante: cada peça num vão colorido, com etiqueta de pr
 | Ajustar o simulador ou a tabela de chaveiros | `fonte/dados/faixas.json` |
 | Preço, prazo, frete ou peças da loja (botão Comprar) | `fonte/dados/loja.json`. O guia inteiro está em `fonte/servidor/LEIA.md` |
 | Ligar, testar ou desligar a loja | Campo `modo` em `loja.json`: `desligada`, `teste` ou `ligada` |
+| Pôr as peças no Google Shopping e no catálogo do Instagram | `fonte/CATALOGO.md` |
 | Ver e andar com os pedidos | https://lillaem3d.com.br/painel/ (com a loja ligada) |
 
 Depois de qualquer mudança:

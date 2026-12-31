@@ -19,6 +19,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+import catalogo
+
 RAIZ = Path(__file__).resolve().parent.parent
 FONTE = RAIZ / "fonte"
 SAIDA = RAIZ / "site"
@@ -708,6 +710,8 @@ class Montador(Vitrine):
             return vendedor(resto)
         if nome == "copia":
             return self.fotos.copiar(resto)
+        if nome == "precos_loja":
+            return catalogo.linhas_preco(resto, VENDE, POR_SLUG, reais, endereco)
         if nome == "prazo":
             return uteis(LOJA["prazo_" + resto])
         if nome == "bolinhas":
@@ -807,15 +811,13 @@ def ld_faq(itens):
          "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", d["resposta"])}} for d in itens]}
 
 
-def ld_produto(p, url, imagens):
+def ld_produto(p, url, imagens, fotos):
     bloco = {"@type": "Product", "@id": url + "#peca", "name": p["nome"], "description": f'{p["texto"]} {p["detalhe"]}',
              "image": imagens, "url": url, "brand": {"@type": "Brand", "name": SITE["nome"]}, "category": GRUPOS[p["grupo"]]["titulo"]}
     v = VENDE.get(p["slug"])
-    if v and v.get("opcoes"):
-        precos = [o["preco"] for o in v["opcoes"]["lista"]]
-        bloco["offers"] = {"@type": "AggregateOffer", "url": url, "lowPrice": f"{min(precos):.2f}", "highPrice": f"{max(precos):.2f}", "offerCount": len(precos), "priceCurrency": "BRL",
-                           "availability": "https://schema.org/InStock", "seller": {"@id": SITE["url"] + "/#negocio"}}
-    elif p.get("preco"):
+    if v:
+        return catalogo.ld_compra(bloco, p, v, SITE, LOJA, fotos)
+    if p.get("preco"):
         bloco["offers"] = {"@type": "Offer", "url": url, "price": f'{p["preco"]:.2f}', "priceCurrency": "BRL",
                            "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                            "seller": {"@id": SITE["url"] + "/#negocio"}}
@@ -823,9 +825,6 @@ def ld_produto(p, url, imagens):
         lotes = tabela_chaveiro()
         bloco["offers"] = {"@type": "AggregateOffer", "url": url, "lowPrice": f"{lotes[0][1]}.00", "highPrice": f"{lotes[-1][2]}.00",
                            "offerCount": len(lotes), "priceCurrency": "BRL", "availability": "https://schema.org/InStock"}
-    if v and LOJA["modo"] == "ligada":
-        bloco["offers"]["hasMerchantReturnPolicy"] = {"@type": "MerchantReturnPolicy", "applicableCountry": "BR", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 7,
-                                                      "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn"}
     return bloco
 
 
@@ -966,6 +965,8 @@ def principal():
             meta.update({k[:-5]: v for k, v in meta.items() if k.endswith("_loja")})
         if meta.get("loja") == "sim" and not ABERTA or meta.get("loja") == "teste" and LOJA["modo"] != "teste":
             continue
+        if ABERTA:  # titulo_loja e descricao_loja, no topo da página, valem com a loja aberta
+            meta.update({k[:-5]: v for k, v in meta.items() if k.endswith("_loja")})
         blocos = []
         if meta["caminho"] == "/":
             blocos.append({"@type": "WebSite", "@id": SITE["url"] + "/#site", "url": SITE["url"] + "/", "name": SITE["nome"], "alternateName": ["lillaem3d", "Lilla em 3D Sinop"], "inLanguage": "pt-BR",
@@ -1022,6 +1023,7 @@ def principal():
         }
         if p["slug"] in VENDE:
             v = VENDE[p["slug"]]
+            meta["preco_og"] += catalogo.etiquetas(p, v, SITE)
             inicial = next((o for o in v["opcoes"]["lista"] if o["id"] == v["opcoes"]["inicial"]), None) if v.get("opcoes") else None
             valor = reais(inicial["preco"] if inicial else v["preco"])
             meta.update({
@@ -1036,7 +1038,7 @@ def principal():
                 "barra_botao": f'<a class="botao botao--primario botao--pequeno" href="{wa(meta["mensagem"])}" tabindex="-1">{ICONES["mensagem"]}{meta["botao_barra"]}</a>',
             })
         imagens = [SITE["url"] + fotos.pegar(f["arquivo"])["jpg"][-1][1] for f in p["fotos"]]
-        publicar(meta, modelo, "peca", [ld_migalhas([("Início", "/"), ("Peças", "/pecas/"), (p["nome"], caminho)]), ld_produto(p, SITE["url"] + caminho, imagens)])
+        publicar(meta, modelo, "peca", [ld_migalhas([("Início", "/"), ("Peças", "/pecas/"), (p["nome"], caminho)]), ld_produto(p, SITE["url"] + caminho, imagens, fotos)])
 
     # Arquivos de apoio
     shutil.copy(FONTE / "capas" / "inicio.jpg", SAIDA / "img" / "capa.jpg")  # endereço antigo, ainda guardado em prévias de link
@@ -1053,8 +1055,11 @@ def principal():
         for c in [a["caminho"]] + a.get("apelidos", []):
             linhas += [f"{quote(c)} {alvo} 302", f"{quote(c)}/ {alvo} 302"]
     linhas += [f'/pecas/{p["antigo"]}{b} /pecas/{p["slug"]}/ 301' for p in PECAS if p.get("antigo") for b in ("", "/")]
+    linhas += catalogo.ATALHOS if ABERTA else []
     (SAIDA / "_redirects").write_text("\n".join(linhas) + "\n", encoding="utf-8")
     cab = ler(FONTE / "partes" / "_headers").replace("{{scripts_soltos}}", " ".join(sorted(scripts_soltos)))
+    if ABERTA:
+        cab += catalogo.gravar(SAIDA, catalogo.itens(VENDE, POR_SLUG, GRUPOS, SITE, fotos, LOJA, endereco), SITE, LOJA)
     (SAIDA / "_headers").write_text(cab, encoding="utf-8")
     (SAIDA / "site.webmanifest").write_text(json.dumps({
         "name": SITE["nome"], "short_name": SITE["nome"], "lang": "pt-BR", "start_url": "/", "display": "browser",
