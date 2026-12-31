@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel de pedidos | Lilla em 3D</title>
-<meta name="description" content="Pedidos da loja.">
+<title>Painel da loja | Lilla em 3D</title>
+<meta name="description" content="Pedidos, peças e cupons da loja.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://lillaem3d.com.br/painel/">
 <meta name="theme-color" content="#CDBADD">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Lilla em 3D">
-<meta property="og:title" content="Painel de pedidos | Lilla em 3D">
-<meta property="og:description" content="Pedidos da loja.">
+<meta property="og:title" content="Painel da loja | Lilla em 3D">
+<meta property="og:description" content="Pedidos, peças e cupons da loja.">
 <meta property="og:url" content="https://lillaem3d.com.br/painel/">
 <meta property="og:image" content="https://lillaem3d.com.br/img/capa-inicio.0404ad39.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Painel de pedidos | Lilla em 3D">
+<meta property="og:image:alt" content="Painel da loja | Lilla em 3D">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
@@ -27,7 +27,7 @@
 <link rel="preload" href="/fonts/fraunces-latin-600.3a1de771.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dmsans-latin-var.45f2e08e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/lilla.e597d35cec.css">
-<link rel="stylesheet" href="/css/compra.c156d68546.css">
+<link rel="stylesheet" href="/css/compra.83b7d164d8.css">
 <noscript><style>.topo__menu,.monta,.chaveiro__campos fieldset,.chaveiro__nome{display:none!important}</style></noscript>
 </head>
 <body class="pagina-painel">
@@ -75,21 +75,27 @@
 <main id="conteudo" tabindex="-1">
 <section class="container painel" data-painel>
   <form class="painel__entrar" data-entrar hidden novalidate>
-    <h1 class="fecha__titulo">Painel de pedidos</h1>
+    <h1 class="fecha__titulo">Painel da loja</h1>
     <div class="campo"><label class="campo__rotulo" for="p-senha">Senha</label><input class="campo__entrada" id="p-senha" name="senha" type="password" autocomplete="current-password" required></div>
     <p class="aviso-erro" role="alert" hidden></p>
     <button class="botao botao--primario" type="submit">Entrar</button>
   </form>
   <div data-dentro hidden>
     <header class="painel__topo">
-      <div><h1 class="fecha__titulo">Pedidos</h1><p class="painel__mes" data-mes></p></div>
+      <h1 class="fecha__titulo">Painel da loja</h1>
       <button class="botao botao--contorno botao--pequeno" type="button" data-sair hidden>Sair</button>
     </header>
-    <div class="painel__faltas" data-faltas hidden></div>
-    <div class="painel__busca"><label class="sr" for="p-busca">Procurar</label><input class="campo__entrada" id="p-busca" type="search" placeholder="Procurar por número, nome ou WhatsApp"></div>
-    <div class="filtros painel__filtros" role="group" aria-label="Mostrar os pedidos" data-filtros-painel></div>
-    <p class="aviso-erro" role="alert" data-erro hidden></p>
-    <div class="painel__lista" data-lista aria-live="polite"></div>
+    <div class="painel__abas" role="tablist" aria-label="Partes do painel" data-abas></div>
+    <div id="aba-pedidos" role="tabpanel" aria-labelledby="t-pedidos" data-pedidos>
+      <h2 class="sr">Pedidos</h2>
+      <p class="painel__mes" data-mes></p>
+      <div class="painel__faltas" data-faltas hidden></div>
+      <div class="painel__busca"><label class="sr" for="p-busca">Procurar</label><input class="campo__entrada" id="p-busca" type="search" placeholder="Procurar por número, nome ou WhatsApp"></div>
+      <div class="filtros painel__filtros" role="group" aria-label="Mostrar os pedidos" data-filtros-painel></div>
+      <p class="aviso-erro" role="alert" data-erro hidden></p>
+      <div class="painel__lista" data-lista aria-live="polite"></div>
+    </div>
+    <div class="painel__aba" id="aba-outra" role="tabpanel" data-outra hidden></div>
   </div>
   <p class="acompanha__espera" data-abrindo>Abrindo…</p>
 </section>
@@ -127,6 +133,6 @@
   <p class="container rodape__base">© 2026 Lilla em 3D</p>
 </footer>
 <script src="/js/site.97cb94c649.js" defer></script>
-<script src="/js/loja.f549d85142.js" defer></script><script src="/js/painel.bca16d6d8c.js" defer></script>
+<script src="/js/loja.f549d85142.js" defer></script><script src="/js/painel.e513337552.js" defer></script>
 </body>
 </html>

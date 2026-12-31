@@ -1,10 +1,15 @@
-/* Lilla em 3D: o painel de pedidos. Feito para o celular: a fila do que falta fazer, com o nome a gravar bem à vista. */
+/* Lilla em 3D: o painel da loja. Feito para o celular: a fila do que falta fazer, com o nome a gravar bem à vista.
+   Aba e botão novos vêm dos arquivos painel-*.js, que entram antes deste:
+     LillaPainel.abas.push({ id, nome, abrir(el, api) })                      uma aba; abrir pode devolver uma promessa
+     LillaPainel.acoes.push((pedido, { api, refazer, avisar }) => elemento)    um bloco na ficha do pedido, ou null
+   refazer(pedido) redesenha a ficha (sem pedido, busca de novo) e avisar(texto, 'erro') escreve na ficha (sem 'erro', recado comum). */
 (function () {
   'use strict';
   const L = window.Lilla, doc = document, caixa = doc.querySelector('[data-painel]');
   if (!L || !caixa) return;
   const { reais, e, dia, api, ICONE, PRODUTOS } = L;
   const $ = (s) => caixa.querySelector(s), janela = doc.querySelector('[data-janela]'), entrar = $('[data-entrar]'), dentro = $('[data-dentro]'), lista = $('[data-lista]'), erro = $('[data-erro]'), filtros = $('[data-filtros-painel]'), busca = doc.getElementById('p-busca');
+  const P = (window.LillaPainel = window.LillaPainel || { abas: [], acoes: [] }), ORDEM = ['pecas', 'cupons', 'resumo'];
   const NOMES = { fazer: 'Fazer', fazendo: 'Fazendo', prontos: 'Prontos', enviados: 'Enviados', esperando: 'Esperando pagar', fechados: 'Fechados', todos: 'Todos' };
   const SITUACAO = { aguardando: 'Esperando pagar', pago: 'Pago, falta fazer', producao: 'Fazendo', pronto: 'Pronto', enviado: 'Enviado', entregue: 'Entregue', cancelado: 'Cancelado', devolvido: 'Devolvido' };
   const VAZIO = { fazer: 'Nada para fazer agora. Pedido pago aparece aqui.', fazendo: 'Nenhuma peça em produção.', prontos: 'Nenhuma peça esperando sair.', enviados: 'Nenhum pedido a caminho.', esperando: 'Ninguém com pagamento pendente.', fechados: 'Nenhum pedido fechado ainda.', todos: 'Nenhum pedido ainda.' };
@@ -37,12 +42,15 @@
       return '<li>' + (foto ? '<img src="' + foto + '" alt="" width="56" height="56" loading="lazy">' : '') + '<div><span>' + l.qtd + ' x ' + e(l.nome) + (l.opcao ? ', ' + e(l.opcao.nome) : '') + '</span>' + (l.gravar ? '<strong class="gravar">' + e(l.gravar) + '</strong><button class="botao-texto" type="button" data-copiar="' + e(l.gravar) + '">Copiar nome</button>' : '') + (l.liso ? '<strong>Sem nome</strong>' : '') + (l.selos ? '<strong>Selos: ' + l.selos.map((s) => e(s.nome)).join(', ') + '</strong>' : '') + '</div></li>';
     }).join('') + '</ul>';
   }
+  const cupomDe = (p) => (p.cupom ? p.cupom.codigo || p.cupom : '');
+  /** O embrulho, com o recado pronto para copiar no cartão. */
+  const presente = (p) => (p.presente && p.presente.sim ? linhaDado('Presente', 'Vai embrulhado' + (p.presente.mensagem ? ', com este recado:<span class="recado-presente">' + e(p.presente.mensagem) + '</span><button class="botao-texto" type="button" data-copiar="' + e(p.presente.mensagem) + '">Copiar recado</button>' : ', sem recado')) : '');
   const entrega = (p) => (p.entrega.tipo === 'correios' ? p.entrega.nome + ', ' + p.entrega.endereco.cidade + ', ' + p.entrega.endereco.uf : p.entrega.nome);
   function cartao(p) {
     const s = passo(p);
     return '<article class="ficha-pedido" data-numero="' + p.numero + '"><header><strong>' + p.numero + '</strong><span>' + quando(p.criado) + '</span><span class="selo-situacao selo-situacao--' + p.situacao + '">' + SITUACAO[p.situacao] + '</span></header>' + avisos(p) + itens(p)
       + '<p class="ficha-pedido__quem">' + e(p.cliente.nome) + '<br>' + e(entrega(p)) + '</p><p class="ficha-pedido__conta">' + (p.sai && ['pago', 'producao', 'pronto'].includes(p.situacao) ? '<span' + (p.atrasado ? ' class="atrasado"' : '') + '>' + (p.atrasado ? 'Atrasado: era até ' : 'Sai até ') + dia(p.sai) + '</span>' : '<span></span>') + '<strong>' + reais(p.total) + '</strong></p>'
-      + (p.nota ? '<p class="ficha-pedido__nota">' + e(p.nota) + '</p>' : '') + '<div class="ficha-pedido__botoes">' + (s ? '<button class="botao botao--primario botao--pequeno" type="button" data-ir="' + s[0] + '">' + s[1] + '</button>' : '') + '<button class="botao botao--contorno botao--pequeno" type="button" data-ver>Ver tudo</button></div></article>';
+      + (p.presente && p.presente.sim ? '<p class="ficha-pedido__nota">Embrulhar para presente' + (p.presente.mensagem ? ', com recado' : '') + '</p>' : '') + (p.nota ? '<p class="ficha-pedido__nota">' + e(p.nota) + '</p>' : '') + '<div class="ficha-pedido__botoes">' + (s ? '<button class="botao botao--primario botao--pequeno" type="button" data-ir="' + s[0] + '">' + s[1] + '</button>' : '') + '<button class="botao botao--contorno botao--pequeno" type="button" data-ver>Ver tudo</button></div></article>';
   }
 
   const FALTAS = {
@@ -54,7 +62,7 @@
     $('[data-mes]').textContent = dados.mes.n ? 'Este mês: ' + dados.mes.n + (dados.mes.n === 1 ? ' venda, ' : ' vendas, ') + reais(dados.mes.total) : 'Nenhuma venda este mês ainda.';
     filtros.innerHTML = Object.keys(NOMES).map((k) => '<button type="button" class="filtro" data-f="' + k + '" aria-pressed="' + (k === filtro && !busca.value.trim() ? 'true' : 'false') + '">' + NOMES[k] + (c[k] ? ' <b>' + c[k] + '</b>' : '') + '</button>').join('');
     lista.innerHTML = dados.pedidos.length ? dados.pedidos.map(cartao).join('') : '<p class="painel__vazio">' + (busca.value.trim() ? 'Nenhum pedido com "' + e(busca.value.trim()) + '".' : VAZIO[filtro]) + '</p>';
-    doc.title = (c.fazer ? '(' + c.fazer + ') ' : '') + 'Painel de pedidos | Lilla em 3D';
+    doc.title = (c.fazer ? '(' + c.fazer + ') ' : '') + 'Painel da loja | Lilla em 3D';
     const f = $('[data-faltas]');
     f.hidden = !dados.faltas.length;
     if (dados.faltas.length) f.innerHTML = '<details' + (dados.modo === 'teste' ? '' : ' open') + '><summary>Falta para vender de verdade: ' + dados.faltas.length + (dados.faltas.length === 1 ? ' coisa' : ' coisas') + '<span class="sanfona__icone" aria-hidden="true"></span></summary><ul>' + dados.faltas.map((k) => '<li><strong>' + FALTAS[k][0] + '</strong><span>' + FALTAS[k][1] + '</span></li>').join('') + '</ul></details>';
@@ -70,10 +78,12 @@
       if (minha !== vez) return;
       dados = d; erro.hidden = true; entrar.hidden = true; dentro.hidden = false;
       pintar();
+      if (aberta !== aba) mostrar(aba);
     } catch (x) {
       if (minha !== vez) return;
-      if (x.status === 401) { dentro.hidden = true; entrar.hidden = false; entrar.elements.senha.focus(); return; }
+      if (x.status === 401) { aberta = ''; dentro.hidden = true; entrar.hidden = false; entrar.elements.senha.focus(); return; }
       dentro.hidden = false; erro.textContent = x.message; erro.hidden = false;
+      if (aberta !== aba) mostrar('pedidos');
     } finally { if (minha === vez) { lista.removeAttribute('aria-busy'); $('[data-abrindo]').hidden = true; relogio = setTimeout(() => { if (!doc.hidden && !janela.open) carregar(true); }, 60000); } }
   }
 
@@ -90,14 +100,35 @@
       + linhaDado('Entrega', e(p.entrega.nome) + (p.situacao === 'aguardando' ? '' : ', chega até ' + dia(p.entrega.ate)))
       + (en && en.rua ? linhaDado('Endereço', e(en.rua + ', ' + en.numero + (en.complemento ? ', ' + en.complemento : '')) + '<br>' + e(en.bairro + ', ' + en.cidade + ', ' + en.uf) + '<br>CEP ' + L.mascaraCep(en.cep) + ' <button class="botao-texto" type="button" data-copiar="' + e([p.cliente.nome, en.rua + ', ' + en.numero + (en.complemento ? ', ' + en.complemento : ''), en.bairro, en.cidade + ', ' + en.uf, 'CEP ' + L.mascaraCep(en.cep)].join('\n')) + '">Copiar</button>') : '')
       + (cpf ? linhaDado('CPF, para a etiqueta', '<span data-cpf>***.***.***-' + cpf.slice(-2) + '</span> <button class="botao-texto" type="button" data-mostrar="' + cpf + '">Mostrar</button>') : '')
-      + (cx ? linhaDado('Caixa', cx.comprimento + ' x ' + cx.largura + ' x ' + cx.altura + ' cm, ' + cx.gramas + ' g') : '') + linhaDado('Rastreio', e(p.rastreio)) + linhaDado('Recado do cliente', e(p.recado))
-      + linhaDado('Pagamento', (MEIO[g.meio] || g.meio) + ', ' + (ESTADO[g.estado] || g.estado) + (g.pagoEm ? ' ' + quando(g.pagoEm) : '')) + linhaDado('Conta', 'Peças ' + reais(p.subtotal) + ' + entrega ' + reais(p.frete) + ' = <strong>' + reais(p.total) + '</strong>') + '</dl>'
+      + (cx ? linhaDado('Caixa', cx.comprimento + ' x ' + cx.largura + ' x ' + cx.altura + ' cm, ' + cx.gramas + ' g') : '') + linhaDado('Rastreio', e(p.rastreio)) + linhaDado('Recado do cliente', e(p.recado)) + presente(p)
+      + linhaDado('Pagamento', (MEIO[g.meio] || g.meio) + ', ' + (ESTADO[g.estado] || g.estado) + (g.pagoEm ? ' ' + quando(g.pagoEm) : '')) + linhaDado('Conta', 'Peças ' + reais(p.subtotal) + (p.desconto ? ' - desconto ' + reais(p.desconto) + (cupomDe(p) ? ' (cupom ' + e(cupomDe(p)) + ')' : '') : '') + ' + entrega ' + reais(p.frete) + ' = <strong>' + reais(p.total) + '</strong>') + '</dl>'
       + (['cancelado', 'devolvido'].includes(p.situacao) && g.estado === 'aprovado' ? '<p class="aviso-erro">O dinheiro só volta se você devolver no Mercado Pago. O painel não devolve sozinho.</p>' : '')
+      + '<div class="janela__extras" data-extras hidden></div><p class="janela__recado" role="status" data-recado hidden></p>'
       + '<form class="janela__nota" data-nota><label class="campo__rotulo" for="j-nota">Anotação só nossa</label><textarea class="campo__entrada" id="j-nota" name="nota" rows="2" maxlength="500">' + e(p.nota) + '</textarea><button class="botao-texto" type="submit">Guardar anotação</button></form>'
       + '<p class="aviso-erro" role="alert" hidden></p><div class="janela__botoes">' + (s ? '<button class="botao botao--primario" type="button" data-ir="' + s[0] + '">' + s[1] + '</button>' : '') + (p.cliente.telefone ? '<a class="botao botao--contorno" href="' + e(para(p, recado(p))) + '" target="_blank" rel="noopener">' + ICONE.mensagem + 'Avisar no WhatsApp</a>' : '') + '</div>'
       + '<p class="janela__outros">' + outros.map((o) => '<button class="botao-texto" type="button" data-ir="' + o[0] + '">' + o[1] + '</button>').join('') + (['entregue', 'cancelado', 'devolvido'].includes(p.situacao) && !p.apagado ? '<button class="botao-texto" type="button" data-apagar>Apagar os dados da pessoa</button>' : '') + '</p>'
       + '<details class="pedido__mais"><summary>Histórico<span class="sanfona__icone" aria-hidden="true"></span></summary><ul class="historico">' + p.historico.map((h) => '<li><span>' + quando(h.quando) + '</span> ' + SITUACAO[h.situacao] + '</li>').join('') + '</ul></details></div></div>';
+    porAcoes(p);
     if (!janela.open) janela.showModal();
+  }
+  /** Os blocos das outras partes da loja (etiqueta, aviso, avaliação), cada um no seu lugar. Um que falhe não derruba os outros. */
+  function porAcoes(p) {
+    const bloco = janela.querySelector('[data-extras]'), recadoNaFicha = janela.querySelector('[data-recado]');
+    const avisar = (t, tipo) => {
+      const ruim = tipo === 'erro' || t instanceof Error, alvo = ruim ? janela.querySelector('.janela__corpo > .aviso-erro[role="alert"]') : recadoNaFicha;
+      alvo.textContent = t instanceof Error ? t.message : t || ''; alvo.hidden = !alvo.textContent;
+      if (!alvo.hidden) alvo.scrollIntoView({ block: 'nearest' });
+    };
+    const refazer = async (novo) => {
+      if (!novo || !novo.numero) { try { novo = (await api('painel/pedidos?busca=' + p.numero)).pedidos.find((x) => x.numero === p.numero); } catch (x) { avisar(x); return; } }
+      if (novo && janela.open && ficha.numero === novo.numero) abrir(novo);
+      carregar(true);
+    };
+    P.acoes.forEach((fazer) => {
+      const lugar = doc.createElement('div'), por = (x) => { if (x instanceof Node) { lugar.appendChild(x); bloco.hidden = false; } }, falhou = (x) => console.error('painel', x);
+      lugar.className = 'janela__extra'; bloco.appendChild(lugar);
+      try { const r = fazer(p, { api, refazer, avisar }); if (r && r.then) r.then(por, falhou); else por(r); } catch (x) { falhou(x); }
+    });
   }
   /** Pergunta dentro da própria janela, sem a caixinha do navegador. */
   function perguntar(titulo, texto, botao, campo) {
@@ -136,6 +167,36 @@
   async function copiarDe(b) {
     try { await navigator.clipboard.writeText(b.dataset.copiar); const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => { b.textContent = t; }, 2000); } catch (x) { b.textContent = 'Não deu para copiar'; }
   }
+
+  /* ---------- as abas */
+  const barra = $('[data-abas]'), outra = $('[data-outra]'), dosPedidos = $('[data-pedidos]');
+  const abas = [{ id: 'pedidos', nome: 'Pedidos' }].concat(P.abas.slice().sort((a, b) => (ORDEM.indexOf(a.id) + 1 || 99) - (ORDEM.indexOf(b.id) + 1 || 99)));
+  let aba = abas.some((a) => a.id === location.hash.slice(1)) ? location.hash.slice(1) : 'pedidos', aberta = '', vezAba = 0;
+  barra.innerHTML = abas.map((a) => '<button class="aba" type="button" role="tab" id="t-' + a.id + '" data-aba="' + a.id + '" aria-controls="' + (a.id === 'pedidos' ? 'aba-pedidos' : 'aba-outra') + '">' + e(a.nome) + '</button>').join('');
+  barra.hidden = abas.length < 2;
+  /** Abre uma aba. As de fora ganham um pedaço vazio da tela a cada vez, para nunca mostrar dado velho. */
+  async function mostrar(id, foco) {
+    const a = abas.find((x) => x.id === id) || abas[0], minha = ++vezAba;
+    aba = aberta = a.id;
+    barra.querySelectorAll('.aba').forEach((b) => { const sim = b.dataset.aba === aba; b.setAttribute('aria-selected', sim); b.tabIndex = sim ? 0 : -1; if (sim) { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (foco) b.focus(); } });
+    history.replaceState(null, '', location.pathname + location.search + (aba === 'pedidos' ? '' : '#' + aba));
+    dosPedidos.hidden = aba !== 'pedidos'; outra.hidden = aba === 'pedidos'; outra.textContent = '';
+    if (aba === 'pedidos') return;
+    outra.setAttribute('aria-labelledby', 't-' + aba);
+    const el = doc.createElement('div');
+    outra.appendChild(el); el.innerHTML = '<p class="acompanha__espera">Abrindo…</p>';
+    try { await a.abrir(el, api); } catch (x) {
+      if (minha !== vezAba) return;
+      if (x.status === 401) { aberta = ''; carregar(); return; }
+      el.innerHTML = '<p class="aviso-erro" role="alert">' + e(x.message) + '</p>';
+    }
+  }
+  barra.addEventListener('click', (ev) => { const b = ev.target.closest('[data-aba]'); if (b) mostrar(b.dataset.aba); });
+  barra.addEventListener('keydown', (ev) => {
+    const i = abas.findIndex((a) => a.id === aba), n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 }[ev.key];
+    if (n !== undefined) { ev.preventDefault(); mostrar(abas[(n + abas.length) % abas.length].id, true); }
+  });
+  Object.assign(P, { perguntar, mostrar, sair: () => { aberta = ''; carregar(); } });
 
   lista.addEventListener('click', (ev) => {
     const c = ev.target.closest('[data-copiar]');

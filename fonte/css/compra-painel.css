@@ -1,0 +1,15 @@
+/* Lilla em 3D: as abas do painel da loja, as peças, os cupons e o resumo. */
+.painel__abas { display: flex; gap: 2px; margin: 14px calc(var(--margem) * -1) 20px; padding: 0 var(--margem); overflow-x: auto; scrollbar-width: none; box-shadow: inset 0 -2px 0 var(--linha); }
+.painel__abas::-webkit-scrollbar { display: none; }
+.aba { flex: none; min-height: 48px; padding: 0 13px; border: 0; border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0; background: transparent; color: var(--suave); font-weight: 600; cursor: pointer; touch-action: manipulation; }
+.aba:hover { color: var(--vinho); }
+.aba[aria-selected="true"] { border-bottom-color: var(--vinho); color: var(--vinho); }
+.aba:focus-visible { outline: 3px solid var(--vinho); outline-offset: -3px; box-shadow: none; }
+.painel__topo { align-items: center; }
+
+/* a ficha do pedido: embrulho e os blocos das outras partes */
+.recado-presente { display: block; margin: 6px 0 2px; padding: 10px 12px; border-radius: 10px; background: #FFF4DA; white-space: pre-line; }
+.janela__extras { display: grid; gap: 14px; }
+.janela__extra:empty { display: none; }
+.janela__extra { padding-top: 16px; border-top: 1px solid var(--linha-forte); }
+.janela__recado { padding: 12px 14px; border-radius: 12px; background: var(--bruma); color: var(--vinho); font-weight: 500; }
