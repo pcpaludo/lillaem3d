@@ -1,0 +1,71 @@
+<section class="balcao" aria-labelledby="balcao-titulo">
+  <div class="container balcao__cabeca">
+    <h1 class="balcao__titulo" id="balcao-titulo"><span class="balcao__local">Impressão 3D em Sinop, MT</span> <span class="junto">Se dá para imaginar,</span> <span class="junto">a gente imprime.</span></h1>
+    <a class="link-forte balcao__todas" href="/pecas/">Ver as {% total_pecas %} peças</a>
+  </div>
+  <div class="prateleira prateleira--balcao">
+    <div class="container">
+      <ul class="estante estante--loja" aria-label="Compra na hora">
+        {% loja_balcao %}
+        <li class="nicho nicho--loja nicho--vazio"><a class="nicho__link" href="#ideia"><span class="nicho__vao"><span class="nicho__mais">{% icone mais %}</span></span><span class="nicho__etiqueta"><span class="nicho__nome">A sua ideia</span><span class="nicho__preco">R$ ?</span></span></a><div class="peca__acao"><a class="botao botao--cartao" href="#ideia" aria-label="Mandar a sua ideia">Mandar</a></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="pecas" aria-labelledby="tipos-titulo">
+  <div class="container">
+    <div class="cabeca-secao cabeca-secao--linha">
+      <h2 class="titulo-secao" id="tipos-titulo">Escolha a prateleira</h2>
+    </div>
+    <ul class="tipos tipos--loja">
+      {% tipos fe=religiosos-juntos casa=porta-cotonete mesa=onda-frente-com-controle presente=batata medida=chaveiros-logo %}
+      <li><a class="tipo-porta" href="#monte">{% foto vaso-conjunto alt="" tam="(min-width: 900px) 190px, 45vw" classe="tipo-porta__foto" ate=800 %}<span class="tipo-porta__nome">Vasos</span><span class="tipo-porta__conta">Você monta o seu</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="palco palco--loja" id="monte" data-vaso="{% dados_vaso %}">
+  <div class="container palco__grade">
+    <div class="palco__texto">
+      <h2 class="palco__titulo">Monte o seu vaso</h2>
+      <p class="palco__intro">Mude a forma, a altura e a cor. O preço acompanha.</p>
+    </div>
+    {% parte vaso titulo_monta=h3 nome_monta="Forma e cor" %}
+    <div class="palco__acoes">
+      <a class="botao botao--vazado" href="/vaso/">Ver vasos prontos</a>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--bruma" id="com-nome" aria-labelledby="nome-titulo">
+  <form class="container grave" data-grave novalidate>
+    <div class="grave__cabeca">
+      <h2 class="titulo-secao" id="nome-titulo">Grave o nome</h2>
+      <div class="grave__campo">
+        <label class="campo__rotulo" for="grave-nome">Escreva e veja nas peças</label>
+        <input class="campo__entrada campo__entrada--nome" id="grave-nome" name="nome" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Até 12 letras" aria-describedby="grave-dica">
+        <p class="campo__dica" id="grave-dica" data-grave-dica role="status">Simulação do nome. O mesmo nome vai com você para a página da peça.</p>
+      </div>
+    </div>
+    <ul class="gravas">
+      {% loja_nomes %}
+    </ul>
+  </form>
+</section>
+
+<section class="secao" aria-labelledby="pecas-titulo">
+  <div class="container">
+    <div class="cabeca-secao cabeca-secao--linha">
+      <div>
+        <h2 class="titulo-secao" id="pecas-titulo">Já saíram da nossa impressora</h2>
+        <p class="intro">Fazemos igual, em outra cor ou em outro tamanho.</p>
+      </div>
+      <a class="botao botao--contorno botao--pequeno so-largo" href="/pecas/">Ver as {% total_pecas %} peças</a>
+    </div>
+    <ul class="grade-pecas">
+      {% pecas escultura-mulher-com-passaro,jesus-sentado,dragao-articulado,porta-escova-de-dente %}
+    </ul>
+    <p class="secao__mais so-estreito"><a class="botao botao--contorno botao--largo" href="/pecas/">Ver as {% total_pecas %} peças</a></p>
+  </div>
+</section>

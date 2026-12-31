@@ -11,14 +11,20 @@ chamada: nao
     <nav class="migalhas" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Peças</li></ol></nav>
     <h1>A estante da Lilla</h1>
     <p class="cabeca-pagina__intro">Peças que saíram da nossa impressora. Fazemos igual, em outra cor, em outro tamanho ou do seu jeito.</p>
-    <div class="filtros" role="group" aria-label="Filtrar as peças" data-filtros hidden>
+    {% se_loja %}<div class="filtros" role="group" aria-label="Filtrar as peças" data-estante-filtros hidden>{% senao %}<div class="filtros" role="group" aria-label="Filtrar as peças" data-filtros hidden>{% fim %}
       {% filtros %}
     </div>
   </div>
 </section>
 <section class="secao secao--curta" aria-label="Lista de peças">
   <div class="container">
-    <p class="sr" data-filtro-aviso aria-live="polite"></p>
+    {% se_loja %}<div class="estante-barra" data-estante-barra hidden>
+      <p class="estante-barra__conta" role="status" data-estante-conta>{% total_pecas %} peças</p>
+      <button class="estante-barra__limpar" type="button" data-estante-limpar hidden>{% icone fechar %}Limpar a busca</button>
+      <div class="estante-barra__ordem"><label for="ordem">Ordenar</label><select class="campo__entrada" id="ordem" data-estante-ordem><option value="">Por prateleira</option><option value="novidade">Novidades</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></div>
+    </div>
+    <section data-plana aria-labelledby="plana-titulo" hidden><h2 class="tipo__nome plana__titulo" id="plana-titulo"></h2><ul class="grade-pecas"></ul></section>
+    <div class="estante-nada" data-estante-nada hidden><h2 class="tipo__nome">Essa ainda não está na estante</h2><p>Mande a foto, o desenho ou a explicação. Fazemos do zero.</p><a class="botao botao--primario" href="{{wa_padrao}}">{% icone mensagem %}Pedir no WhatsApp</a></div>{% senao %}<p class="sr" data-filtro-aviso aria-live="polite"></p>{% fim %}
     <div data-grade>
       {% prateleiras %}
     </div>

@@ -8,7 +8,13 @@ vaso: sim
 topo: noite
 classe: pagina-inicio
 chamada: nao
+descricao_loja: Presentes, peças religiosas e organizadores em impressão 3D. Compre no site com Pix ou cartão e receba pelos Correios, ou mande a sua ideia pelo WhatsApp.
+topo_loja: claro
+previa_loja: sim
 -->
+{% se_loja %}
+{% parte inicio-loja %}
+{% senao %}
 <section class="palco" data-vaso="{% dados_vaso %}">
   <div class="container palco__grade">
     <div class="palco__texto">
@@ -26,22 +32,14 @@ chamada: nao
 <section class="prateleira" aria-label="Peças que já fizemos, com preço">
   <div class="container">
     <ul class="estante">
-      {% se_loja %}
-      {% nicho mini-jesus-com-ovelhinha foto=nicho-mini-jesus %}
-      {% nicho suporte-de-controle-onda foto=nicho-onda %}
-      {% nicho cruz-florida-com-nome foto=nicho-cruz-florida %}
-      {% nicho porta-controle-de-parede foto=nicho-porta-controle %}
-      {% nicho estojo-com-nome foto=nicho-estojo %}
-      {% senao %}
       {% nicho mini-jesus-com-ovelhinha foto=nicho-mini-jesus %}
       {% nicho suporte-de-controle-onda foto=nicho-onda %}
       {% nicho porta-controle-de-parede foto=nicho-porta-controle %}
       {% nicho nossa-senhora-aparecida-porta-terco foto=nicho-aparecida %}
       {% nicho dragao-articulado foto=nicho-dragao %}
-      {% fim %}
       <li class="nicho nicho--vazio"><a class="nicho__link" href="#ideia"><span class="nicho__vao"><span class="nicho__mais">{% icone mais %}</span></span><span class="nicho__etiqueta"><span class="nicho__nome">A sua ideia</span><span class="nicho__preco">R$ ?</span></span></a></li>
     </ul>
-    {% se_loja %}<p class="estante-loja">{% icone sacola %}<span>Estas você compra aqui mesmo, com Pix ou cartão, e mandamos para todo o Brasil.</span></p>{% fim %}
+    
   </div>
 </section>
 
@@ -66,6 +64,7 @@ chamada: nao
     <p class="secao__mais so-estreito"><a class="botao botao--contorno botao--largo" href="/pecas/">Ver as {% total_pecas %} peças</a></p>
   </div>
 </section>
+{% fim %}
 
 <section class="secao secao--lilas" id="como-funciona" aria-labelledby="como-titulo">
   <div class="container como">
@@ -127,9 +126,12 @@ chamada: nao
     </div>
     <div>
       <dl class="antes">
-        <div><dt>Prazo</dt><dd>Vai junto com o preço, antes de você fechar.</dd></div>
+        {% se_loja %}<div><dt>Prazo</dt><dd>Na compra pelo site, a data aparece com o frete. Sob medida, vai junto com o preço.</dd></div>
+        <div><dt>Entrega</dt><dd>Correios para todo o Brasil. Em Sinop, entregamos ou você retira.</dd></div>
+        <div><dt>Pagamento</dt><dd>No site, Pix ou cartão.</dd></div>
+        <div><dt>Desistiu?</dt><dd>Na compra pelo site, você tem 7 dias. <a href="/trocas-e-devolucoes/">Como funciona</a>.</dd></div>{% senao %}<div><dt>Prazo</dt><dd>Vai junto com o preço, antes de você fechar.</dd></div>
         <div><dt>Entrega</dt><dd>Entregamos em Sinop ou você retira. É de outra cidade? Combinamos o envio.</dd></div>
-        <div><dt>Pagamento</dt><dd>Pix, cartão ou o que for melhor para você.</dd></div>
+        <div><dt>Pagamento</dt><dd>Pix, cartão ou o que for melhor para você.</dd></div>{% fim %}
         <div><dt>Cores</dt><dd>Até quatro na mesma peça. <a href="#cores">Escolha aqui</a>.</dd></div>
         <div><dt>Tamanho</dt><dd>Até 25 cm numa peça só.</dd></div>
         <div><dt>Arquivo 3D</dt><dd>Não precisa ter. Foto, desenho, link ou só a explicação já servem.</dd></div>
