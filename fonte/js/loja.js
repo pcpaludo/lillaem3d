@@ -105,6 +105,7 @@
 
   /** Uma linha da sacola, com foto, escolhas e quantidade. Serve na gaveta e na página de fechar o pedido. */
   function linha(x, i) {
+    if (PRODUTOS[x.slug].medida) return window.Lilla.linhaMedida(x, i); /* vaso e chaveiro: loja-medida.js */
     const p = PRODUTOS[x.slug], esc = sacola.escolhas(x);
     return '<li class="linha" data-i="' + i + '"><a class="linha__foto" href="' + p.url + '" tabindex="-1" aria-hidden="true"><img src="' + p.foto + '" alt="" width="72" height="72" loading="lazy" decoding="async"></a>'
       + '<div class="linha__meio"><a class="linha__nome" href="' + p.url + '">' + e(p.nome) + '</a>' + esc.map((t) => '<span class="linha__escolha">' + e(t) + '</span>').join('')

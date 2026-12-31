@@ -39,6 +39,7 @@ O que existe: botão Comprar em cinco peças, nome aparecendo na foto, sacola, f
 | Mudar prazo | `prazo_pronta` e `prazo_encomenda`, em dias úteis |
 | Cobrar a entrega em Sinop | `sinop.entregar` |
 | Pôr uma peça nova à venda | Um item em `produtos` com o mesmo nome (slug) do `pecas.json`. Só desenho próprio: as do MakerWorld são de uso pessoal |
+| Vender, ou parar de vender, o vaso e o chaveiro com nome do simulador | `sob_medida`, em `loja.json`. O preço sai de `faixas.json`, o mesmo do simulador |
 | Prévia do nome em outra peça | `fonte/ferramentas/nome/placas.py` |
 | Devolver dinheiro | No Mercado Pago. O pedido muda sozinho para Devolvido |
 

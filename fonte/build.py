@@ -36,6 +36,7 @@ LOJA = json.loads((FONTE / "dados" / "loja.json").read_text(encoding="utf-8"))
 PREVIAS = json.loads((FONTE / "dados" / "previas.json").read_text(encoding="utf-8"))
 ABERTA = LOJA["modo"] in ("teste", "ligada")  # desligada: o site fica como antes, só com WhatsApp
 VENDE = {k: v for k, v in LOJA["produtos"].items() if not v.get("pausada")} if ABERTA else {}
+MEDIDA = LOJA.get("sob_medida", {}) if ABERTA else {}  # vaso e chaveiro com nome comprados direto do simulador
 HOJE = datetime.date.today()
 
 # Larguras geradas para cada foto. AVIF para todos, JPG só para navegador antigo.
@@ -349,7 +350,33 @@ def produtos_loja(fotos):
                           **({"opcoes": op} if op else {}), **({"campo": campo} if campo else {}), **({"selos": {"lugares": len(v["selos"]["lugares"]), "lista": selos}} if selos else {})}
         navegador[slug] = {"nome": p["nome"], "url": endereco(p), "foto": fotos.miniatura(v["foto"]), "preco": preco, "pronta": bool(v.get("pronta")),
                            **({"opcoes": op["lista"]} if op else {}), **({"campo": campo} if campo else {}), **({"selos": selos} if selos else {})}
+    medidas_loja(fotos, servidor, navegador)
     return servidor, navegador
+
+
+FORMA_VASO = ler(FONTE / "js" / "vaso-forma.js").split("/* Lente longa")[0]  # só a conta, sem a câmera
+
+
+def medidas_loja(fotos, servidor, navegador):
+    """Vaso e chaveiro com nome: os limites, as cores e os preços do simulador, para a sacola mostrar e o servidor cobrar igual."""
+    cores = {sem_acento(c["nome"]): {"nome": c["nome"].lower(), "hex": c["hex"], "na": c.get("na", c["nome"].lower())} for c in CORES["pla"]}
+    if MEDIDA.get("vaso"):
+        reguas = ler(FONTE / "partes" / "vaso.html")
+        limites = [[int(x) for x in re.search(rf'name="{n}" min="(\d+)" max="(\d+)"', reguas).groups()] for n in ("n", "tw", "b", "m", "h")]
+        v = {"slug": "vaso-sob-medida", "nome": "Vaso montado no site", "medida": "vaso", "preco": None, "pronta": False, "limites": limites, "conta": conta_vaso(), "cores": cores, "padrao": f"{VASO_PADRAO}-lilas"}
+        servidor[v["slug"]] = v
+        navegador[v["slug"]] = {**v, "url": "/vaso/", "foto": fotos.copiar("vaso/parado.webp")}
+    if MEDIDA.get("chaveiro"):
+        maximo = int(re.search(r'data-chaveiro-nome maxlength="(\d+)"', ler(FONTE / "partes" / "chaveiro.html")).group(1))
+        # a tabela de /brindes/ dá uma faixa para cada quantidade; pelo site vale o maior valor dela
+        tabela = [[n, centavos(z)] for n, _, z in tabela_chaveiro()]
+        v = {"slug": "chaveiro-com-nome", "nome": "Chaveiro com nome", "medida": "chaveiro", "preco": None, "pronta": False, "maximo": maximo, "tabela": tabela, "teto": tabela[-1][0], "cores": cores}
+        # o maior tem 6,8 x 2 x 0,5 cm, mais a argola: 15 cm3 já com a folga do pacote
+        servidor[v["slug"]] = {**v, "caixa": 0, "volume": 15, "gramas": max(FAIXAS["chaveiro"]["gramas"])}
+        navegador[v["slug"]] = {**v, "url": "/brindes/#nome", "foto": fotos.copiar("chaveiro/parado.webp")}
+    alvo, texto = FONTE / "servidor" / "forma.js", "/* Feito por fonte/build.py a partir de fonte/js/vaso-forma.js. Não edite aqui. */\n" + FORMA_VASO + "export { contaVaso };\n"
+    if not alvo.exists() or ler(alvo) != texto:
+        alvo.write_text(texto, encoding="utf-8")
 
 
 def dados_servidor(produtos):
@@ -620,6 +647,10 @@ class Montador:
         if nome == "tabela_chaveiro":
             cada = lambda v: f"{v:.2f}".replace(".", ",")
             return "\n".join(f'<tr><th scope="row">{n}</th><td>R$ {a} a {z}</td><td>R$ {cada(a / n)} a {cada(z / n)}</td></tr>' for n, a, z in tabela_chaveiro())
+        if nome == "lotes_chaveiro":
+            return "".join(f'<label class="kit"><input type="radio" name="lote" value="{n}"{" checked" if i == 0 else ""}><span class="kit__caixa"><span class="kit__nome">{n}</span><span class="kit__preco">{reais(z)}</span></span></label>' for i, (n, _, z) in enumerate(tabela_chaveiro()))
+        if nome == "minimo_chaveiro":
+            return str(FAIXAS["chaveiro"]["quantidades"][0])
         if nome == "dados_vaso":
             return escape(json.dumps(dados_vaso(self.fotos, resto == "link"), ensure_ascii=False, separators=(",", ":")))
         if nome == "dados_chaveiro":
@@ -638,8 +669,8 @@ class Montador:
         sys.exit(f"Marcação desconhecida: {{% {conteudo} %}}")
 
     def montar(self, texto, ctx):
-        # {% se_loja %} ... {% senao %} ... {% fim %}: um texto com a loja aberta, outro (ou nada) com ela desligada
-        texto = re.sub(r"\{%\s*se_loja\s*%\}(.*?)(?:\{%\s*senao\s*%\}(.*?))?\{%\s*fim\s*%\}", lambda m: m.group(1) if ABERTA else m.group(2) or "", texto, flags=re.S)
+        # {% se_loja %} ... {% senao %} ... {% fim %}: um texto com a loja aberta, outro (ou nada) com ela desligada. se_loja vaso e se_loja chaveiro olham também a chave sob_medida
+        texto = re.sub(r"\{%\s*se_loja(?:\s+(\w+))?\s*%\}(.*?)(?:\{%\s*senao\s*%\}(.*?))?\{%\s*fim\s*%\}", lambda m: m.group(2) if ABERTA and (not m.group(1) or MEDIDA.get(m.group(1))) else m.group(3) or "", texto, flags=re.S)
         texto = re.sub(r"\{%(.*?)%\}", lambda m: self.tag(m.group(1), ctx), texto, flags=re.S)
 
         def var(m):
@@ -786,7 +817,7 @@ def principal():
         for n in ("nome", "finalizar", "pedido"):
             arquivos[f"js_{n}"] = (f"js/{n}", enxugar_js(ler(FONTE / "js" / f"{n}.js") + junto("js", n)), "js")
         arquivos["js_painel"] = ("js/painel", enxugar_js(junto("js", "painel") + "\n" + ler(FONTE / "js" / "painel.js")), "js")
-        arquivos["js_loja"] = (arquivos["js_loja"][0], arquivos["js_loja"][1] + enxugar_js(junto("js", "loja")), "js")
+        arquivos["js_loja"] = (arquivos["js_loja"][0], arquivos["js_loja"][1] + enxugar_js(junto("js", "loja").replace("__FORMA_VASO__", FORMA_VASO)), "js")
         arquivos["css_compra"] = (arquivos["css_compra"][0], arquivos["css_compra"][1] + minificar_css(junto("css", "compra")), "css")
     nomes = {}
     for chave, (caminho, conteudo, tipo) in arquivos.items():

@@ -6,7 +6,12 @@
 <div class="etiqueta">
   <p class="etiqueta__texto"><span class="etiqueta__nome">Seu vaso</span> <span class="etiqueta__ficha" data-vaso-ficha>20 cm, lilás</span></p>
   <p class="etiqueta__preco" data-vaso-preco>{% preco_vaso %}</p>
+{% se_loja vaso %}
+  <button class="botao botao--primario etiqueta__pedir" type="button" data-vaso-comprar>{% icone sacola %}<span>Comprar<span class="etiqueta__resto"> este vaso</span></span></button>
+  <a class="etiqueta__zap" data-vaso-pedir href="{% wa Olá! Vim pelo site da Lilla em 3D e quero um vaso. %}">{% icone mensagem %}Pedir pelo WhatsApp</a>
+{% senao %}
   <a class="botao botao--primario etiqueta__pedir" data-vaso-pedir href="{% wa Olá! Vim pelo site da Lilla em 3D e quero um vaso. %}">{% icone mensagem %}<span>Pedir<span class="etiqueta__resto"> este vaso</span></span></a>
+{% fim %}
 </div>
 <form class="monta" data-vaso-form aria-labelledby="monta-titulo">
   <div class="monta__cabeca">

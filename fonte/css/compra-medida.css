@@ -1,0 +1,4 @@
+
+/* o vaso no painel: o link que reabre a forma, para fazer o arquivo de impressão */
+.ficha-itens__forma { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.ficha-itens__forma a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }

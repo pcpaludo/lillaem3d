@@ -18,18 +18,7 @@ if (raiz) {
   const quer = {}, suave = {};
   let cor = cores.find(c => c.campo.checked) || cores[0];
 
-  /* Gramas e horas do vaso, conferidas no fatiador, e o preço pela mesma conta do simulador */
-  const conta = s => {
-    const R = raios(s), k = fundura(s.n), f = Math.PI / s.n, N = 40;
-    let volta = 0, larg = 0;
-    for (let i = 0; i < N; i++) {
-      const [d, p, q] = folha(R, s.n, k, (i + .5) / N);
-      volta += 20 * s.n * (p - .0063) * Math.atan2(q * Math.sin(f), q * Math.cos(f) - d) / N;
-      larg = Math.max(larg, d + p);
-    }
-    const P = dados.conta, g = P.g[0] * volta * s.h + P.g[1] * R[0] * R[0] * 100, h = s.h * (P.h[0] + P.h[1] * volta + P.h[2] * s.n) + P.h[3];
-    return { g, h, larg: larg * 20, preco: Math.ceil((P.r[0] + P.r[1] * g + P.r[2] * h) / 5 - 1e-9) * 5 };
-  };
+  const conta = s => contaVaso(dados.conta, s);
 
   /* ---------- o que muda na página ---------- */
   let modo = '', prog = 0, tempo = 10, acorda = () => {}, plano = false, pressa = 1;
@@ -60,6 +49,7 @@ if (raiz) {
     acha('[data-vaso-cor]').textContent = cor.nome;
     acha('[data-vaso-preco]').textContent = 'R$ ' + preco;
     pedir.href = dados.zap + '?text=' + encodeURIComponent('Olá! Montei este vaso no site da Lilla em 3D e quero um:\n' + link + '\n' + quer.h + ' cm de altura, cor ' + cor.nome + ', R$ ' + preco + '.');
+    raiz.dataset.codigo = codigo(); // a loja lê daqui o vaso que está na tela (loja-medida.js)
     if (dados.link && modo) guarda();
   };
   const fase = novo => {

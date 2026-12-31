@@ -38,8 +38,8 @@
   const avisos = (p) => (p.sobra && p.sobra.length ? '<p class="aviso-erro">Pagaram duas vezes. Devolva ' + p.sobra.map((s) => reais(s.valor)).join(' e ') + ' no Mercado Pago.</p>' : '') + (p.pagamento.estado === 'incompleto' ? '<p class="aviso-erro">Pagaram ' + reais(p.pagamento.valor || 0) + ' de ' + reais(p.total) + '.</p>' : '');
   function itens(p) {
     return '<ul class="ficha-itens">' + p.itens.map((l) => {
-      const foto = PRODUTOS[l.slug] && PRODUTOS[l.slug].foto;
-      return '<li>' + (foto ? '<img src="' + foto + '" alt="" width="56" height="56" loading="lazy">' : '') + '<div><span>' + l.qtd + ' x ' + e(l.nome) + (l.opcao ? ', ' + e(l.opcao.nome) : '') + '</span>' + (l.gravar ? '<strong class="gravar">' + e(l.gravar) + '</strong><button class="botao-texto" type="button" data-copiar="' + e(l.gravar) + '">Copiar nome</button>' : '') + (l.liso ? '<strong>Sem nome</strong>' : '') + (l.selos ? '<strong>Selos: ' + l.selos.map((s) => e(s.nome)).join(', ') + '</strong>' : '') + '</div></li>';
+      const foto = L.foto(l), forma = l.link ? '<span class="ficha-itens__forma"><a href="' + e(l.link) + '" target="_blank" rel="noopener">Abrir a forma em 3D</a><button class="botao-texto" type="button" data-copiar="' + e(l.link) + '">Copiar link</button></span>' : '';
+      return '<li>' + (foto ? '<img src="' + foto + '" alt="" width="56" height="56" loading="lazy">' : '') + '<div><span>' + l.qtd + ' x ' + e(l.nome) + (l.opcao ? ', ' + e(l.opcao.nome) : '') + '</span>' + (l.gravar ? '<strong class="gravar">' + e(l.gravar) + '</strong><button class="botao-texto" type="button" data-copiar="' + e(l.gravar) + '">Copiar nome</button>' : '') + (l.liso ? '<strong>Sem nome</strong>' : '') + (l.selos ? '<strong>Selos: ' + l.selos.map((s) => e(s.nome)).join(', ') + '</strong>' : '') + forma + '</div></li>';
     }).join('') + '</ul>';
   }
   const cupomDe = (p) => (p.cupom ? p.cupom.codigo || p.cupom : '');
