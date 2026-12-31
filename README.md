@@ -66,6 +66,7 @@ O build cria uma página por peça em `/pecas/<slug>/`, o `sitemap.xml`, os dado
 - `{% prateleiras %}` e `{% filtros %}`: a página `/pecas/` separada por tipo. `{% tipos fe=foto casa=foto %}`: as portas por tipo da página inicial.
 - `{% dados_vaso %}`, `{% preco_vaso 5-90-50-55-20 %}`, `{% vasos_prontos %}`, `{% dados_chaveiro %}` e `{% tintas base Amarelo %}`: as partes em 3D. A página que usa precisa de `vaso: sim` ou `chaveiro: sim` no topo, e de `topo: noite` para o cabeçalho escuro.
 - `{% se_loja %}...{% senao %}...{% fim %}`: um texto com a loja aberta e outro com ela desligada. `{% prazo pronta %}` e `{% vendedor nome %}`: prazo e dados de quem vende, tirados de `loja.json`. `{% copia arquivo %}`: leva um arquivo de `fonte/img/` como está e devolve o endereço dele.
+- `{% loja_balcao %}`, `{% loja_menu %}` e `{% loja_nomes %}`: a primeira tela com as peças que vendem pelo site, as prateleiras do topo e as peças com nome gravado, tiradas de `loja.json`. Campo de página terminado em `_loja` (`topo_loja`, `descricao_loja`) vale no lugar do campo de mesmo nome com a loja aberta.
 - `{% duvidas todas %}`, `{% paleta Preto %}`, `{% vitrine %}`, `{% icone nome %}`, `{% bolinhas 2 %}`, `{% total_pecas %}`, `{% ate_cm media %}`, `{% tabela_chaveiro %}`, `{% faixa ... %}` e `{% dados_simulador %}`.
 
 ## Simulador e tabela de chaveiros

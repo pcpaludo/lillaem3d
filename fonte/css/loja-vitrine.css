@@ -11,7 +11,7 @@
 
 /* ---------- topo */
 .topo--loja .topo__barra { gap: 4px; }
-.topo--loja .topo__sacola[data-n="0"] { display: grid !important; }
+@media (max-width: 999px) { .topo--loja .topo__sacola[data-n="0"] { display: grid !important; } }
 .topo--loja .topo__sacola { margin-right: 0; }
 .topo__lupa { flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--vinho); cursor: pointer; }
 .topo__lupa svg { display: block; width: 26px; height: 26px; }
