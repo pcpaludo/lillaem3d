@@ -285,18 +285,24 @@ const L = window.Lilla, doc = document, form = doc.querySelector('form[data-comp
 if (!L || !form && !cartoes.length) return;
 const { PRODUTOS, ICONE, e } = L, restam = (n) => (n === 1 ? 'Resta 1' : 'Restam ' + n);
 const novo = (tag, classe, html) => { const x = doc.createElement(tag); x.className = classe; x.innerHTML = html; return x; };
+const zapDe = (p, n) => L.zap(n === 0 ? 'Olá! Vi no site que ' + p.nome + ' esgotou. Quando tem de novo?' : 'Olá! Vi no site e quero ' + p.nome + '.');
 function naEstante(d) {
 cartoes.forEach((li) => {
-const slug = li.querySelector('a').getAttribute('href').split('/').filter(Boolean).pop(), n = d.restam[slug], selo = li.querySelector('.peca__vende');
-if (!selo) return;
-if (d.pausadas.includes(slug) || n === 0) { selo.replaceWith(novo('span', 'peca__restam', n === 0 ? 'Esgotado' : 'Pelo WhatsApp')); li.removeAttribute('data-vende'); } else if (n) selo.after(novo('span', 'peca__restam', restam(n)));
+const slug = li.querySelector('a').getAttribute('href').split('/').filter(Boolean).pop(), p = PRODUTOS[slug], n = d.restam[slug], fora = d.pausadas.includes(slug) || n === 0;
+const etiqueta = li.querySelector('.peca__etiqueta'), selo = li.querySelector('.peca__vende'), acao = li.querySelector('.peca__acao');
+if (!p || !etiqueta || !fora && !n) return;
+if (fora && selo) selo.remove();
+etiqueta.append(novo('span', 'peca__restam', n === 0 ? 'Esgotado' : fora ? 'Pelo WhatsApp' : restam(n)));
+if (!fora) return;
+li.removeAttribute('data-vende');
+if (acao) acao.innerHTML = '<a class="botao botao--cartao" href="' + e(zapDe(p, n)) + '" aria-label="Chame no WhatsApp: ' + e(p.nome) + '">Chame no WhatsApp</a>';
 });
 }
 function naPagina(d) {
 const slug = form.dataset.compra, p = PRODUTOS[slug], n = d.restam[slug], fechar = form.querySelector('.compra__fechar');
 if (!p) return;
 if (d.pausadas.includes(slug) || n === 0) {
-const zap = L.zap(n === 0 ? 'Olá! Vi no site que ' + p.nome + ' esgotou. Quando tem de novo?' : 'Olá! Vi no site e quero ' + p.nome + '.'), barra = doc.querySelector('[data-barra-comprar]');
+const zap = zapDe(p, n), barra = doc.querySelector('[data-barra-comprar]');
 Array.from(form.children).forEach((x) => { x.hidden = true; }); /* só esconde: o loja.js ainda mexe nos campos */
 form.append(novo('div', 'compra__fora', '<p>' + (n === 0 ? '<strong>Esgotado</strong>' : 'Esta peça sai pelo WhatsApp por enquanto.') + '</p><a class="botao botao--primario botao--largo" href="' + e(zap) + '">' + ICONE.mensagem + 'Chame no WhatsApp</a>'));
 doc.querySelectorAll('[data-frete], .compra__zap').forEach((x) => { x.hidden = true; });
