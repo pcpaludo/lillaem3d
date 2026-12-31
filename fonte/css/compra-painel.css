@@ -41,6 +41,8 @@
 .novo-cupom form { display: grid; gap: 16px; padding: 4px 16px 18px; }
 .novo-cupom .campo__dica { margin-top: -10px; }
 .novo-cupom__dois { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.novo-cupom__opcional { padding-top: 14px; border-top: 1px solid var(--linha); color: var(--suave); }
+@media (max-width: 479px) { .novo-cupom__dois--datas { grid-template-columns: minmax(0, 1fr); } }
 .novo-cupom [name="codigo"] { font-weight: 600; text-transform: uppercase; }
 .novo-cupom .campo { justify-content: end; }
 .cupom header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }

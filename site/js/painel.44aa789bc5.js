@@ -10,7 +10,7 @@ const centavos = (t) => { const s = String(t).trim().replace(/^R\$\s*/i, ''); re
 const dataBr = (d) => d.slice(8) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4);
 const falhou = (x, alvo) => { if (x.status === 401) { P.sair(); return; } alvo.textContent = x.message; alvo.hidden = false; alvo.scrollIntoView({ block: 'nearest' }); };
 function precoDe(p) {
-if (!p.opcoes) return reais(p.preco);
+if (!p.opcoes) return p.preco ? reais(p.preco) : 'Preço pela medida';
 const v = p.opcoes.map((o) => o.preco);
 return reais(Math.min(...v)) + ' a ' + reais(Math.max(...v));
 }
@@ -64,7 +64,7 @@ const regras = [c.minimo ? 'A partir de ' + reais(c.minimo) + ' em peças' : '',
 return '<li class="cupom" data-codigo="' + c.codigo + '"><header><h3>' + c.codigo + '</h3><span class="selo-situacao selo-cupom--' + c.estado + '">' + ESTADO[c.estado] + '</span></header><p class="cupom__quanto">' + e(c.texto) + '</p><ul>' + regras.map((r) => '<li>' + r + '</li>').join('') + '</ul>'
 + '<p class="cupom__botoes"><button class="botao-texto" type="button" data-copia>Copiar código</button><button class="botao-texto" type="button" data-acao="' + (c.pausado ? 'voltar' : 'pausar') + '">' + (c.pausado ? 'Voltar a valer' : 'Pausar') + '</button><button class="botao-texto" type="button" data-acao="apagar">Apagar</button></p></li>';
 }
-const campo = (id, rotulo, resto, opcional) => '<div class="campo"><label class="campo__rotulo" for="nc-' + id + '">' + rotulo + (opcional ? ' <span class="campo__opcional">(se quiser)</span>' : '') + '</label><input class="campo__entrada" id="nc-' + id + '" name="' + id + '" autocomplete="off" ' + resto + '></div>';
+const campo = (id, rotulo, resto) => '<div class="campo"><label class="campo__rotulo" for="nc-' + id + '">' + rotulo + '</label><input class="campo__entrada" id="nc-' + id + '" name="' + id + '" autocomplete="off" ' + resto + '></div>';
 P.abas.push({
 id: 'cupons', nome: 'Cupons',
 async abrir(el, api) {
@@ -73,8 +73,9 @@ el.innerHTML = '<h2 class="sr">Cupons</h2><p class="painel__nota">O desconto sai
 + '<details class="novo-cupom"><summary>Criar cupom<span class="sanfona__icone" aria-hidden="true"></span></summary><form novalidate>'
 + campo('codigo', 'Código', 'type="text" maxlength="20" autocapitalize="characters" spellcheck="false" aria-describedby="nc-dica"') + '<p class="campo__dica" id="nc-dica">De 3 a 20 letras e números, sem acento.</p>'
 + '<div class="novo-cupom__dois"><div class="campo"><label class="campo__rotulo" for="nc-tipo">Desconto em</label><select class="campo__entrada" id="nc-tipo" name="tipo"><option value="por">%</option><option value="reais">Reais</option></select></div>' + campo('valor', 'Quanto', 'type="text" inputmode="decimal" maxlength="9"') + '</div>'
-+ campo('minimo', 'Valor mínimo em peças, em reais', 'type="text" inputmode="decimal" maxlength="9" placeholder="Sem mínimo"', true)
-+ '<div class="novo-cupom__dois">' + campo('ate', 'Vale até', 'type="date"', true) + campo('limite', 'Limite de usos', 'type="text" inputmode="numeric" maxlength="6" placeholder="Sem limite"', true) + '</div>'
++ '<p class="novo-cupom__opcional">Daqui para baixo, preencha só o que quiser limitar.</p>'
++ campo('minimo', 'Valor mínimo em peças, em reais', 'type="text" inputmode="decimal" maxlength="9" placeholder="Sem mínimo"')
++ '<div class="novo-cupom__dois novo-cupom__dois--datas">' + campo('ate', 'Vale até o dia', 'type="date"') + campo('limite', 'Limite de usos', 'type="text" inputmode="numeric" maxlength="6" placeholder="Sem limite"') + '</div>'
 + '<label class="marca-caixa"><input type="checkbox" name="primeira"><span>Só na primeira compra de cada WhatsApp</span></label><p class="aviso-erro" role="alert" hidden></p><button class="botao botao--primario" type="submit">Criar cupom</button></form></details>'
 + '<p class="aviso-erro" role="alert" data-erro-cupom hidden></p><p class="sr" role="status" data-dito></p><ul class="cupons"></ul>';
 const lista = el.querySelector('.cupons'), form = el.querySelector('form'), caixa = el.querySelector('details'), erro = form.querySelector('.aviso-erro'), erroLista = el.querySelector('[data-erro-cupom]'), dito = el.querySelector('[data-dito]');
@@ -163,7 +164,7 @@ return '<li>' + (foto ? '<img src="' + foto + '" alt="" width="56" height="56" l
 }).join('') + '</ul>';
 }
 const cupomDe = (p) => (p.cupom ? p.cupom.codigo || p.cupom : '');
-const presente = (p) => (p.presente && p.presente.sim ? linhaDado('Presente', 'Vai embrulhado' + (p.presente.mensagem ? ', com este recado:<span class="recado-presente">' + e(p.presente.mensagem) + '</span><button class="botao-texto" type="button" data-copiar="' + e(p.presente.mensagem) + '">Copiar recado</button>' : ', sem recado')) : '');
+const presente = (p) => (p.presente && p.presente.sim ? linhaDado('Presente', '<span data-presente>Vai embrulhado</span>' + (p.presente.mensagem ? ', com este recado:<span class="recado-presente">' + e(p.presente.mensagem) + '</span><button class="botao-texto" type="button" data-copiar="' + e(p.presente.mensagem) + '">Copiar recado</button>' : ', sem recado')) : '');
 const entrega = (p) => (p.entrega.tipo === 'correios' ? p.entrega.nome + ', ' + p.entrega.endereco.cidade + ', ' + p.entrega.endereco.uf : p.entrega.nome);
 function cartao(p) {
 const s = passo(p);
@@ -239,7 +240,7 @@ if (novo && janela.open && ficha.numero === novo.numero) abrir(novo);
 carregar(true);
 };
 P.acoes.forEach((fazer) => {
-const lugar = doc.createElement('div'), por = (x) => { if (x instanceof Node) { lugar.appendChild(x); bloco.hidden = false; } }, falhou = (x) => console.error('painel', x);
+const lugar = doc.createElement('div'), por = (x) => { if (!(x instanceof Node)) return; lugar.appendChild(x); bloco.hidden = false; const rep = x.matches && x.matches('.cartao-presente') && janela.querySelector('[data-presente]'); if (rep) rep.closest('dl > div').remove(); /* o recado já veio no bloco do presente */ }, falhou = (x) => console.error('painel', x);
 lugar.className = 'janela__extra'; bloco.appendChild(lugar);
 try { const r = fazer(p, { api, refazer, avisar }); if (r && r.then) r.then(por, falhou); else por(r); } catch (x) { falhou(x); }
 });

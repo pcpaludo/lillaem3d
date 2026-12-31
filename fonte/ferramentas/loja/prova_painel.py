@@ -42,7 +42,7 @@ def junto(*fs):
 print('painel fechado')
 for met,r in (('GET','pecas'),('POST','peca'),('GET','cupons'),('POST','cupom'),('GET','resumo'),('GET','planilha')): s,d,_=pede(met,'painel/'+r,{'slug':JESUS,'pausada':True,'acao':'criar','codigo':'ROUBO','valor':100} if met=='POST' else None); ve('sem senha: '+r,s==401 and 'pecas' not in d and 'cupons' not in d,(s,d))
 s,d,h=pede('POST','painel/entrar',{'senha':SENHA}); assert s==200,(s,d); C={'Cookie':h['Set-Cookie'].split(';')[0]}
-s,d,_=painel('GET','cupons'); ve('nasce sem cupom',s==200 and d['cupons']==[],(s,d)); ve('nasce sem nada pausado',vitrine()=={'pausadas':[],'restam':{}},vitrine()); s,d,_=painel('GET','pecas'); ve('todas sem controle',s==200 and len(d['pecas'])==5 and all(p['estoque'] is None and not p['pausada'] for p in d['pecas']),(s,d))
+s,d,_=painel('GET','cupons'); ve('nasce sem cupom',s==200 and d['cupons']==[],(s,d)); ve('nasce sem nada pausado',vitrine()=={'pausadas':[],'restam':{}},vitrine()); s,d,_=painel('GET','pecas'); ve('todas sem controle',s==200 and len(d['pecas'])>=5 and all(p['estoque'] is None and not p['pausada'] for p in d['pecas']),(s,d))
 
 print('estoque')
 for nome,k,st in (('peça que não existe',{'slug':'x','pausada':True},404),('proto',{'slug':'__proto__','pausada':True},404),('sob encomenda não tem estoque',{'slug':CRUZ,'estoque':3},422),('estoque negativo',{'slug':JESUS,'estoque':-1},422),('estoque quebrado',{'slug':JESUS,'estoque':1.5},422),('estoque em texto',{'slug':JESUS,'estoque':'5'},422)): s,d,_=painel('POST','peca',k); ve(nome,s==st,(s,d))

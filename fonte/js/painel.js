@@ -44,7 +44,7 @@
   }
   const cupomDe = (p) => (p.cupom ? p.cupom.codigo || p.cupom : '');
   /** O embrulho, com o recado pronto para copiar no cartão. */
-  const presente = (p) => (p.presente && p.presente.sim ? linhaDado('Presente', 'Vai embrulhado' + (p.presente.mensagem ? ', com este recado:<span class="recado-presente">' + e(p.presente.mensagem) + '</span><button class="botao-texto" type="button" data-copiar="' + e(p.presente.mensagem) + '">Copiar recado</button>' : ', sem recado')) : '');
+  const presente = (p) => (p.presente && p.presente.sim ? linhaDado('Presente', '<span data-presente>Vai embrulhado</span>' + (p.presente.mensagem ? ', com este recado:<span class="recado-presente">' + e(p.presente.mensagem) + '</span><button class="botao-texto" type="button" data-copiar="' + e(p.presente.mensagem) + '">Copiar recado</button>' : ', sem recado')) : '');
   const entrega = (p) => (p.entrega.tipo === 'correios' ? p.entrega.nome + ', ' + p.entrega.endereco.cidade + ', ' + p.entrega.endereco.uf : p.entrega.nome);
   function cartao(p) {
     const s = passo(p);
@@ -125,7 +125,7 @@
       carregar(true);
     };
     P.acoes.forEach((fazer) => {
-      const lugar = doc.createElement('div'), por = (x) => { if (x instanceof Node) { lugar.appendChild(x); bloco.hidden = false; } }, falhou = (x) => console.error('painel', x);
+      const lugar = doc.createElement('div'), por = (x) => { if (!(x instanceof Node)) return; lugar.appendChild(x); bloco.hidden = false; const rep = x.matches && x.matches('.cartao-presente') && janela.querySelector('[data-presente]'); if (rep) rep.closest('dl > div').remove(); /* o recado já veio no bloco do presente */ }, falhou = (x) => console.error('painel', x);
       lugar.className = 'janela__extra'; bloco.appendChild(lugar);
       try { const r = fazer(p, { api, refazer, avisar }); if (r && r.then) r.then(por, falhou); else por(r); } catch (x) { falhou(x); }
     });
