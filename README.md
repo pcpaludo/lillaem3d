@@ -78,7 +78,7 @@ WebGL2 puro, sem biblioteca: 19 KB no vaso e 9 KB no chaveiro. O desenho só rod
 - Peça que só existe na medida do cliente entra como `"sob_medida": true`. O chaveiro usa `"tabela": "chaveiro"`: a etiqueta mostra o preço do lote de 10, tirado da mesma tabela da página de brindes.
 - Imagem que não é foto de peça nossa entra com `"ilustrativa": true`, e a página avisa "Imagem ilustrativa". As que existem são chaveiros e engrenagem, feitas em `fonte/ferramentas/imagens3d/`, e o vaso, tirada do próprio desenho em 3D. Quando sair o primeiro vaso da impressora, trocar pela foto.
 - Falar direto: "fazemos", "entregamos", "respondemos". Nada de "dá para fazer", "a gente vê se dá" ou "costuma".
-- Sinop aparece uma vez na abertura, uma na entrega e uma no rodapé. Não repetir em títulos e parágrafos.
+- O site vende para o Brasil todo (pedido do Paulo, 31/12/2026). Sinop aparece só no rodapé e na dúvida "Como eu recebo?". Não pôr em título, abertura nem descrição.
 - Não citar o nome de quem atende nem de ninguém da equipe.
 - As cores ficam à vista na página inicial, sem número que pareça limite. A cor simulada precisa ser avisada.
 - Nada de avaliações, prazos ou números inventados.

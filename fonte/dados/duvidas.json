@@ -21,7 +21,7 @@
      "resposta": "O prazo vai junto com o preço, antes de você fechar. Tem data, como um aniversário ou um evento? Avise logo no começo."},
     {"id": "entrega", "inicio": true,
      "pergunta": "Como eu recebo?",
-     "resposta": "Enviamos para todo o Brasil, pelos Correios. Mande o seu CEP no WhatsApp e passamos o frete junto com o preço. Em Sinop, entregamos ou você retira."},
+     "resposta": "Enviamos para todo o Brasil, pelos Correios ou por transportadora. Mora em Sinop, MT? Entregamos ou você retira."},
     {"id": "pagamento", "inicio": true,
      "pergunta": "Como eu pago?",
      "resposta": "Pix, cartão ou o que for melhor para você."},

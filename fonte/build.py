@@ -322,10 +322,6 @@ def msg_outra(p):
     return f"Olá! Vi no site a peça \"{p['nome']}\" e quero em outra cor ou outro tamanho."
 
 
-def msg_frete(p):
-    return f"Olá! Vi no site a peça \"{p['nome']}\" e quero saber o frete. O meu CEP é: "
-
-
 def fatos_peca(p):
     """Linhas da ficha: tamanho, material, prazo, entrega e pagamento."""
     pronta = bool(p.get("preco"))
@@ -335,7 +331,7 @@ def fatos_peca(p):
         else ("cores", f'Escolha <a href="/#cores">a cor</a> e o tamanho. Até quatro cores na mesma peça.'),
         ("calendario", "O prazo vai junto com o pedido, antes de você fechar.") if pronta
         else ("olho", "Você vê o preço, o prazo e a prévia antes de imprimir."),
-        ("caminhao", f'<strong>Enviamos para todo o Brasil.</strong> <a href="{wa(msg_frete(p))}">Pergunte o frete</a>. Em Sinop, entregamos ou você retira.'),
+        ("caminhao", "Enviamos para todo o Brasil."),
         ("moeda", "Pix, cartão ou o que for melhor para você."),
     ]
     return "\n".join(f"<li>{ICONES[i]}<span>{t}</span></li>" for i, t in filter(None, linhas))
@@ -548,9 +544,9 @@ def ld_negocio(capa):
         "@type": "LocalBusiness", "@id": SITE["url"] + "/#negocio",
         "name": SITE["nome"], "url": SITE["url"] + "/", "image": SITE["url"] + capa,
         "logo": SITE["url"] + "/icone-512.png",
-        "description": "Impressão 3D sob encomenda em Sinop, MT, com envio para todo o Brasil: presentes, utilidades para a casa, peças de reposição e brindes.",
+        "description": "Impressão 3D sob encomenda, com envio para todo o Brasil: presentes, utilidades para a casa, peças de reposição e brindes.",
         "telephone": "+55 66 99209-6109", "priceRange": "R$",
-        "areaServed": [{"@type": "City", "name": "Sinop, MT"}, {"@type": "Country", "name": "Brasil"}],
+        "areaServed": {"@type": "Country", "name": "Brasil"},
         "address": {"@type": "PostalAddress", "addressLocality": SITE["cidade"], "addressRegion": SITE["uf"], "addressCountry": "BR"},
         "hasMap": SITE["mapa"],
         "sameAs": [f"https://www.instagram.com/{SITE['instagram']}/", SITE["mapa"]],
@@ -694,7 +690,7 @@ def principal():
         meta, corpo = ler_pagina(arquivo)
         blocos = []
         if meta["caminho"] == "/":
-            blocos.append({"@type": "WebSite", "@id": SITE["url"] + "/#site", "url": SITE["url"] + "/", "name": SITE["nome"], "alternateName": ["lillaem3d", "Lilla em 3D Sinop"], "inLanguage": "pt-BR",
+            blocos.append({"@type": "WebSite", "@id": SITE["url"] + "/#site", "url": SITE["url"] + "/", "name": SITE["nome"], "alternateName": ["lillaem3d"], "inLanguage": "pt-BR",
                            "publisher": {"@id": SITE["url"] + "/#negocio"}})
         elif meta.get("migalha"):
             blocos.append(ld_migalhas([("Início", "/"), (meta["migalha"], meta["caminho"])]))
@@ -724,7 +720,7 @@ def principal():
         outros = [x for x in PECAS[:9] if x["grupo"] != p["grupo"]]
         parecidas = sorted(mesmos + outros, key=lambda x: bool(x.get("exemplo")))[:4]
         meta = {
-            "titulo": f'{p["nome"]} em impressão 3D | Lilla em 3D, Sinop' if len(p["nome"]) < 24 else f'{p["nome"]} em Sinop | Lilla em 3D',
+            "titulo": f'{p["nome"]} em impressão 3D | Lilla em 3D' if len(p["nome"]) < 34 else f'{p["nome"]} | Lilla em 3D',
             "descricao": p["seo"], "caminho": caminho, "capa": p["slug"], "classe": "pagina-peca", "tipo_og": "product",
             "preco_og": f'<meta property="product:price:amount" content="{p["preco"]:.2f}">\n<meta property="product:price:currency" content="BRL">' if p.get("preco") else "",
             "mensagem": msg_peca(p), "nome_peca": p["nome"], "grupo_nome": g["titulo"], "grupo_id": p["grupo"],

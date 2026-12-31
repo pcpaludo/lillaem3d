@@ -30,7 +30,7 @@ def capa_peca(p):
 .t{{display:flex;flex-direction:column;padding:52px 40px 50px 60px}}.m{{display:flex;align-items:center;gap:13px;font:600 34px F}}.m svg{{width:50px}}
 h1{{margin-top:auto;font:600 {70 if len(p['nome'])<24 else 58}px/1.02 F;letter-spacing:-.025em;text-wrap:balance}}.preco{{margin-top:20px;font:700 50px/1 D}}.r{{margin-top:26px;font:500 27px/1.3 D}}
 .f{{padding:22px 22px 0;align-self:center;margin-right:46px;border-radius:26px;background:#FBF4EE;box-shadow:0 30px 60px -26px rgba(64,18,42,.55)}}.f img{{display:block;width:100%;height:486px;object-fit:cover;border-radius:9px}}.f p{{padding:15px 6px 18px;font:600 23px/1.2 D}}</style>
-<div class="t"><div class="m">{chip()}Lilla em 3D</div><h1>{p['nome']}</h1>{preco}<p class="r">Impressão 3D em Sinop, MT</p></div>
+<div class="t"><div class="m">{chip()}Lilla em 3D</div><h1>{p['nome']}</h1>{preco}<p class="r">Enviamos para todo o Brasil</p></div>
 <div class="f"><img src="{foto(p['fotos'][0]['arquivo'])}"><p>Peça pelo WhatsApp</p></div>"""
 
 def capa_estante(titulo, fotos, linha):
@@ -42,7 +42,7 @@ h1{{margin-top:auto;font:600 66px/1 F;letter-spacing:-.03em}}.r{{margin-top:24px
 <div class="t"><div class="m">{chip()}Lilla em 3D</div><h1>{titulo}</h1><p class="r">{linha}</p></div><div class="e">{cel}</div>"""
 
 def capa_larga(titulo, f, linha):
-    return capa_peca({"nome": titulo, "fotos": [{"arquivo": f}]}).replace("1fr 540px", "1fr 660px").replace("Impressão 3D em Sinop, MT</p>", linha + "</p>").replace("height:486px", "height:478px")
+    return capa_peca({"nome": titulo, "fotos": [{"arquivo": f}]}).replace("1fr 540px", "1fr 660px").replace("Enviamos para todo o Brasil</p>", linha + "</p>").replace("height:486px", "height:478px")
 
 def capa_palco(titulo, linha):
     """O vaso no palco escuro, para a página inicial e a do vaso. A imagem vem de ferramentas/vaso/fotos.py."""
@@ -76,10 +76,10 @@ async def main():
         async def salva(nome, html):
             if so and nome not in so: return
             (await tira(html)).convert("RGB").save(ca / f"{nome}.jpg", quality=86, optimize=True, progressive=True)
-        await salva("inicio", capa_palco("Se dá para imaginar, a&nbsp;gente imprime.", "Impressão 3D em Sinop, MT"))
+        await salva("inicio", capa_palco("Se dá para imaginar, a&nbsp;gente imprime.", "Para todo o Brasil"))
         await salva("vaso", capa_palco("Monte o seu&nbsp;vaso", "Escolha a forma e a cor e veja o preço na hora"))
-        await salva("pecas", capa_estante("A estante da&nbsp;Lilla", ["mini-jesus-perto", "onda-lado-com-controle", "porta-controle-uso", "estojo", "aparecida", "escultura"], "Peças impressas em Sinop, MT"))
-        await salva("religiosos", capa_larga("Imagens religiosas feitas em Sinop", "religiosos-juntos", "De R$ 25 a R$ 40"))
+        await salva("pecas", capa_estante("A estante da&nbsp;Lilla", ["mini-jesus-perto", "onda-lado-com-controle", "porta-controle-uso", "estojo", "aparecida", "escultura"], "Enviamos para todo o Brasil"))
+        await salva("religiosos", capa_larga("Imagens religiosas em impressão&nbsp;3D", "religiosos-juntos", "De R$ 25 a R$ 40"))
         for p in P["itens"]:
             if p.get("pagina"): continue
             if (FONTE / "img" / f"{p['fotos'][0]['arquivo']}.jpg").exists():
