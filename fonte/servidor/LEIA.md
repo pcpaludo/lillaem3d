@@ -32,7 +32,10 @@ O que existe: botão Comprar em cinco peças, nome aparecendo na foto, sacola, f
 | Quero... | Onde |
 |---|---|
 | Mudar preço | `loja.json` **e** `pecas.json`. O build recusa se os dois não baterem |
-| Parar de vender uma peça por um tempo | `"pausada": true` nela, em `loja.json` |
+| Parar de vender uma peça por um tempo | Painel > Peças > Pausada: o Comprar vira WhatsApp na hora. Para sempre, `"pausada": true` nela, em `loja.json` |
+| Contar o estoque das prontas | Painel > Peças. Baixa quando o pedido é pago e volta quando é cancelado ou devolvido. Vazio vende sem contar |
+| Cupom de desconto | Painel > Cupons. Sai das peças, nunca da entrega. O uso conta quando o pedido é pago |
+| Vendas do mês e planilha | Painel > Resumo |
 | Mudar prazo | `prazo_pronta` e `prazo_encomenda`, em dias úteis |
 | Cobrar a entrega em Sinop | `sinop.entregar` |
 | Pôr uma peça nova à venda | Um item em `produtos` com o mesmo nome (slug) do `pecas.json`. Só desenho próprio: as do MakerWorld são de uso pessoal |

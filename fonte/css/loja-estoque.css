@@ -1,0 +1,8 @@
+/* quantas restam, esgotado e peça que saiu da venda pelo site */
+.peca__restam { display: inline-block; justify-self: start; color: var(--vinho); font-size: .9375rem; font-weight: 700; line-height: 1.3; font-variant-numeric: lining-nums; }
+.compra__restam { width: fit-content; margin-bottom: -8px; padding: 5px 12px; border-radius: 9px; background: #FFE9BE; color: #523509; font-weight: 700; font-variant-numeric: lining-nums; }
+.compra__fora { display: grid; gap: 14px; }
+.compra__fora p { font-size: 1.125rem; }
+.compra .compra__fora .botao--largo { margin-top: 0; }
+.kit input:disabled { cursor: not-allowed; }
+.kit input:disabled + .kit__caixa { border-style: dashed; border-color: var(--linha-forte); color: var(--suave); text-decoration: line-through; }
