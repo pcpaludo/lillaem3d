@@ -88,6 +88,11 @@
     busca.addEventListener('submit', (ev) => { if (!limpo(campo.value)) { ev.preventDefault(); campo.focus(); } });
   }
 
+  /* ---------- o nome lido da sacola começa pelo que está escrito nela: "Sacola 2 itens" */
+  const nomear = () => { const n = L.sacola.contar(); if (n) doc.querySelectorAll('[data-abrir-sacola]').forEach((b) => b.setAttribute('aria-label', 'Sacola ' + n + (n === 1 ? ' item' : ' itens') + ', abrir')); };
+  L.sacola.mudou(nomear);
+  nomear();
+
   /* ---------- pôr na sacola sem sair da vitrine */
   doc.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-por-direto]');

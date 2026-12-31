@@ -361,6 +361,9 @@ lista.addEventListener('click', (ev) => { const o = ev.target.closest('[data-url
 busca.addEventListener('focusout', (ev) => { if (!busca.contains(ev.relatedTarget)) fechar(); });
 busca.addEventListener('submit', (ev) => { if (!limpo(campo.value)) { ev.preventDefault(); campo.focus(); } });
 }
+const nomear = () => { const n = L.sacola.contar(); if (n) doc.querySelectorAll('[data-abrir-sacola]').forEach((b) => b.setAttribute('aria-label', 'Sacola ' + n + (n === 1 ? ' item' : ' itens') + ', abrir')); };
+L.sacola.mudou(nomear);
+nomear();
 doc.addEventListener('click', (ev) => {
 const b = ev.target.closest('[data-por-direto]');
 if (!b) return;
