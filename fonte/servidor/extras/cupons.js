@@ -78,7 +78,7 @@ function montar(c) {
 export const rotas = {
   /* a tela de fechar o pedido pergunta quanto o cupom tira. Quem cobra é o antesDeCriar, que faz a conta de novo */
   'POST cupom': async (ctx) => {
-    await ctx.limitar('cupom', 20, 900);
+    await ctx.limitar('cupom', 60, 900); /* a tela confere de novo a cada mudança na sacola: menos que isso barra quem está só escolhendo */
     const c = await ctx.corpo(), { subtotal } = conferirItens(c.itens), achado = await conferir(c.codigo, subtotal, ctx.guarda), fone = soDigitos(c.telefone).slice(-11);
     if (achado.c.primeira && fone.length >= 10 && await jaComprou(fone, ctx)) recusar(`O cupom ${achado.codigo} vale só na primeira compra.`);
     return json({ codigo: achado.codigo, desconto: achado.desconto, texto: dizer(achado.c) + (achado.c.primeira ? ', na primeira compra' : '') });
