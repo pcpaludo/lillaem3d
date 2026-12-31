@@ -1,0 +1,8 @@
+/* Painel: a parte da etiqueta, dentro da ficha do pedido */
+.etiqueta { display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--linha); }
+.etiqueta__titulo { color: var(--vinho); font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; }
+.etiqueta__texto { overflow-wrap: anywhere; }
+.etiqueta--atencao .etiqueta__texto { padding: 9px 12px; border-radius: 10px; background: #FFF4DA; }
+.etiqueta__faltas { display: grid; gap: 4px; padding-left: 20px; list-style: disc; overflow-wrap: anywhere; }
+.etiqueta .botao[hidden] { display: none; }
+.etiqueta .botao:disabled { opacity: .55; cursor: not-allowed; }

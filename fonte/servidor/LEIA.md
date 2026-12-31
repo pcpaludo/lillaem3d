@@ -39,6 +39,36 @@ O que existe: botão Comprar em cinco peças, nome aparecendo na foto, sacola, f
 | Prévia do nome em outra peça | `fonte/ferramentas/nome/placas.py` |
 | Devolver dinheiro | No Mercado Pago. O pedido muda sozinho para Devolvido |
 
+## Avisos e etiqueta
+
+Tudo aqui é opcional e fica desligado sem a chave. As chaves entram no Cloudflare, em Workers & Pages > lillaem3d > Settings > Variables and Secrets, como **Secret**. Quem digita é o Paulo.
+
+| Nome | O que é | Onde pegar | Sem ela |
+|---|---|---|---|
+| `AVISO_CANAL` | Canal do aviso no celular | Inventar um nome secreto, de 16 a 64 letras, números, `-` ou `_`. No aplicativo ntfy (Android e iPhone), assinar o mesmo nome | Nenhum aviso no celular |
+| `RESEND_API_KEY` | Chave do e-mail | resend.com > API Keys, com permissão só de enviar | Nenhum e-mail sai |
+| `EMAIL_DE` | Quem assina o e-mail, assim: `Lilla em 3D <pedidos@lillaem3d.com.br>` | O domínio precisa estar verificado em resend.com > Domains | Nenhum e-mail sai |
+| `EMAIL_DONOS` | E-mail dos donos, até cinco, separados por vírgula | | Os donos não recebem e-mail. O do cliente continua |
+| `REMETENTE_NOME` | Nome de quem envia, como sai na etiqueta | | O botão da etiqueta fica apagado e diz o que falta |
+| `REMETENTE_DOC` | CPF ou CNPJ de quem envia | | Igual |
+| `REMETENTE_ENDERECO` | Endereço e telefone de quem envia, em uma linha: `{"rua":"","numero":"","complemento":"","bairro":"","cidade":"","uf":"","cep":"","telefone":""}` | | Igual. Só o complemento pode ficar vazio |
+
+`SUPERFRETE_TOKEN` é a mesma chave do frete. Depois de mudar uma chave, publique o site de novo para ela valer.
+
+**Avisos** (`extras/avisos.js`)
+
+- Pedido pago: aviso no celular e e-mail para os donos, com o número, as peças e o valor. Não leva nome, telefone, endereço, CPF nem o nome gravado na peça.
+- Quem comprou recebe e-mail em três momentos: pagamento confirmado, pedido enviado (com o rastreio, se ele foi digitado) e pedido entregue.
+- Quem souber o nome do canal lê os avisos. Se ele vazar, troque o `AVISO_CANAL` e assine o novo no celular.
+- Cada aviso sai uma vez só por pedido e por situação, com no máximo 4 segundos de espera. Se o serviço falhar, o pedido segue e o aviso não é repetido: a falha fica no registro do Cloudflare.
+- Na loja em teste, o assunto começa com "Teste:". Pagamento de mentira não manda e-mail para desconhecido, só para endereço que esteja em `EMAIL_DONOS`.
+
+**Etiqueta** (`extras/etiqueta.js`)
+
+- O botão "Preparar etiqueta na SuperFrete" aparece na ficha do pedido pago que vai pelos Correios. Ele cria o envio no carrinho da SuperFrete e mostra o número. O painel nunca paga: confira os dados e pague no site deles.
+- Cada pedido tem um envio só. Se a SuperFrete não responder, o painel pede para procurar o pedido no site deles antes de preparar de novo.
+- **Confira o primeiro envio campo por campo.** A página oficial da rota do carrinho não deixa programa ler, então os nomes dos campos ainda não foram conferidos nela. O começo do `etiqueta.js` diz o que falta confirmar em superfrete.readme.io/reference/adicionar-frete-carrinho.
+
 ## Como funciona por dentro
 
 - `functions/api/[[rota]].js` só chama `app.js`, onde estão todos os endereços.

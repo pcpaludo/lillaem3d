@@ -7,6 +7,7 @@ export const LOJA = {
  "cidade": "Sinop",
  "uf": "MT",
  "cep": "78550000",
+ "whatsapp": "5566992096109",
  "vendedor": false,
  "maximo": 9,
  "prazo": {
