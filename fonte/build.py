@@ -836,6 +836,8 @@ def principal():
         ctx["ld_json"] = "" if meta.get("indexar") == "nao" else ld({"@context": "https://schema.org", "@graph": grafo})
         html = montador.montar(base, ctx)
         html = re.sub(r"\n\s*\n+", "\n", html)
+        if meta.get("painel") == "sim":
+            html = html.replace('<link rel="manifest" href="/site.webmanifest">', '<link rel="manifest" href="/painel.webmanifest">\n<meta name="apple-mobile-web-app-title" content="Lilla pedidos">')
         if "{{" in html or "{%" in html:
             sys.exit(f"Sobrou marcação sem trocar em {caminho}")
         for s in re.findall(r"<script>(.*?)</script>", html, re.S):
@@ -949,6 +951,12 @@ def principal():
         "background_color": "#F7F0EB", "theme_color": "#CDBADD",
         "icons": [{"src": "/icone-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icone-512.png", "sizes": "512x512", "type": "image/png"}],
     }, ensure_ascii=False), encoding="utf-8")
+    if ABERTA:  # o painel na tela do celular: ícone e nome próprios, só para /painel/
+        (SAIDA / "painel.webmanifest").write_text(json.dumps({
+            "name": "Lilla pedidos", "short_name": "Lilla pedidos", "lang": "pt-BR", "id": "/painel/", "start_url": "/painel/", "scope": "/painel/", "display": "standalone",
+            "background_color": "#FCF9FD", "theme_color": "#CDBADD",
+            "icons": [{"src": "/icone-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icone-512.png", "sizes": "512x512", "type": "image/png"}],
+        }, ensure_ascii=False), encoding="utf-8")
 
     # Resumo
     print(f"Site montado em site/: {len(paginas)} páginas. Loja: {LOJA['modo']}")
